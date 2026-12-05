@@ -141,7 +141,7 @@ Format test case boss:
 
 Setelah mengubah JSON, jalankan `php spark db:seed ContentSeeder`. Konten level yang ada di JSON diganti total, dan sesi kuis aktif di level itu ditutup.
 
-Status konten saat ini: Bab HTML dan CSS lengkap 10 level. Bab JavaScript, SQL, dan PHP lengkap level 1-5 (termasuk mini boss), level 6-10 masih berlabel "Konten segera hadir".
+Status konten saat ini: kelima bab (HTML, CSS, JavaScript, SQL, PHP) lengkap 10 level, termasuk mini boss dan final boss. Total 143 kartu materi, 465 soal kuis, dan 38 tantangan boss, sehingga sertifikat 150 bintang bisa diraih.
 
 ## Pengujian
 

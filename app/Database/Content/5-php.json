@@ -1066,19 +1066,1010 @@
     },
     {
       "level_no": 6,
-      "title": "Fungsi"
+      "title": "Fungsi",
+      "cards": [
+        {
+          "title": "Parameter, return, dan nilai bawaan",
+          "body": [
+            "Fungsi dibuat dengan `function nama($param1, $param2) { ... }`. Parameter di PHP juga diawali `$`.",
+            "",
+            "`return` mengembalikan hasil ke tempat fungsi dipanggil, lalu fungsi berhenti. Hasilnya bisa disimpan ke variabel atau langsung di-`echo`.",
+            "",
+            "Parameter bisa diberi **nilai bawaan**: `function sapa($nama = \"Teman\")`. Parameter bernilai bawaan ditulis paling akhir."
+          ],
+          "code": [
+            "<?php",
+            "function luas($p, $l) {",
+            "    return $p * $l;",
+            "}",
+            "",
+            "function sapa($nama = \"Teman\") {",
+            "    return \"Halo, $nama!\";",
+            "}",
+            "",
+            "$hasil = luas(4, 5);",
+            "echo $hasil;       // 20",
+            "echo sapa();       // Halo, Teman!",
+            "echo sapa(\"Ani\");  // Halo, Ani!"
+          ]
+        },
+        {
+          "title": "Cakupan variabel",
+          "body": [
+            "Variabel yang dibuat **di luar** fungsi tidak otomatis terbaca di dalam fungsi. Ini berbeda dengan JavaScript.",
+            "",
+            "Cara yang dianjurkan adalah mengirim nilainya sebagai **parameter**. Variabel yang dibuat di dalam fungsi juga hilang setelah fungsi selesai."
+          ],
+          "code": [
+            "<?php",
+            "$bonus = 5;",
+            "",
+            "function salah($nilai) {",
+            "    return $nilai + $bonus;  // Warning: $bonus tidak dikenal",
+            "}",
+            "",
+            "function benar($nilai, $bonus) {",
+            "    return $nilai + $bonus;",
+            "}",
+            "",
+            "echo benar(80, $bonus);     // 85"
+          ]
+        },
+        {
+          "title": "Tipe parameter dan hasil",
+          "body": [
+            "PHP modern boleh menuliskan tipe data parameter dan tipe hasil fungsi. Tipe ini membantu menemukan kesalahan lebih awal.",
+            "",
+            "Tipe umum: `int` (bilangan bulat), `float` (desimal), `string` (teks), `bool` (benar/salah), `array`. Tipe hasil ditulis setelah tanda titik dua."
+          ],
+          "code": [
+            "<?php",
+            "function rataRata(array $nilai): float {",
+            "    return array_sum($nilai) / count($nilai);",
+            "}",
+            "",
+            "function lulus(int $nilai): bool {",
+            "    return $nilai >= 70;",
+            "}",
+            "",
+            "echo rataRata([80, 90, 70]); // 80"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk membuat fungsi di PHP adalah...",
+          "options": [
+            "def",
+            "func",
+            "function",
+            "method"
+          ],
+          "answer": 2,
+          "clue": "Sama seperti di JavaScript.",
+          "explanation": "Fungsi PHP dibuat dengan `function nama() { ... }`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Penulisan parameter fungsi yang benar di PHP adalah...",
+          "options": [
+            "function luas(p, l)",
+            "function luas($p, $l)",
+            "function luas[$p, $l]",
+            "function $luas(p, l)"
+          ],
+          "answer": 1,
+          "clue": "Parameter juga merupakan variabel.",
+          "explanation": "Parameter PHP diawali `$`, sama seperti variabel lain: `function luas($p, $l)`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `function kali($a, $b) { return $a * $b; } echo kali(3, 4);`?",
+          "options": [
+            "7",
+            "12",
+            "34",
+            "kali(3, 4)"
+          ],
+          "answer": 1,
+          "clue": "Fungsi mengembalikan hasil perkalian.",
+          "explanation": "`kali(3, 4)` mengembalikan 3 × 4 = 12, lalu `echo` menampilkannya."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `function sapa($nama = \"Teman\") { return \"Halo $nama\"; } echo sapa();`?",
+          "options": [
+            "Halo ",
+            "Halo Teman",
+            "Halo $nama",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "Fungsi dipanggil tanpa argumen.",
+          "explanation": "Karena tidak ada argumen, parameter `$nama` memakai nilai bawaan \"Teman\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa yang terjadi pada baris setelah `return` di dalam fungsi?",
+          "options": [
+            "Dijalankan seperti biasa",
+            "Dijalankan dua kali",
+            "Tidak dijalankan karena fungsi sudah berhenti",
+            "Menyebabkan error"
+          ],
+          "answer": 2,
+          "clue": "return langsung keluar dari fungsi.",
+          "explanation": "`return` mengakhiri fungsi, sehingga kode setelahnya di dalam fungsi tidak pernah dijalankan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mengapa kode berikut menampilkan peringatan?\n`$bonus = 5;`\n`function hitung($n) { return $n + $bonus; }`",
+          "options": [
+            "Karena nama fungsi salah",
+            "Karena $bonus dibuat di luar fungsi sehingga tidak dikenal di dalamnya",
+            "Karena return tidak boleh memakai +",
+            "Karena $n harus diberi nilai bawaan"
+          ],
+          "answer": 1,
+          "clue": "Di PHP, variabel luar tidak otomatis masuk ke fungsi.",
+          "explanation": "Variabel di luar fungsi tidak terbaca di dalam fungsi. Kirim sebagai parameter: `function hitung($n, $bonus)`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Cara yang dianjurkan agar fungsi bisa memakai nilai dari luar fungsi adalah...",
+          "options": [
+            "Mengirimnya sebagai parameter",
+            "Menulis ulang variabel di setiap baris",
+            "Memakai echo di luar fungsi",
+            "Mengganti nama variabel menjadi huruf besar"
+          ],
+          "answer": 0,
+          "clue": "Data masuk ke fungsi lewat kurung.",
+          "explanation": "Mengirim nilai lewat parameter membuat fungsi jelas, mandiri, dan mudah diuji."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada `function lulus(int $nilai): bool`, bagian `: bool` berarti...",
+          "options": [
+            "Parameter harus bool",
+            "Fungsi mengembalikan nilai true atau false",
+            "Fungsi tidak punya return",
+            "Nama fungsi adalah bool"
+          ],
+          "answer": 1,
+          "clue": "Tipe setelah titik dua adalah tipe hasil.",
+          "explanation": "`: bool` menyatakan fungsi mengembalikan boolean, yaitu `true` atau `false`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `function dobel($x) { $x = $x * 2; } $a = 5; dobel($a); echo $a;`?",
+          "options": [
+            "10",
+            "5",
+            "0",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "Fungsi tidak mengembalikan apa pun, dan nilai `$a` dikirim sebagai salinan.",
+          "explanation": "Fungsi mengubah salinan `$x`, bukan `$a`, dan tidak ada `return`. Jadi `$a` tetap 5."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `function tambah($a, $b = 10) { return $a + $b; } echo tambah(5);`?",
+          "options": [
+            "5",
+            "10",
+            "15",
+            "Error"
+          ],
+          "answer": 2,
+          "clue": "Argumen kedua tidak dikirim.",
+          "explanation": "`$b` memakai nilai bawaan 10, jadi 5 + 10 = 15."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat fungsi `luas` dengan parameter `$p` dan `$l` yang mengembalikan hasil perkalian keduanya.",
+          "answer": [
+            "function",
+            "luas",
+            "(",
+            "$p",
+            ",",
+            "$l",
+            ")",
+            "{",
+            "return",
+            "$p * $l",
+            ";",
+            "}"
+          ],
+          "distractors": [
+            "echo"
+          ],
+          "clue": "Kata kunci, nama, parameter, lalu return di dalam kurung kurawal.",
+          "explanation": "`function luas($p, $l) { return $p * $l; }`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menyimpan hasil `luas(4, 5)` ke variabel `$hasil`.",
+          "answer": [
+            "$hasil",
+            "=",
+            "luas",
+            "(",
+            "4",
+            ",",
+            "5",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "return"
+          ],
+          "clue": "Variabel, tanda sama dengan, lalu pemanggilan fungsi.",
+          "explanation": "`$hasil = luas(4, 5);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kepala fungsi `sapa` dengan parameter `$nama` bernilai bawaan \"Teman\".",
+          "answer": [
+            "function",
+            "sapa",
+            "(",
+            "$nama",
+            "=",
+            "\"Teman\"",
+            ")"
+          ],
+          "distractors": [
+            ":"
+          ],
+          "clue": "Nilai bawaan ditulis dengan tanda sama dengan di dalam kurung.",
+          "explanation": "`function sapa($nama = \"Teman\")`"
+        }
+      ]
     },
     {
       "level_no": 7,
-      "title": "Array Asosiatif"
+      "title": "Array Asosiatif",
+      "cards": [
+        {
+          "title": "Kunci => nilai",
+          "body": [
+            "Array asosiatif memakai **kunci berupa teks** sebagai pengganti indeks angka. Pasangan ditulis dengan tanda `=>`.",
+            "",
+            "Ambil nilai dengan kuncinya: `$siswa[\"nama\"]`. Tambah atau ubah dengan cara yang sama: `$siswa[\"kelas\"] = \"8A\";`. Hapus dengan `unset()`."
+          ],
+          "code": [
+            "<?php",
+            "$siswa = [",
+            "    \"nama\"  => \"Ani\",",
+            "    \"nilai\" => 90,",
+            "];",
+            "",
+            "echo $siswa[\"nama\"];      // Ani",
+            "$siswa[\"kelas\"] = \"8A\";   // tambah",
+            "$siswa[\"nilai\"] = 95;     // ubah",
+            "unset($siswa[\"kelas\"]);   // hapus"
+          ]
+        },
+        {
+          "title": "foreach dengan kunci",
+          "body": [
+            "`foreach ($array as $kunci => $nilai)` menelusuri setiap pasangan dan memberi akses ke kunci sekaligus nilainya.",
+            "",
+            "`isset($arr[\"kunci\"])` mengecek apakah kunci ada (dan nilainya bukan null). `array_keys()` menghasilkan daftar kunci, dan `count()` menghitung jumlah pasangan."
+          ],
+          "code": [
+            "<?php",
+            "$harga = [\"apel\" => 5000, \"jeruk\" => 3000];",
+            "",
+            "foreach ($harga as $buah => $rp) {",
+            "    echo \"$buah: $rp\\n\";",
+            "}",
+            "// apel: 5000",
+            "// jeruk: 3000",
+            "",
+            "if (isset($harga[\"mangga\"])) {",
+            "    echo \"Ada mangga\";",
+            "} else {",
+            "    echo \"Mangga habis\";",
+            "}"
+          ]
+        },
+        {
+          "title": "Array berisi array",
+          "body": "Daftar data, seperti daftar siswa, biasanya disimpan sebagai array yang setiap elemennya array asosiatif. Akses dengan dua kurung siku: indeks dulu, lalu kunci.",
+          "code": [
+            "<?php",
+            "$kelas = [",
+            "    [\"nama\" => \"Ani\",  \"nilai\" => 90],",
+            "    [\"nama\" => \"Budi\", \"nilai\" => 75],",
+            "];",
+            "",
+            "echo $kelas[1][\"nama\"]; // Budi",
+            "",
+            "foreach ($kelas as $s) {",
+            "    echo $s[\"nama\"] . \" - \" . $s[\"nilai\"] . \"\\n\";",
+            "}"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Array asosiatif adalah array yang...",
+          "options": [
+            "Hanya berisi angka",
+            "Memakai kunci berupa teks sebagai pengganti indeks angka",
+            "Tidak bisa diubah",
+            "Hanya boleh berisi satu elemen"
+          ],
+          "answer": 1,
+          "clue": "Setiap nilai punya nama kunci.",
+          "explanation": "Array asosiatif menyimpan pasangan kunci dan nilai, misalnya `\"nama\" => \"Ani\"`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tanda yang menghubungkan kunci dan nilai pada array asosiatif PHP adalah...",
+          "options": [
+            ":",
+            "=",
+            "=>",
+            "->"
+          ],
+          "answer": 2,
+          "clue": "Bentuknya seperti panah gemuk.",
+          "explanation": "Di PHP, pasangan ditulis `\"kunci\" => nilai`. Tanda `:` dipakai di objek JavaScript."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `$s = [\"nama\" => \"Ani\", \"nilai\" => 90];`. Cara menampilkan nilai 90 adalah...",
+          "options": [
+            "echo $s[1];",
+            "echo $s[\"nilai\"];",
+            "echo $s.nilai;",
+            "echo $s->nilai;"
+          ],
+          "answer": 1,
+          "clue": "Pakai nama kuncinya di dalam kurung siku.",
+          "explanation": "`$s[\"nilai\"]` mengambil nilai dengan kunci \"nilai\", yaitu 90."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kode untuk menambah pasangan `\"kota\" => \"Bogor\"` ke array `$s` adalah...",
+          "options": [
+            "$s[\"kota\"] = \"Bogor\";",
+            "$s.add(\"kota\", \"Bogor\");",
+            "array_push($s, \"kota\" => \"Bogor\");",
+            "$s->kota = \"Bogor\";"
+          ],
+          "answer": 0,
+          "clue": "Caranya sama seperti mengubah nilai.",
+          "explanation": "Memberi nilai ke kunci yang belum ada akan menambahkannya ke array."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk menghapus satu pasangan dari array adalah...",
+          "options": [
+            "delete()",
+            "remove()",
+            "unset()",
+            "drop()"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"lepaskan\" atau \"hapus isi\".",
+          "explanation": "`unset($s[\"kota\"]);` menghapus pasangan berkunci \"kota\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada `foreach ($harga as $buah => $rp)`, variabel `$buah` berisi...",
+          "options": [
+            "Nilai setiap elemen",
+            "Kunci setiap elemen",
+            "Jumlah elemen",
+            "Seluruh array"
+          ],
+          "answer": 1,
+          "clue": "Yang ditulis di kiri tanda => adalah kuncinya.",
+          "explanation": "`$buah` berisi kunci (misalnya \"apel\"), sedangkan `$rp` berisi nilainya (5000)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk mengecek apakah kunci `\"email\"` ada di array `$user` adalah...",
+          "options": [
+            "isset($user[\"email\"])",
+            "exists($user.email)",
+            "has($user, \"email\")",
+            "check($user[\"email\"])"
+          ],
+          "answer": 0,
+          "clue": "\"is set\" artinya sudah diisi.",
+          "explanation": "`isset($user[\"email\"])` bernilai true jika kunci ada dan nilainya bukan null."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `$h = [\"apel\" => 5000, \"jeruk\" => 3000]; echo count($h);`?",
+          "options": [
+            "1",
+            "2",
+            "8000",
+            "apel jeruk"
+          ],
+          "answer": 1,
+          "clue": "count menghitung jumlah pasangan.",
+          "explanation": "Array punya dua pasangan, jadi `count($h)` = 2."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `$kelas = [[\"nama\" => \"Ani\"], [\"nama\" => \"Budi\"]];`. Apa output `echo $kelas[1][\"nama\"];`?",
+          "options": [
+            "Ani",
+            "Budi",
+            "1",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "Indeks dimulai dari 0, lalu ambil kuncinya.",
+          "explanation": "`$kelas[1]` adalah elemen kedua, dan kunci \"nama\"-nya berisi \"Budi\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`$s = [\"nilai\" => 70];`\n`$s[\"nilai\"] = $s[\"nilai\"] + 10;`\n`echo $s[\"nilai\"];`",
+          "options": [
+            "70",
+            "10",
+            "80",
+            "7010"
+          ],
+          "answer": 2,
+          "clue": "Nilai baru dihitung dari nilai lama.",
+          "explanation": "70 + 10 = 80, lalu disimpan kembali ke kunci \"nilai\"."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat array `$siswa` dengan kunci \"nama\" berisi \"Ani\".",
+          "answer": [
+            "$siswa",
+            "=",
+            "[",
+            "\"nama\"",
+            "=>",
+            "\"Ani\"",
+            "]",
+            ";"
+          ],
+          "distractors": [
+            ":"
+          ],
+          "clue": "Kunci dan nilai dihubungkan dengan =>.",
+          "explanation": "`$siswa = [\"nama\" => \"Ani\"];`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan nilai berkunci \"nama\" dari array `$siswa`.",
+          "answer": [
+            "echo",
+            "$siswa",
+            "[",
+            "\"nama\"",
+            "]",
+            ";"
+          ],
+          "distractors": [
+            "."
+          ],
+          "clue": "Nama array, lalu kunci di dalam kurung siku.",
+          "explanation": "`echo $siswa[\"nama\"];`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kepala perulangan untuk menelusuri array `$harga` beserta kunci `$buah` dan nilai `$rp`.",
+          "answer": [
+            "foreach",
+            "(",
+            "$harga",
+            "as",
+            "$buah",
+            "=>",
+            "$rp",
+            ")"
+          ],
+          "distractors": [
+            "in"
+          ],
+          "clue": "Array dulu, kata as, lalu kunci => nilai.",
+          "explanation": "`foreach ($harga as $buah => $rp)`"
+        }
+      ]
     },
     {
       "level_no": 8,
-      "title": "String & Fungsi Bawaan"
+      "title": "String & Fungsi Bawaan",
+      "cards": [
+        {
+          "title": "Panjang dan huruf",
+          "body": [
+            "PHP punya banyak fungsi bawaan untuk mengolah teks:",
+            "• `strlen($s)`: jumlah karakter.",
+            "• `strtoupper($s)` dan `strtolower($s)`: ubah ke huruf besar atau kecil.",
+            "• `ucfirst($s)`: huruf pertama menjadi kapital.",
+            "• `ucwords($s)`: huruf pertama setiap kata menjadi kapital.",
+            "• `trim($s)`: buang spasi di awal dan akhir teks."
+          ],
+          "code": [
+            "<?php",
+            "$nama = \"  budi santoso \";",
+            "$rapi = trim($nama);      // \"budi santoso\"",
+            "echo strlen($rapi);       // 12",
+            "echo strtoupper($rapi);   // BUDI SANTOSO",
+            "echo ucwords($rapi);      // Budi Santoso"
+          ]
+        },
+        {
+          "title": "Mencari, memotong, mengganti",
+          "body": [
+            "• `str_replace(cari, ganti, teks)`: mengganti semua kemunculan teks.",
+            "• `substr(teks, mulai, panjang)`: mengambil sebagian teks. Posisi dimulai dari 0.",
+            "• `strpos(teks, cari)`: posisi pertama teks yang dicari, atau `false` kalau tidak ada.",
+            "• `str_contains(teks, cari)`: `true` kalau teks mengandung kata yang dicari (PHP 8)."
+          ],
+          "code": [
+            "<?php",
+            "$s = \"Belajar PHP itu seru\";",
+            "echo str_replace(\"seru\", \"asyik\", $s); // Belajar PHP itu asyik",
+            "echo substr($s, 0, 7);                 // Belajar",
+            "echo strpos($s, \"PHP\");                 // 8",
+            "var_dump(str_contains($s, \"seru\"));     // bool(true)"
+          ]
+        },
+        {
+          "title": "explode, implode, dan angka",
+          "body": [
+            "`explode(pemisah, teks)` memecah teks menjadi array. `implode(penyambung, array)` menyatukan array menjadi teks.",
+            "",
+            "`number_format(angka, desimal, \",\", \".\")` menampilkan angka dengan pemisah ribuan, cocok untuk harga rupiah. `round(angka, digit)` membulatkan angka."
+          ],
+          "code": [
+            "<?php",
+            "$buah = explode(\",\", \"apel,jeruk,mangga\");",
+            "echo $buah[1];                  // jeruk",
+            "echo implode(\" - \", $buah);     // apel - jeruk - mangga",
+            "",
+            "echo number_format(1500000, 0, \",\", \".\"); // 1.500.000",
+            "echo round(7.456, 1);                    // 7.5"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk menghitung jumlah karakter sebuah string adalah...",
+          "options": [
+            "count()",
+            "strlen()",
+            "length()",
+            "size()"
+          ],
+          "answer": 1,
+          "clue": "Singkatan dari \"string length\".",
+          "explanation": "`strlen(\"Halo\")` menghasilkan 4. `count()` dipakai untuk array."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output `echo strtoupper(\"misi koding\");`?",
+          "options": [
+            "misi koding",
+            "Misi Koding",
+            "MISI KODING",
+            "Misi koding"
+          ],
+          "answer": 2,
+          "clue": "\"upper\" artinya huruf besar.",
+          "explanation": "`strtoupper` mengubah semua huruf menjadi kapital."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk membuang spasi di awal dan akhir teks adalah...",
+          "options": [
+            "trim()",
+            "strip()",
+            "clean()",
+            "cut()"
+          ],
+          "answer": 0,
+          "clue": "Artinya \"merapikan\" atau \"memangkas\".",
+          "explanation": "`trim(\"  Ani  \")` menghasilkan \"Ani\". Fungsi ini sering dipakai untuk merapikan isian form."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output `echo ucwords(\"budi santoso\");`?",
+          "options": [
+            "BUDI SANTOSO",
+            "Budi santoso",
+            "Budi Santoso",
+            "budi Santoso"
+          ],
+          "answer": 2,
+          "clue": "Huruf pertama setiap kata menjadi kapital.",
+          "explanation": "`ucwords` mengkapitalkan huruf pertama setiap kata. `ucfirst` hanya huruf pertama teks."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output `echo str_replace(\"kucing\", \"anjing\", \"Saya suka kucing\");`?",
+          "options": [
+            "Saya suka kucing",
+            "Saya suka anjing",
+            "anjing",
+            "Saya suka kucinganjing"
+          ],
+          "answer": 1,
+          "clue": "Urutan argumen: cari, ganti, teks.",
+          "explanation": "Kata \"kucing\" diganti menjadi \"anjing\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output `echo substr(\"Programmer\", 0, 7);`?",
+          "options": [
+            "Program",
+            "Programm",
+            "rogramm",
+            "mer"
+          ],
+          "answer": 0,
+          "clue": "Mulai dari posisi 0, ambil 7 karakter.",
+          "explanation": "Karakter ke-0 sampai ke-6 adalah \"Program\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "`strpos(\"Halo Dunia\", \"Z\")` menghasilkan...",
+          "options": [
+            "0",
+            "-1",
+            "false",
+            "null"
+          ],
+          "answer": 2,
+          "clue": "Huruf Z tidak ada di dalam teks.",
+          "explanation": "`strpos` mengembalikan `false` jika teks tidak ditemukan. Hati-hati: posisi 0 juga dianggap \"salah\" pada `if`, jadi bandingkan dengan `=== false`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa hasil `explode(\",\", \"merah,biru,hijau\")`?",
+          "options": [
+            "\"merah biru hijau\"",
+            "Array [\"merah\", \"biru\", \"hijau\"]",
+            "3",
+            "\"merah,biru,hijau\""
+          ],
+          "answer": 1,
+          "clue": "\"explode\" artinya memecah.",
+          "explanation": "`explode` memecah teks di setiap koma menjadi array berisi tiga elemen."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output `echo implode(\"-\", [\"a\", \"b\", \"c\"]);`?",
+          "options": [
+            "abc",
+            "a b c",
+            "a-b-c",
+            "-a-b-c-"
+          ],
+          "answer": 2,
+          "clue": "implode menyatukan array dengan penyambung di antara elemen.",
+          "explanation": "Penyambung \"-\" disisipkan di antara elemen: \"a-b-c\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kode untuk menampilkan `1500000` sebagai `1.500.000` adalah...",
+          "options": [
+            "echo number_format(1500000, 0, \",\", \".\");",
+            "echo round(1500000, 3);",
+            "echo strlen(1500000);",
+            "echo format(1500000, \".\");"
+          ],
+          "answer": 0,
+          "clue": "Fungsi untuk memformat angka.",
+          "explanation": "`number_format` dengan pemisah ribuan \".\" menghasilkan 1.500.000."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan jumlah karakter variabel `$nama`.",
+          "answer": [
+            "echo",
+            "strlen",
+            "(",
+            "$nama",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "count"
+          ],
+          "clue": "Fungsi panjang string, bukan fungsi untuk array.",
+          "explanation": "`echo strlen($nama);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk memecah string `$data` di setiap koma ke variabel `$daftar`.",
+          "answer": [
+            "$daftar",
+            "=",
+            "explode",
+            "(",
+            "\",\"",
+            ",",
+            "$data",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "implode"
+          ],
+          "clue": "Pemisah ditulis lebih dulu, baru teksnya.",
+          "explanation": "`$daftar = explode(\",\", $data);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan `$kalimat` dengan kata \"jelek\" diganti \"bagus\".",
+          "answer": [
+            "echo",
+            "str_replace",
+            "(",
+            "\"jelek\"",
+            ",",
+            "\"bagus\"",
+            ",",
+            "$kalimat",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "substr"
+          ],
+          "clue": "Urutan argumen: yang dicari, penggantinya, lalu teksnya.",
+          "explanation": "`echo str_replace(\"jelek\", \"bagus\", $kalimat);`"
+        }
+      ]
     },
     {
       "level_no": 9,
-      "title": "Form & $_GET"
+      "title": "Form & $_GET",
+      "cards": [
+        {
+          "title": "Query string dan $_GET",
+          "body": [
+            "Data bisa dikirim lewat URL setelah tanda `?`, misalnya `cari.php?kata=php&hal=2`. Bagian ini disebut **query string**: pasangan `nama=nilai` dipisah tanda `&`.",
+            "",
+            "PHP menyimpan data tersebut di array superglobal `$_GET`. Nilainya selalu berupa **string**."
+          ],
+          "code": [
+            "<?php",
+            "// URL: cari.php?kata=php&hal=2",
+            "echo $_GET[\"kata\"];  // php",
+            "echo $_GET[\"hal\"];   // 2 (string \"2\")"
+          ]
+        },
+        {
+          "title": "Form dengan method GET",
+          "body": [
+            "Form dengan `method=\"get\"` menaruh isiannya di URL. Atribut `name` pada input menjadi kunci di `$_GET`, dan `action` menentukan file tujuan.",
+            "",
+            "GET cocok untuk pencarian atau filter karena URL-nya bisa disimpan dan dibagikan. Untuk password atau data yang mengubah isi database, gunakan **POST**, karena data GET terlihat di URL dan riwayat browser."
+          ],
+          "code": [
+            "<form action=\"cari.php\" method=\"get\">",
+            "  <input type=\"text\" name=\"kata\">",
+            "  <button type=\"submit\">Cari</button>",
+            "</form>",
+            "<!-- mengetik php lalu klik Cari → cari.php?kata=php -->"
+          ]
+        },
+        {
+          "title": "Membaca dengan aman",
+          "body": [
+            "Kunci yang tidak dikirim akan memunculkan peringatan. Pakai `isset()` atau operator `??` untuk memberi nilai cadangan.",
+            "",
+            "Jangan tampilkan isian pengguna apa adanya. `htmlspecialchars()` mengubah karakter seperti `<` menjadi `&lt;` sehingga kode jahat tidak dijalankan browser. Untuk angka, ubah dengan `(int)`."
+          ],
+          "code": [
+            "<?php",
+            "$kata = $_GET[\"kata\"] ?? \"\";",
+            "$hal  = (int) ($_GET[\"hal\"] ?? 1);",
+            "",
+            "if ($kata === \"\") {",
+            "    echo \"Masukkan kata kunci.\";",
+            "} else {",
+            "    echo \"Hasil untuk: \" . htmlspecialchars($kata);",
+            "}"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Pada URL `profil.php?nama=Ani&kelas=8`, bagian setelah tanda `?` disebut...",
+          "options": [
+            "Domain",
+            "Query string",
+            "Path",
+            "Port"
+          ],
+          "answer": 1,
+          "clue": "Berisi pasangan nama=nilai.",
+          "explanation": "Query string berisi data `nama=Ani` dan `kelas=8` yang dipisah tanda `&`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada URL `profil.php?nama=Ani&kelas=8`, cara mengambil nilai `Ani` di PHP adalah...",
+          "options": [
+            "$_POST[\"nama\"]",
+            "$_GET[\"nama\"]",
+            "$GET.nama",
+            "$_URL[\"nama\"]"
+          ],
+          "answer": 1,
+          "clue": "Data dari URL masuk ke superglobal GET.",
+          "explanation": "Data di query string tersedia di `$_GET`, jadi `$_GET[\"nama\"]` berisi \"Ani\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tanda pemisah antarpasangan data di query string adalah...",
+          "options": [
+            ",",
+            ";",
+            "&",
+            "+"
+          ],
+          "answer": 2,
+          "clue": "Contoh: `?a=1&b=2`.",
+          "explanation": "Setiap pasangan `nama=nilai` dipisah tanda `&`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Atribut pada `<input>` yang menjadi kunci di `$_GET` adalah...",
+          "options": [
+            "id",
+            "class",
+            "name",
+            "type"
+          ],
+          "answer": 2,
+          "clue": "Nama isian yang dikirim ke server.",
+          "explanation": "Atribut `name` menentukan kunci, misalnya `name=\"kata\"` dibaca dengan `$_GET[\"kata\"]`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Form `<form action=\"cari.php\" method=\"get\">` dengan input `name=\"q\"` diisi `kucing`. URL yang dibuka setelah dikirim adalah...",
+          "options": [
+            "cari.php",
+            "cari.php?q=kucing",
+            "cari.php/kucing",
+            "kucing.php?q"
+          ],
+          "answer": 1,
+          "clue": "GET menaruh data di URL.",
+          "explanation": "Method GET menambahkan `?q=kucing` ke alamat tujuan pada atribut `action`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mengapa form login (password) sebaiknya tidak memakai method GET?",
+          "options": [
+            "Karena GET lebih lambat",
+            "Karena password akan terlihat di URL dan riwayat browser",
+            "Karena GET tidak bisa mengirim teks",
+            "Karena PHP tidak bisa membaca GET"
+          ],
+          "answer": 1,
+          "clue": "Perhatikan di mana data GET diletakkan.",
+          "explanation": "Data GET muncul di URL sehingga tersimpan di riwayat browser dan log server. Gunakan POST untuk data rahasia."
+        },
+        {
+          "type": "mcq",
+          "prompt": "URL dibuka tanpa query string. Kode yang aman untuk mengambil `kata` dengan nilai cadangan string kosong adalah...",
+          "options": [
+            "$kata = $_GET[\"kata\"];",
+            "$kata = $_GET[\"kata\"] ?? \"\";",
+            "$kata = GET(\"kata\");",
+            "$kata = $_GET->kata;"
+          ],
+          "answer": 1,
+          "clue": "Operator `??` memberi nilai cadangan.",
+          "explanation": "`??` memakai nilai kanan jika kunci tidak ada, sehingga tidak muncul peringatan \"Undefined array key\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk mencegah isian pengguna seperti `<script>` dijalankan browser saat ditampilkan adalah...",
+          "options": [
+            "strlen()",
+            "htmlspecialchars()",
+            "explode()",
+            "isset()"
+          ],
+          "answer": 1,
+          "clue": "Mengubah karakter khusus HTML menjadi teks biasa.",
+          "explanation": "`htmlspecialchars` mengubah `<` dan `>` menjadi `&lt;` dan `&gt;`, sehingga tag hanya tampil sebagai teks."
+        },
+        {
+          "type": "mcq",
+          "prompt": "URL `hitung.php?a=5`. Apa tipe data `$_GET[\"a\"]`?",
+          "options": [
+            "int",
+            "string",
+            "float",
+            "bool"
+          ],
+          "answer": 1,
+          "clue": "Semua data dari URL berupa teks.",
+          "explanation": "Nilai `$_GET` selalu string. Ubah dengan `(int) $_GET[\"a\"]` jika ingin angka."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk mengecek apakah kunci `hal` dikirim lewat URL adalah...",
+          "options": [
+            "isset($_GET[\"hal\"])",
+            "exists($_GET[\"hal\"])",
+            "strlen($_GET)",
+            "count($_GET[\"hal\"])"
+          ],
+          "answer": 0,
+          "clue": "Fungsi yang sama dengan pengecekan kunci array.",
+          "explanation": "`$_GET` adalah array asosiatif, jadi kuncinya dicek dengan `isset()`."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menyimpan nilai `kata` dari URL ke variabel `$kata` dengan cadangan string kosong.",
+          "answer": [
+            "$kata",
+            "=",
+            "$_GET",
+            "[",
+            "\"kata\"",
+            "]",
+            "??",
+            "\"\"",
+            ";"
+          ],
+          "distractors": [
+            "$_POST"
+          ],
+          "clue": "Ambil dari $_GET, lalu beri nilai cadangan dengan ??.",
+          "explanation": "`$kata = $_GET[\"kata\"] ?? \"\";`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan `$kata` dengan aman.",
+          "answer": [
+            "echo",
+            "htmlspecialchars",
+            "(",
+            "$kata",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "strlen"
+          ],
+          "clue": "Bungkus isian pengguna dengan fungsi pengaman sebelum ditampilkan.",
+          "explanation": "`echo htmlspecialchars($kata);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun tag pembuka form yang mengirim data ke `cari.php` dengan method GET.",
+          "answer": [
+            "<form",
+            "action=\"cari.php\"",
+            "method=\"get\"",
+            ">"
+          ],
+          "distractors": [
+            "method=\"post\""
+          ],
+          "clue": "Tag form, atribut tujuan, lalu atribut method.",
+          "explanation": "`<form action=\"cari.php\" method=\"get\">`"
+        }
+      ]
     },
     {
       "level_no": 10,

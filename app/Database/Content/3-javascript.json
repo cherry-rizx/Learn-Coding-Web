@@ -1010,19 +1010,1030 @@
     },
     {
       "level_no": 6,
-      "title": "Fungsi"
+      "title": "Fungsi",
+      "cards": [
+        {
+          "title": "Parameter dan argumen",
+          "body": [
+            "**Parameter** adalah nama variabel yang ditulis di dalam kurung saat membuat fungsi. **Argumen** adalah nilai yang dikirim saat fungsi dipanggil.",
+            "",
+            "Fungsi boleh punya lebih dari satu parameter, dipisah koma. Urutan argumen mengikuti urutan parameter. Parameter juga bisa diberi **nilai bawaan** (default) yang dipakai kalau argumennya tidak dikirim."
+          ],
+          "code": [
+            "function sapa(nama, salam = \"Halo\") {",
+            "  return salam + \", \" + nama + \"!\";",
+            "}",
+            "",
+            "console.log(sapa(\"Ani\"));          // Halo, Ani!",
+            "console.log(sapa(\"Budi\", \"Hai\")); // Hai, Budi!"
+          ]
+        },
+        {
+          "title": "return dan fungsi panah",
+          "body": [
+            "`return` mengirim hasil keluar dari fungsi lalu menghentikan fungsi. Baris setelah `return` tidak dijalankan. Fungsi tanpa `return` menghasilkan `undefined`.",
+            "",
+            "**Fungsi panah** (arrow function) adalah cara singkat menulis fungsi: `(a, b) => a + b`. Kalau isinya hanya satu ekspresi, hasilnya langsung dikembalikan tanpa menulis `return`."
+          ],
+          "code": [
+            "function kali(a, b) {",
+            "  return a * b;",
+            "  console.log(\"tidak pernah tampil\");",
+            "}",
+            "",
+            "const kuadrat = (x) => x * x;",
+            "",
+            "console.log(kali(3, 4));  // 12",
+            "console.log(kuadrat(5)); // 25"
+          ]
+        },
+        {
+          "title": "Cakupan variabel (scope)",
+          "body": [
+            "Variabel yang dibuat dengan `let` atau `const` **di dalam** fungsi hanya bisa dipakai di dalam fungsi itu. Ini disebut cakupan lokal.",
+            "",
+            "Variabel yang dibuat di luar semua fungsi bisa dibaca dari mana saja, termasuk dari dalam fungsi."
+          ],
+          "code": [
+            "const bonus = 5;            // di luar fungsi",
+            "",
+            "function hitung(nilai) {",
+            "  const total = nilai + bonus; // bonus bisa dibaca",
+            "  return total;",
+            "}",
+            "",
+            "console.log(hitung(80)); // 85",
+            "console.log(total);      // Error: total is not defined"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Pada `function luas(p, l) { ... }`, `p` dan `l` disebut...",
+          "options": [
+            "Argumen",
+            "Parameter",
+            "Properti",
+            "Operator"
+          ],
+          "answer": 1,
+          "clue": "Nama yang ditulis di dalam kurung saat fungsi dibuat.",
+          "explanation": "`p` dan `l` adalah parameter. Nilai yang dikirim saat memanggil, misalnya `luas(4, 5)`, disebut argumen."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada pemanggilan `luas(4, 5)`, angka `4` dan `5` disebut...",
+          "options": [
+            "Parameter",
+            "Variabel global",
+            "Argumen",
+            "Return"
+          ],
+          "answer": 2,
+          "clue": "Nilai yang dikirim ke fungsi saat dipanggil.",
+          "explanation": "Nilai yang dikirim ketika fungsi dipanggil disebut argumen."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`function tambah(a, b) { return a + b; }`\n`console.log(tambah(2, 3));`",
+          "options": [
+            "23",
+            "5",
+            "undefined",
+            "a + b"
+          ],
+          "answer": 1,
+          "clue": "Kedua argumen berupa angka, bukan teks.",
+          "explanation": "`tambah(2, 3)` mengembalikan 2 + 3 = 5, lalu `console.log` menampilkannya."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi yang tidak memiliki `return` akan menghasilkan nilai...",
+          "options": [
+            "0",
+            "null",
+            "\"\"",
+            "undefined"
+          ],
+          "answer": 3,
+          "clue": "Artinya fungsi tidak mengembalikan apa-apa.",
+          "explanation": "Tanpa `return`, hasil pemanggilan fungsi adalah `undefined`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`function cek() { return \"A\"; return \"B\"; }`\n`console.log(cek());`",
+          "options": [
+            "A",
+            "B",
+            "AB",
+            "Error"
+          ],
+          "answer": 0,
+          "clue": "`return` langsung menghentikan fungsi.",
+          "explanation": "`return \"A\"` mengembalikan A dan menghentikan fungsi, jadi `return \"B\"` tidak pernah dijalankan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`function sapa(nama = \"Teman\") { return \"Halo \" + nama; }`\n`console.log(sapa());`",
+          "options": [
+            "Halo ",
+            "Halo undefined",
+            "Halo Teman",
+            "Error"
+          ],
+          "answer": 2,
+          "clue": "Tidak ada argumen yang dikirim, jadi nilai bawaan dipakai.",
+          "explanation": "Parameter `nama` punya nilai bawaan \"Teman\" yang dipakai karena `sapa()` dipanggil tanpa argumen."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi panah yang sama dengan `function dobel(x) { return x * 2; }` adalah...",
+          "options": [
+            "const dobel = (x) => x * 2;",
+            "const dobel = x -> x * 2;",
+            "const dobel => (x) x * 2;",
+            "function => dobel(x * 2);"
+          ],
+          "answer": 0,
+          "clue": "Parameter di dalam kurung, lalu tanda `=>`, lalu hasilnya.",
+          "explanation": "`const dobel = (x) => x * 2;` adalah fungsi panah yang langsung mengembalikan `x * 2`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa yang terjadi pada kode berikut?\n`function buat() { let rahasia = 7; }`\n`buat();`\n`console.log(rahasia);`",
+          "options": [
+            "Menampilkan 7",
+            "Menampilkan undefined",
+            "Menampilkan 0",
+            "Error karena rahasia tidak dikenal di luar fungsi"
+          ],
+          "answer": 3,
+          "clue": "Variabel `let` di dalam fungsi hanya hidup di dalam fungsi.",
+          "explanation": "`rahasia` bercakupan lokal. Di luar fungsi variabel itu tidak ada, sehingga muncul error \"rahasia is not defined\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`const diskon = 10;`\n`function harga(h) { return h - diskon; }`\n`console.log(harga(50));`",
+          "options": [
+            "50",
+            "40",
+            "60",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "Variabel di luar fungsi bisa dibaca dari dalam fungsi.",
+          "explanation": "`diskon` dibuat di luar fungsi sehingga bisa dibaca. 50 − 10 = 40."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mengapa kode sebaiknya dibungkus menjadi fungsi?",
+          "options": [
+            "Supaya program berjalan lebih lambat",
+            "Supaya kode bisa dipakai ulang tanpa ditulis berkali-kali",
+            "Supaya variabel tidak perlu dibuat",
+            "Karena JavaScript tidak bisa berjalan tanpa fungsi"
+          ],
+          "answer": 1,
+          "clue": "Ditulis sekali, dipanggil berkali-kali.",
+          "explanation": "Fungsi membuat kode bisa dipakai ulang dan lebih rapi. Cukup ubah isi fungsi sekali kalau ada perbaikan."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat fungsi `luas` dengan parameter `p` dan `l` yang mengembalikan `p * l`.",
+          "answer": [
+            "function",
+            "luas",
+            "(",
+            "p",
+            ",",
+            "l",
+            ")",
+            "{",
+            "return",
+            "p",
+            "*",
+            "l",
+            ";",
+            "}"
+          ],
+          "distractors": [
+            "console.log"
+          ],
+          "clue": "Kata kunci, nama, parameter dalam kurung, lalu return di dalam kurung kurawal.",
+          "explanation": "`function luas(p, l) { return p * l; }`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat fungsi panah `tambah` yang mengembalikan `a + b`.",
+          "answer": [
+            "const",
+            "tambah",
+            "=",
+            "(",
+            "a",
+            ",",
+            "b",
+            ")",
+            "=>",
+            "a",
+            "+",
+            "b",
+            ";"
+          ],
+          "distractors": [
+            "function"
+          ],
+          "clue": "Simpan fungsi ke konstanta, parameter dalam kurung, lalu tanda `=>`.",
+          "explanation": "`const tambah = (a, b) => a + b;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan hasil pemanggilan `luas(4, 5)` di console.",
+          "answer": [
+            "console",
+            ".",
+            "log",
+            "(",
+            "luas",
+            "(",
+            "4",
+            ",",
+            "5",
+            ")",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "return"
+          ],
+          "clue": "Pemanggilan fungsi berada di dalam kurung `console.log`.",
+          "explanation": "`console.log(luas(4, 5));` menampilkan 20."
+        }
+      ]
     },
     {
       "level_no": 7,
-      "title": "Objek"
+      "title": "Objek",
+      "cards": [
+        {
+          "title": "Membuat dan mengubah objek",
+          "body": [
+            "Objek menyimpan data sebagai pasangan `kunci: nilai`. Kunci disebut **properti**.",
+            "",
+            "Properti dibaca dengan titik (`hp.merek`) atau kurung siku berkutip (`hp[\"merek\"]`). Properti bisa diubah, ditambah, atau dihapus dengan `delete`. Properti yang tidak ada bernilai `undefined`."
+          ],
+          "code": [
+            "const hp = { merek: \"Nusa\", harga: 2000000 };",
+            "",
+            "hp.harga = 1800000;   // ubah",
+            "hp.warna = \"hitam\";   // tambah",
+            "delete hp.merek;      // hapus",
+            "",
+            "console.log(hp);      // { harga: 1800000, warna: 'hitam' }",
+            "console.log(hp.ram);  // undefined"
+          ]
+        },
+        {
+          "title": "Method dan this",
+          "body": [
+            "Properti yang isinya fungsi disebut **method**. Panggil method dengan kurung: `kucing.suara()`.",
+            "",
+            "Di dalam method, `this` menunjuk ke objek pemilik method itu, sehingga method bisa membaca properti lain di objek yang sama."
+          ],
+          "code": [
+            "const kucing = {",
+            "  nama: \"Mochi\",",
+            "  suara: function () {",
+            "    return this.nama + \" berkata meong\";",
+            "  }",
+            "};",
+            "",
+            "console.log(kucing.suara()); // Mochi berkata meong"
+          ]
+        },
+        {
+          "title": "Array berisi objek",
+          "body": [
+            "Data yang punya banyak baris, seperti daftar siswa, biasanya disimpan sebagai **array berisi objek**. Telusuri dengan `for...of` dan ambil properti tiap objek.",
+            "",
+            "`Object.keys(obj)` menghasilkan array berisi nama-nama properti sebuah objek."
+          ],
+          "code": [
+            "const siswa = [",
+            "  { nama: \"Ani\", nilai: 90 },",
+            "  { nama: \"Budi\", nilai: 75 }",
+            "];",
+            "",
+            "for (const s of siswa) {",
+            "  console.log(s.nama + \": \" + s.nilai);",
+            "}",
+            "// Ani: 90",
+            "// Budi: 75",
+            "",
+            "console.log(Object.keys(siswa[0])); // ['nama', 'nilai']"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Pada objek `{ nama: \"Ani\", umur: 14 }`, `nama` dan `umur` disebut...",
+          "options": [
+            "Indeks",
+            "Properti",
+            "Parameter",
+            "Elemen"
+          ],
+          "answer": 1,
+          "clue": "Kunci di dalam objek.",
+          "explanation": "Kunci di dalam objek disebut properti. Setiap properti punya nilai."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `const buku = { judul: \"Laskar\" };`. Cara mengubah judul menjadi \"Pelangi\" adalah...",
+          "options": [
+            "buku.judul = \"Pelangi\";",
+            "buku = judul.\"Pelangi\";",
+            "judul.buku = \"Pelangi\";",
+            "buku(judul) = \"Pelangi\";"
+          ],
+          "answer": 0,
+          "clue": "Ambil properti dengan titik, lalu beri nilai baru.",
+          "explanation": "`buku.judul = \"Pelangi\";` mengganti nilai properti `judul`. Properti objek `const` tetap boleh diubah."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `const hp = { merek: \"Nusa\" };`. Apa hasil `console.log(hp.harga);`?",
+          "options": [
+            "0",
+            "null",
+            "undefined",
+            "Error"
+          ],
+          "answer": 2,
+          "clue": "Properti `harga` belum pernah dibuat.",
+          "explanation": "Membaca properti yang tidak ada menghasilkan `undefined`, bukan error."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Cara yang benar untuk menambah properti `kelas` berisi \"8A\" ke objek `siswa` adalah...",
+          "options": [
+            "siswa.add(\"kelas\", \"8A\");",
+            "siswa.kelas = \"8A\";",
+            "siswa.push(kelas: \"8A\");",
+            "add siswa.kelas = \"8A\";"
+          ],
+          "answer": 1,
+          "clue": "Caranya sama seperti mengubah properti.",
+          "explanation": "Memberi nilai ke properti yang belum ada akan membuat properti baru: `siswa.kelas = \"8A\";`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk menghapus properti dari objek adalah...",
+          "options": [
+            "remove",
+            "pop",
+            "delete",
+            "clear"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"hapus\" dalam bahasa Inggris.",
+          "explanation": "`delete obj.properti;` menghapus properti tersebut dari objek."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Properti objek yang isinya berupa fungsi disebut...",
+          "options": [
+            "Method",
+            "Array",
+            "String",
+            "Event"
+          ],
+          "answer": 0,
+          "clue": "Dipanggil dengan kurung, misalnya `kucing.suara()`.",
+          "explanation": "Fungsi yang menjadi properti objek disebut method."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode berikut?\n`const mobil = { merek: \"Garuda\",`\n`info: function () { return \"Mobil \" + this.merek; } };`\n`console.log(mobil.info());`",
+          "options": [
+            "Mobil this.merek",
+            "Mobil undefined",
+            "Mobil Garuda",
+            "Error"
+          ],
+          "answer": 2,
+          "clue": "`this` menunjuk ke objek `mobil`.",
+          "explanation": "`this.merek` sama dengan `mobil.merek`, yaitu \"Garuda\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `const s = { \"nama lengkap\": \"Ani Putri\" };`. Cara membaca properti ini adalah...",
+          "options": [
+            "s.nama lengkap",
+            "s[\"nama lengkap\"]",
+            "s.(nama lengkap)",
+            "s[nama lengkap]"
+          ],
+          "answer": 1,
+          "clue": "Nama properti yang mengandung spasi harus ditulis berkutip.",
+          "explanation": "Properti berspasi hanya bisa dibaca dengan kurung siku dan kutip: `s[\"nama lengkap\"]`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui:\n`const siswa = [{ nama: \"Ani\", nilai: 90 },`\n`{ nama: \"Budi\", nilai: 75 }];`\nApa hasil `siswa[1].nama`?",
+          "options": [
+            "Ani",
+            "Budi",
+            "75",
+            "undefined"
+          ],
+          "answer": 1,
+          "clue": "Indeks array dimulai dari 0.",
+          "explanation": "`siswa[1]` adalah objek kedua, dan properti `nama`-nya adalah \"Budi\"."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa hasil `Object.keys({ a: 1, b: 2 })`?",
+          "options": [
+            "[1, 2]",
+            "[\"a\", \"b\"]",
+            "2",
+            "{ a, b }"
+          ],
+          "answer": 1,
+          "clue": "\"keys\" artinya kunci-kunci.",
+          "explanation": "`Object.keys` menghasilkan array berisi nama properti: `[\"a\", \"b\"]`."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat objek `buku` dengan properti `judul` berisi \"Laskar\" dan `halaman` berisi 200.",
+          "answer": [
+            "const",
+            "buku",
+            "=",
+            "{",
+            "judul",
+            ":",
+            "\"Laskar\"",
+            ",",
+            "halaman",
+            ":",
+            "200",
+            "}",
+            ";"
+          ],
+          "distractors": [
+            "["
+          ],
+          "clue": "Objek memakai kurung kurawal. Antarproperti dipisah koma.",
+          "explanation": "`const buku = { judul: \"Laskar\", halaman: 200 };`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk mengubah properti `harga` pada objek `hp` menjadi 1500000.",
+          "answer": [
+            "hp",
+            ".",
+            "harga",
+            "=",
+            "1500000",
+            ";"
+          ],
+          "distractors": [
+            ":"
+          ],
+          "clue": "Nama objek, titik, nama properti, lalu tanda sama dengan.",
+          "explanation": "`hp.harga = 1500000;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan properti `nama` dari objek pertama di array `siswa`.",
+          "answer": [
+            "console",
+            ".",
+            "log",
+            "(",
+            "siswa",
+            "[",
+            "0",
+            "]",
+            ".",
+            "nama",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "1"
+          ],
+          "clue": "Ambil elemen indeks 0 dulu, baru propertinya.",
+          "explanation": "`console.log(siswa[0].nama);`"
+        }
+      ]
     },
     {
       "level_no": 8,
-      "title": "DOM: Mengubah Halaman"
+      "title": "DOM: Mengubah Halaman",
+      "cards": [
+        {
+          "title": "Apa itu DOM?",
+          "body": [
+            "**DOM** (Document Object Model) adalah cara browser menyajikan halaman HTML sebagai pohon objek yang bisa dibaca dan diubah oleh JavaScript. Pintu masuknya adalah objek `document`.",
+            "",
+            "Untuk mengubah sebuah elemen, ambil dulu elemennya:",
+            "• `document.getElementById(\"judul\")` mengambil elemen dengan `id=\"judul\"`.",
+            "• `document.querySelector(\".kartu\")` mengambil elemen **pertama** yang cocok dengan selector CSS.",
+            "• `document.querySelectorAll(\"li\")` mengambil **semua** elemen yang cocok."
+          ],
+          "code": [
+            "<h1 id=\"judul\">Halo</h1>",
+            "<p class=\"info\">Selamat datang</p>",
+            "",
+            "<script>",
+            "  const judul = document.getElementById(\"judul\");",
+            "  const info = document.querySelector(\".info\");",
+            "</script>"
+          ]
+        },
+        {
+          "title": "Mengubah isi dan gaya",
+          "body": [
+            "• `textContent` mengganti teks elemen. Tag HTML di dalamnya ditampilkan apa adanya sebagai teks.",
+            "• `innerHTML` mengganti isi elemen dan **membaca** tag HTML di dalamnya. Jangan isi `innerHTML` dengan teks dari pengguna.",
+            "• `style.properti` mengubah CSS. Nama properti ditulis camelCase: `background-color` menjadi `backgroundColor`."
+          ],
+          "code": [
+            "judul.textContent = \"Misi Koding\";",
+            "info.innerHTML = \"Skor: <b>90</b>\";",
+            "judul.style.color = \"green\";",
+            "judul.style.backgroundColor = \"lightyellow\";"
+          ]
+        },
+        {
+          "title": "Class dan elemen baru",
+          "body": [
+            "`classList.add(\"aktif\")` menambah class, `classList.remove(\"aktif\")` menghapusnya, dan `classList.toggle(\"aktif\")` menambah kalau belum ada atau menghapus kalau sudah ada.",
+            "",
+            "Elemen baru dibuat dengan `document.createElement(\"li\")`, lalu dipasang ke halaman dengan `induk.appendChild(elemen)`."
+          ],
+          "code": [
+            "const daftar = document.querySelector(\"ul\");",
+            "const item = document.createElement(\"li\");",
+            "item.textContent = \"Mangga\";",
+            "daftar.appendChild(item);",
+            "",
+            "item.classList.add(\"baru\");"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "DOM adalah...",
+          "options": [
+            "Bahasa pemrograman baru pengganti JavaScript",
+            "Representasi halaman HTML sebagai objek yang bisa diubah oleh JavaScript",
+            "Nama lain untuk file CSS",
+            "Server tempat website disimpan"
+          ],
+          "answer": 1,
+          "clue": "Kepanjangannya Document Object Model.",
+          "explanation": "DOM menyajikan halaman sebagai pohon objek sehingga JavaScript bisa membaca dan mengubah isinya."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kode untuk mengambil elemen dengan `id=\"skor\"` adalah...",
+          "options": [
+            "document.getElementById(\"skor\")",
+            "document.getElementById(\"#skor\")",
+            "document.getId(\"skor\")",
+            "document.id(\"skor\")"
+          ],
+          "answer": 0,
+          "clue": "Nama method-nya panjang dan id ditulis tanpa tanda #.",
+          "explanation": "`getElementById` menerima nama id tanpa `#`. Tanda `#` hanya dipakai di selector CSS seperti `querySelector(\"#skor\")`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "`document.querySelector(\".kartu\")` akan mengambil...",
+          "options": [
+            "Semua elemen dengan class kartu",
+            "Elemen pertama yang memiliki class kartu",
+            "Elemen dengan id kartu",
+            "Elemen bertag <kartu>"
+          ],
+          "answer": 1,
+          "clue": "Titik di depan berarti class. querySelector hanya mengambil satu.",
+          "explanation": "`querySelector` mengembalikan elemen pertama yang cocok. Untuk mengambil semuanya, gunakan `querySelectorAll`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Method untuk mengambil semua elemen `<li>` di halaman adalah...",
+          "options": [
+            "document.querySelector(\"li\")",
+            "document.getElementById(\"li\")",
+            "document.querySelectorAll(\"li\")",
+            "document.getAll(\"li\")"
+          ],
+          "answer": 2,
+          "clue": "Nama method-nya diakhiri kata \"All\".",
+          "explanation": "`querySelectorAll(\"li\")` mengembalikan kumpulan semua elemen `<li>`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kode untuk mengganti teks elemen `judul` menjadi \"Selamat Datang\" adalah...",
+          "options": [
+            "judul.text = \"Selamat Datang\";",
+            "judul.textContent = \"Selamat Datang\";",
+            "judul.value(\"Selamat Datang\");",
+            "judul.write(\"Selamat Datang\");"
+          ],
+          "answer": 1,
+          "clue": "Properti yang berisi teks dari sebuah elemen.",
+          "explanation": "`textContent` mengganti teks di dalam elemen."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa perbedaan `innerHTML` dan `textContent` saat diisi `\"<b>Hai</b>\"`?",
+          "options": [
+            "Keduanya menampilkan Hai tebal",
+            "innerHTML menampilkan Hai tebal, textContent menampilkan tulisan <b>Hai</b> apa adanya",
+            "textContent menampilkan Hai tebal, innerHTML menampilkan <b>Hai</b>",
+            "Keduanya error"
+          ],
+          "answer": 1,
+          "clue": "Salah satunya membaca tag HTML, yang lain tidak.",
+          "explanation": "`innerHTML` memproses tag sehingga teks menjadi tebal, sedangkan `textContent` menampilkan tagnya sebagai teks biasa."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kode untuk mengubah warna latar elemen `kotak` menjadi kuning adalah...",
+          "options": [
+            "kotak.style.background-color = \"yellow\";",
+            "kotak.style.backgroundColor = \"yellow\";",
+            "kotak.css.backgroundColor = \"yellow\";",
+            "kotak.backgroundColor = \"yellow\";"
+          ],
+          "answer": 1,
+          "clue": "Di JavaScript, nama properti CSS ditulis camelCase.",
+          "explanation": "`background-color` ditulis `backgroundColor` di JavaScript, dan diakses lewat `style`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Method `classList.toggle(\"gelap\")` akan...",
+          "options": [
+            "Selalu menambah class gelap",
+            "Selalu menghapus class gelap",
+            "Menambah class gelap jika belum ada, menghapusnya jika sudah ada",
+            "Mengganti semua class menjadi gelap"
+          ],
+          "answer": 2,
+          "clue": "\"Toggle\" seperti saklar lampu: nyala dan mati bergantian.",
+          "explanation": "`toggle` membalik keadaan: ditambah kalau belum ada, dihapus kalau sudah ada."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Untuk membuat elemen `<li>` baru lewat JavaScript, gunakan...",
+          "options": [
+            "document.newElement(\"li\")",
+            "document.createElement(\"li\")",
+            "document.add(\"li\")",
+            "new li()"
+          ],
+          "answer": 1,
+          "clue": "\"create\" artinya membuat.",
+          "explanation": "`document.createElement(\"li\")` membuat elemen baru yang belum tampil sampai dipasang ke halaman."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Elemen baru yang sudah dibuat belum terlihat di halaman. Method untuk memasangnya ke dalam elemen induk adalah...",
+          "options": [
+            "induk.appendChild(elemen)",
+            "induk.push(elemen)",
+            "elemen.show()",
+            "document.write(elemen)"
+          ],
+          "answer": 0,
+          "clue": "\"append\" artinya menambahkan di akhir, \"child\" artinya anak.",
+          "explanation": "`appendChild` memasang elemen sebagai anak terakhir dari elemen induk."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk mengambil elemen ber-id `judul` ke konstanta `judul`.",
+          "answer": [
+            "const",
+            "judul",
+            "=",
+            "document",
+            ".",
+            "getElementById",
+            "(",
+            "\"judul\"",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "\"#judul\""
+          ],
+          "clue": "getElementById menerima nama id tanpa tanda #.",
+          "explanation": "`const judul = document.getElementById(\"judul\");`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk mengganti teks elemen `judul` menjadi \"Halo\".",
+          "answer": [
+            "judul",
+            ".",
+            "textContent",
+            "=",
+            "\"Halo\"",
+            ";"
+          ],
+          "distractors": [
+            "(",
+            ")"
+          ],
+          "clue": "textContent adalah properti, bukan method, jadi diberi nilai dengan `=`.",
+          "explanation": "`judul.textContent = \"Halo\";`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menambahkan class `aktif` pada elemen `tombol`.",
+          "answer": [
+            "tombol",
+            ".",
+            "classList",
+            ".",
+            "add",
+            "(",
+            "\"aktif\"",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "remove"
+          ],
+          "clue": "Lewat classList, lalu method untuk menambah.",
+          "explanation": "`tombol.classList.add(\"aktif\");`"
+        }
+      ]
     },
     {
       "level_no": 9,
-      "title": "Event: Merespons Klik"
+      "title": "Event: Merespons Klik",
+      "cards": [
+        {
+          "title": "addEventListener",
+          "body": [
+            "**Event** adalah kejadian di halaman, misalnya tombol diklik, tombol keyboard ditekan, atau isian diketik.",
+            "",
+            "`elemen.addEventListener(\"click\", fungsi)` mendaftarkan fungsi yang dijalankan **setiap kali** event itu terjadi. Fungsinya ditulis tanpa kurung pemanggilan, karena browser yang akan memanggilnya nanti."
+          ],
+          "code": [
+            "<button id=\"tombol\">Tambah</button>",
+            "<p id=\"angka\">0</p>",
+            "",
+            "<script>",
+            "  let hitung = 0;",
+            "  const tombol = document.getElementById(\"tombol\");",
+            "  tombol.addEventListener(\"click\", function () {",
+            "    hitung++;",
+            "    document.getElementById(\"angka\").textContent = hitung;",
+            "  });",
+            "</script>"
+          ]
+        },
+        {
+          "title": "Jenis event dan isian",
+          "body": [
+            "Event yang sering dipakai:",
+            "• `click`: elemen diklik.",
+            "• `input`: isi kotak teks berubah setiap kali diketik.",
+            "• `keydown`: tombol keyboard ditekan.",
+            "• `submit`: form dikirim.",
+            "",
+            "Isi kotak teks dibaca dari properti `value`. Hasilnya selalu **string**, jadi ubah dengan `Number()` kalau ingin dihitung."
+          ],
+          "code": [
+            "<input id=\"nama\">",
+            "<p id=\"sapa\"></p>",
+            "",
+            "<script>",
+            "  const nama = document.getElementById(\"nama\");",
+            "  nama.addEventListener(\"input\", () => {",
+            "    document.getElementById(\"sapa\").textContent = \"Halo \" + nama.value;",
+            "  });",
+            "</script>"
+          ]
+        },
+        {
+          "title": "Objek event dan preventDefault",
+          "body": [
+            "Fungsi pendengar menerima **objek event** (sering dinamai `e`) berisi detail kejadian. `e.target` adalah elemen yang memicu event, dan `e.key` berisi tombol keyboard yang ditekan.",
+            "",
+            "Form yang dikirim biasanya memuat ulang halaman. `e.preventDefault()` membatalkan perilaku bawaan itu supaya JavaScript bisa mengolah datanya sendiri."
+          ],
+          "code": [
+            "const form = document.querySelector(\"form\");",
+            "form.addEventListener(\"submit\", (e) => {",
+            "  e.preventDefault();          // halaman tidak reload",
+            "  console.log(\"Form dikirim\");",
+            "});",
+            "",
+            "document.addEventListener(\"keydown\", (e) => {",
+            "  console.log(\"Tombol: \" + e.key);",
+            "});"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Event adalah...",
+          "options": [
+            "Variabel yang menyimpan angka",
+            "Kejadian di halaman seperti klik atau ketikan",
+            "Nama lain untuk fungsi",
+            "File JavaScript eksternal"
+          ],
+          "answer": 1,
+          "clue": "Sesuatu yang \"terjadi\" ketika pengguna berinteraksi.",
+          "explanation": "Event adalah kejadian, misalnya tombol diklik atau isian diketik, yang bisa direspons JavaScript."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Method untuk mendaftarkan fungsi yang dijalankan saat event terjadi adalah...",
+          "options": [
+            "addEventListener",
+            "getElementById",
+            "appendChild",
+            "console.log"
+          ],
+          "answer": 0,
+          "clue": "\"listener\" artinya pendengar.",
+          "explanation": "`addEventListener(jenis, fungsi)` membuat elemen \"mendengarkan\" event tertentu."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Nama event ketika sebuah tombol diklik adalah...",
+          "options": [
+            "\"press\"",
+            "\"click\"",
+            "\"tap\"",
+            "\"onclick\""
+          ],
+          "answer": 1,
+          "clue": "Ditulis tanpa awalan \"on\" di addEventListener.",
+          "explanation": "Nama event klik adalah `\"click\"`. Awalan `on` hanya dipakai pada atribut HTML seperti `onclick`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mengapa kode `tombol.addEventListener(\"click\", sapa());` salah?",
+          "options": [
+            "Karena nama event harus huruf besar",
+            "Karena sapa() langsung dijalankan sekarang, bukan saat tombol diklik",
+            "Karena addEventListener hanya menerima angka",
+            "Kode itu sudah benar"
+          ],
+          "answer": 1,
+          "clue": "Perhatikan tanda kurung setelah nama fungsi.",
+          "explanation": "`sapa()` memanggil fungsi saat itu juga dan yang didaftarkan adalah hasilnya. Seharusnya ditulis `sapa` tanpa kurung."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Properti untuk membaca isi kotak `<input>` adalah...",
+          "options": [
+            "text",
+            "textContent",
+            "value",
+            "content"
+          ],
+          "answer": 2,
+          "clue": "Nilai yang diketik pengguna.",
+          "explanation": "Isi kotak input dibaca dari `input.value`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kotak input berisi angka `5`. Apa hasil `input.value + 1`?",
+          "options": [
+            "6",
+            "\"51\"",
+            "undefined",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "value selalu berupa string.",
+          "explanation": "`value` adalah string \"5\", sehingga `+ 1` menggabungkan teks menjadi \"51\". Gunakan `Number(input.value) + 1` untuk mendapat 6."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Event yang terjadi setiap kali isi kotak teks berubah saat diketik adalah...",
+          "options": [
+            "\"submit\"",
+            "\"click\"",
+            "\"load\"",
+            "\"input\""
+          ],
+          "answer": 3,
+          "clue": "Namanya sama dengan nama tag kotak teks.",
+          "explanation": "Event `input` terpicu setiap kali isi kotak teks berubah."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi `e.preventDefault()` pada event `submit` berguna untuk...",
+          "options": [
+            "Menghapus form",
+            "Mencegah halaman dimuat ulang saat form dikirim",
+            "Mengirim form dua kali",
+            "Mengosongkan semua input"
+          ],
+          "answer": 1,
+          "clue": "\"prevent default\" artinya mencegah perilaku bawaan.",
+          "explanation": "Perilaku bawaan form adalah dikirim lalu memuat ulang halaman. `preventDefault()` mencegahnya."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Di dalam fungsi pendengar, `e.target` berisi...",
+          "options": [
+            "Elemen yang memicu event",
+            "Jumlah klik",
+            "Waktu sekarang",
+            "Isi file HTML"
+          ],
+          "answer": 0,
+          "clue": "\"target\" adalah sasaran event.",
+          "explanation": "`e.target` menunjuk elemen tempat event terjadi, misalnya tombol yang diklik."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Variabel `n` mula-mula bernilai 0. Setiap kali tombol diklik, fungsi pendengar menjalankan `n = n + 2;` lalu menampilkan `n`. Angka berapa yang tampil setelah tombol diklik 3 kali?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          "answer": 3,
+          "clue": "Setiap klik menambah 2.",
+          "explanation": "Fungsi dijalankan setiap klik: 0 → 2 → 4 → 6."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode agar fungsi `sapa` dijalankan setiap kali `tombol` diklik.",
+          "answer": [
+            "tombol",
+            ".",
+            "addEventListener",
+            "(",
+            "\"click\"",
+            ",",
+            "sapa",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "sapa()"
+          ],
+          "clue": "Jenis event dulu, lalu nama fungsi tanpa kurung pemanggilan.",
+          "explanation": "`tombol.addEventListener(\"click\", sapa);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menyimpan isi kotak `input` ke konstanta `nama`.",
+          "answer": [
+            "const",
+            "nama",
+            "=",
+            "input",
+            ".",
+            "value",
+            ";"
+          ],
+          "distractors": [
+            "textContent"
+          ],
+          "clue": "Isi kotak input ada di properti value.",
+          "explanation": "`const nama = input.value;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk mencegah form memuat ulang halaman di dalam fungsi pendengar `submit`.",
+          "answer": [
+            "e",
+            ".",
+            "preventDefault",
+            "(",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "stop"
+          ],
+          "clue": "Panggil method pada objek event `e`.",
+          "explanation": "`e.preventDefault();`"
+        }
+      ]
     },
     {
       "level_no": 10,

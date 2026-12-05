@@ -1060,19 +1060,914 @@
     },
     {
       "level_no": 6,
-      "title": "Menambah Data (INSERT)"
+      "title": "Menambah Data (INSERT)",
+      "cards": [
+        {
+          "title": "INSERT INTO ... VALUES",
+          "body": [
+            "`INSERT INTO` menambah baris baru ke tabel. Tulis nama tabel, daftar kolom di dalam kurung, lalu `VALUES` beserta nilainya dengan **urutan yang sama** seperti daftar kolom.",
+            "",
+            "Teks dan tanggal ditulis di dalam kutip tunggal (`'Bandung'`), sedangkan angka ditulis tanpa kutip."
+          ],
+          "code": [
+            "INSERT INTO siswa (id, nama, kota, nilai)",
+            "VALUES (9, 'Indah', 'Bandung', 88);"
+          ]
+        },
+        {
+          "title": "Banyak baris dan kolom yang dilewati",
+          "body": [
+            "Beberapa baris bisa ditambah sekaligus: pisahkan setiap kelompok nilai dengan koma.",
+            "",
+            "Kolom yang tidak ditulis di daftar kolom akan diisi nilai bawaan (`DEFAULT`) atau `NULL`, yang berarti kosong. Kolom `id` yang bertipe `AUTO_INCREMENT` boleh dilewati karena database mengisinya otomatis."
+          ],
+          "code": [
+            "INSERT INTO siswa (nama, kota)",
+            "VALUES ('Joko', 'Bogor'),",
+            "       ('Kiki', 'Depok');",
+            "-- id terisi otomatis, nilai menjadi NULL"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Perintah SQL untuk menambah baris baru ke sebuah tabel adalah...",
+          "options": [
+            "ADD ROW",
+            "INSERT INTO",
+            "UPDATE",
+            "CREATE"
+          ],
+          "answer": 1,
+          "clue": "\"insert\" artinya menyisipkan.",
+          "explanation": "`INSERT INTO nama_tabel ... VALUES ...` menambah baris baru."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci yang diikuti daftar nilai pada perintah INSERT adalah...",
+          "options": [
+            "SET",
+            "WHERE",
+            "VALUES",
+            "DATA"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"nilai-nilai\".",
+          "explanation": "Nilai-nilai untuk baris baru ditulis setelah `VALUES`, di dalam kurung."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Penulisan nilai teks yang benar pada perintah INSERT adalah...",
+          "options": [
+            "Bandung",
+            "'Bandung'",
+            "(Bandung)",
+            "[Bandung]"
+          ],
+          "answer": 1,
+          "clue": "Teks dibungkus tanda kutip.",
+          "explanation": "Teks ditulis di dalam kutip tunggal: `'Bandung'`. Tanpa kutip, SQL menganggapnya nama kolom."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query mana yang benar untuk menambah siswa bernama Lia dengan nilai 80?",
+          "options": [
+            "INSERT INTO siswa (nama, nilai) VALUES ('Lia', 80);",
+            "INSERT siswa VALUES nama = 'Lia', nilai = 80;",
+            "ADD INTO siswa (nama, nilai) VALUES ('Lia', 80);",
+            "INSERT INTO siswa VALUES (nama 'Lia', nilai 80);"
+          ],
+          "answer": 0,
+          "clue": "Pola: INSERT INTO tabel (kolom) VALUES (nilai).",
+          "explanation": "Daftar kolom di dalam kurung, lalu `VALUES` dengan nilai yang urutannya sama."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada `INSERT INTO siswa (nama, nilai) VALUES (80, 'Lia');`, apa masalahnya?",
+          "options": [
+            "Tidak ada masalah",
+            "Urutan nilai tidak sesuai urutan kolom",
+            "VALUES harus huruf kecil",
+            "Tabel siswa tidak boleh diisi"
+          ],
+          "answer": 1,
+          "clue": "Nilai pertama masuk ke kolom pertama.",
+          "explanation": "80 akan masuk ke kolom `nama` dan 'Lia' ke kolom `nilai`. Urutan nilai harus mengikuti urutan kolom."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Bagaimana cara menambah dua baris sekaligus dengan satu perintah INSERT?",
+          "options": [
+            "Menulis dua kata VALUES",
+            "Memisahkan setiap kelompok nilai dengan koma",
+            "Menambahkan kata DOUBLE",
+            "Tidak bisa, harus dua perintah"
+          ],
+          "answer": 1,
+          "clue": "VALUES (...), (...);",
+          "explanation": "Contoh: `VALUES ('Joko', 'Bogor'), ('Kiki', 'Depok');` menambah dua baris."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kolom yang tidak disebut pada perintah INSERT (dan tidak punya nilai bawaan) akan berisi...",
+          "options": [
+            "0",
+            "Teks kosong",
+            "NULL",
+            "Nilai baris sebelumnya"
+          ],
+          "answer": 2,
+          "clue": "Nilai khusus yang berarti \"tidak ada isinya\".",
+          "explanation": "Kolom yang dilewati diisi `NULL`, kecuali punya `DEFAULT` atau `AUTO_INCREMENT`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kolom `id` bertipe `AUTO_INCREMENT` berarti...",
+          "options": [
+            "Nilainya harus diisi manual setiap kali",
+            "Nilainya bertambah otomatis untuk setiap baris baru",
+            "Nilainya selalu 0",
+            "Kolom itu tidak bisa dibaca"
+          ],
+          "answer": 1,
+          "clue": "\"auto\" = otomatis, \"increment\" = bertambah.",
+          "explanation": "Database mengisi `id` dengan angka berikutnya secara otomatis, jadi kolom ini boleh dilewati saat INSERT."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tabel `siswa` punya `id` sebagai PRIMARY KEY dan sudah ada baris dengan `id = 1`. Apa yang terjadi jika kita INSERT baris baru dengan `id = 1` lagi?",
+          "options": [
+            "Baris lama tertimpa",
+            "Muncul error karena id harus unik",
+            "Kedua baris disimpan",
+            "id baru otomatis menjadi 2"
+          ],
+          "answer": 1,
+          "clue": "Primary key tidak boleh kembar.",
+          "explanation": "PRIMARY KEY wajib unik. INSERT dengan id yang sudah ada ditolak dengan error."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Setelah menjalankan `INSERT INTO kelas (id, nama_kelas) VALUES (4, 'X-D');`, query untuk memastikan data sudah masuk adalah...",
+          "options": [
+            "SHOW kelas;",
+            "SELECT * FROM kelas;",
+            "CHECK kelas;",
+            "INSERT * FROM kelas;"
+          ],
+          "answer": 1,
+          "clue": "Membaca data selalu memakai SELECT.",
+          "explanation": "`SELECT * FROM kelas;` menampilkan semua baris, termasuk baris yang baru ditambahkan."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menambah kelas dengan id 4 dan nama 'X-D' ke tabel `kelas`.",
+          "answer": [
+            "INSERT INTO",
+            "kelas",
+            "(id, nama_kelas)",
+            "VALUES",
+            "(4, 'X-D')",
+            ";"
+          ],
+          "distractors": [
+            "SET"
+          ],
+          "clue": "Nama tabel, daftar kolom, VALUES, lalu nilainya.",
+          "explanation": "`INSERT INTO kelas (id, nama_kelas) VALUES (4, 'X-D');`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menambah dua siswa sekaligus: Joko dari Bogor dan Kiki dari Depok.",
+          "answer": [
+            "INSERT INTO siswa",
+            "(nama, kota)",
+            "VALUES",
+            "('Joko', 'Bogor')",
+            ",",
+            "('Kiki', 'Depok')",
+            ";"
+          ],
+          "distractors": [
+            "AND"
+          ],
+          "clue": "Kelompok nilai dipisah koma, bukan AND.",
+          "explanation": "`INSERT INTO siswa (nama, kota) VALUES ('Joko', 'Bogor'), ('Kiki', 'Depok');`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menambah siswa bernama 'Lia' dengan nilai 80.",
+          "answer": [
+            "INSERT INTO",
+            "siswa",
+            "(nama, nilai)",
+            "VALUES",
+            "('Lia', 80)",
+            ";"
+          ],
+          "distractors": [
+            "(80, 'Lia')"
+          ],
+          "clue": "Urutan nilai harus sama dengan urutan kolom.",
+          "explanation": "`INSERT INTO siswa (nama, nilai) VALUES ('Lia', 80);`"
+        }
+      ]
     },
     {
       "level_no": 7,
-      "title": "Mengubah & Menghapus Data"
+      "title": "Mengubah & Menghapus Data",
+      "cards": [
+        {
+          "title": "UPDATE ... SET ... WHERE",
+          "body": [
+            "`UPDATE` mengubah data yang sudah ada. Kolom yang diubah ditulis setelah `SET`. Beberapa kolom bisa diubah sekaligus dengan memisahkannya memakai koma.",
+            "",
+            "Nilai baru boleh dihitung dari nilai lama, misalnya `nilai = nilai + 5`.",
+            "",
+            "**Selalu tulis `WHERE`.** Tanpa `WHERE`, **semua** baris di tabel ikut berubah."
+          ],
+          "code": [
+            "UPDATE siswa",
+            "SET kota = 'Depok', nilai = 80",
+            "WHERE id = 2;",
+            "",
+            "-- tambah 5 poin untuk semua siswa kelas 1",
+            "UPDATE siswa SET nilai = nilai + 5 WHERE kelas_id = 1;"
+          ]
+        },
+        {
+          "title": "DELETE FROM ... WHERE",
+          "body": [
+            "`DELETE FROM` menghapus baris yang cocok dengan syarat `WHERE`. Strukturnya tetap ada; hanya barisnya yang hilang.",
+            "",
+            "`DELETE FROM siswa;` tanpa WHERE menghapus **semua** baris, sedangkan `DROP TABLE siswa;` menghapus tabelnya beserta strukturnya.",
+            "",
+            "Kebiasaan aman: jalankan `SELECT` dengan `WHERE` yang sama dulu untuk melihat baris mana yang akan terkena."
+          ],
+          "code": [
+            "SELECT * FROM siswa WHERE nilai < 60;  -- cek dulu",
+            "DELETE FROM siswa WHERE nilai < 60;    -- baru hapus"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci yang dipakai bersama `UPDATE` untuk menentukan kolom dan nilai barunya adalah...",
+          "options": [
+            "VALUES",
+            "SET",
+            "INTO",
+            "CHANGE"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"atur\" atau \"tetapkan\".",
+          "explanation": "Pola UPDATE: `UPDATE tabel SET kolom = nilai WHERE syarat;`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query untuk mengubah kota siswa ber-id 3 menjadi 'Depok' adalah...",
+          "options": [
+            "UPDATE siswa SET kota = 'Depok' WHERE id = 3;",
+            "UPDATE siswa kota = 'Depok' id = 3;",
+            "SET siswa kota = 'Depok' WHERE id = 3;",
+            "UPDATE kota = 'Depok' FROM siswa WHERE id = 3;"
+          ],
+          "answer": 0,
+          "clue": "UPDATE tabel, SET kolom, WHERE syarat.",
+          "explanation": "`UPDATE siswa SET kota = 'Depok' WHERE id = 3;` hanya mengubah baris ber-id 3."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Cara mengubah dua kolom sekaligus pada satu perintah UPDATE adalah...",
+          "options": [
+            "SET kota = 'Bogor' AND nilai = 90",
+            "SET kota = 'Bogor', nilai = 90",
+            "SET kota = 'Bogor' SET nilai = 90",
+            "SET (kota, nilai) = 'Bogor' 90"
+          ],
+          "answer": 1,
+          "clue": "Pemisahnya sama seperti daftar kolom di SELECT.",
+          "explanation": "Beberapa kolom di `SET` dipisah dengan koma."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Nilai siswa ber-id 5 adalah 70. Berapa nilainya setelah `UPDATE siswa SET nilai = nilai + 10 WHERE id = 5;`?",
+          "options": [
+            "10",
+            "70",
+            "80",
+            "7010"
+          ],
+          "answer": 2,
+          "clue": "Nilai baru dihitung dari nilai lama.",
+          "explanation": "`nilai + 10` memakai nilai lama 70, jadi hasilnya 80."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa yang terjadi jika `DELETE FROM siswa;` dijalankan tanpa WHERE?",
+          "options": [
+            "Tidak terjadi apa-apa",
+            "Hanya baris pertama terhapus",
+            "Semua baris di tabel siswa terhapus",
+            "Tabel siswa ikut hilang beserta strukturnya"
+          ],
+          "answer": 2,
+          "clue": "Tanpa syarat berarti berlaku untuk semua baris.",
+          "explanation": "Semua baris terhapus, tetapi tabel dan kolomnya tetap ada. Yang menghapus tabel adalah `DROP TABLE`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query untuk menghapus semua siswa yang nilainya di bawah 60 adalah...",
+          "options": [
+            "DELETE siswa WHERE nilai < 60;",
+            "DELETE FROM siswa WHERE nilai < 60;",
+            "DROP FROM siswa WHERE nilai < 60;",
+            "REMOVE FROM siswa WHERE nilai < 60;"
+          ],
+          "answer": 1,
+          "clue": "Hapus baris memakai DELETE FROM.",
+          "explanation": "`DELETE FROM siswa WHERE nilai < 60;` menghapus hanya baris yang memenuhi syarat."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perbedaan `DELETE FROM siswa;` dan `DROP TABLE siswa;` adalah...",
+          "options": [
+            "Tidak ada bedanya",
+            "DELETE menghapus isi baris, DROP menghapus tabel beserta strukturnya",
+            "DELETE menghapus tabel, DROP hanya menghapus satu baris",
+            "DROP hanya bisa dipakai pada tabel kosong"
+          ],
+          "answer": 1,
+          "clue": "Satu menghapus isi, satu menghapus wadahnya.",
+          "explanation": "Setelah DELETE, tabel masih ada tetapi kosong. Setelah DROP, tabel tidak ada lagi."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kebiasaan yang aman sebelum menjalankan `DELETE ... WHERE nilai < 60;` adalah...",
+          "options": [
+            "Menjalankan SELECT dengan WHERE yang sama untuk melihat baris yang akan terhapus",
+            "Menghapus WHERE supaya lebih cepat",
+            "Menjalankan DROP TABLE dulu",
+            "Mematikan database"
+          ],
+          "answer": 0,
+          "clue": "Lihat dulu sebelum menghapus.",
+          "explanation": "`SELECT * FROM siswa WHERE nilai < 60;` menunjukkan baris mana yang akan terhapus, sehingga kesalahan syarat bisa dicegah."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa yang terjadi pada query `UPDATE siswa SET kota = 'Bogor';`?",
+          "options": [
+            "Hanya siswa pertama pindah ke Bogor",
+            "Muncul error karena tidak ada WHERE",
+            "Kota semua siswa berubah menjadi Bogor",
+            "Kolom kota dihapus"
+          ],
+          "answer": 2,
+          "clue": "Tidak ada syarat yang membatasi baris.",
+          "explanation": "Tanpa WHERE, UPDATE berlaku untuk semua baris. Kesalahan ini sering terjadi, jadi selalu periksa WHERE."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Untuk menghapus siswa bernama Budi dan berasal dari Bandung saja, syarat WHERE yang tepat adalah...",
+          "options": [
+            "WHERE nama = 'Budi' OR kota = 'Bandung'",
+            "WHERE nama = 'Budi' AND kota = 'Bandung'",
+            "WHERE nama, kota = 'Budi', 'Bandung'",
+            "WHERE 'Budi' AND 'Bandung'"
+          ],
+          "answer": 1,
+          "clue": "Kedua syarat harus terpenuhi.",
+          "explanation": "`AND` mengharuskan kedua syarat benar. `OR` justru akan menghapus semua Budi dan semua siswa dari Bandung."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk mengubah nilai siswa ber-id 2 menjadi 95.",
+          "answer": [
+            "UPDATE",
+            "siswa",
+            "SET",
+            "nilai = 95",
+            "WHERE",
+            "id = 2",
+            ";"
+          ],
+          "distractors": [
+            "VALUES"
+          ],
+          "clue": "UPDATE tabel, SET kolom, WHERE syarat.",
+          "explanation": "`UPDATE siswa SET nilai = 95 WHERE id = 2;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menambah 5 poin ke nilai semua siswa di kelas_id 1.",
+          "answer": [
+            "UPDATE siswa",
+            "SET",
+            "nilai = nilai + 5",
+            "WHERE",
+            "kelas_id = 1",
+            ";"
+          ],
+          "distractors": [
+            "nilai = 5"
+          ],
+          "clue": "Nilai baru dihitung dari nilai lama.",
+          "explanation": "`UPDATE siswa SET nilai = nilai + 5 WHERE kelas_id = 1;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menghapus siswa dari kota 'Bogor'.",
+          "answer": [
+            "DELETE",
+            "FROM",
+            "siswa",
+            "WHERE",
+            "kota = 'Bogor'",
+            ";"
+          ],
+          "distractors": [
+            "DROP"
+          ],
+          "clue": "Hapus baris memakai DELETE FROM, bukan DROP.",
+          "explanation": "`DELETE FROM siswa WHERE kota = 'Bogor';`"
+        }
+      ]
     },
     {
       "level_no": 8,
-      "title": "Menggabungkan Tabel (JOIN)"
+      "title": "Menggabungkan Tabel (JOIN)",
+      "cards": [
+        {
+          "title": "Kenapa data dipisah ke beberapa tabel?",
+          "body": [
+            "Daripada menulis nama kelas berulang di setiap baris siswa, nama kelas disimpan sekali di tabel `kelas`. Tabel `siswa` cukup menyimpan `kelas_id` yang menunjuk ke `kelas.id`.",
+            "",
+            "Kolom yang menunjuk ke primary key tabel lain disebut **foreign key** (kunci tamu). Dengan cara ini, mengganti nama kelas cukup dilakukan di satu tempat."
+          ],
+          "code": [
+            "-- kelas                 siswa",
+            "-- id | nama_kelas       id | nama  | kelas_id",
+            "--  1 | X-A               1 | Andi  | 1",
+            "--  2 | X-B               2 | Citra | 2"
+          ]
+        },
+        {
+          "title": "JOIN ... ON",
+          "body": [
+            "`JOIN` (sama dengan `INNER JOIN`) menggabungkan baris dua tabel yang syarat `ON`-nya cocok. Baris yang tidak punya pasangan tidak ditampilkan.",
+            "",
+            "Tulis kolom lengkap dengan nama tabelnya (`siswa.nama`) supaya jelas asalnya. Nama tabel bisa disingkat dengan **alias**: `FROM siswa s` lalu `s.nama`."
+          ],
+          "code": [
+            "SELECT s.nama, k.nama_kelas",
+            "FROM siswa s",
+            "JOIN kelas k ON s.kelas_id = k.id",
+            "WHERE k.nama_kelas = 'X-A';"
+          ]
+        },
+        {
+          "title": "LEFT JOIN",
+          "body": [
+            "`LEFT JOIN` menampilkan **semua** baris dari tabel kiri (yang ditulis setelah `FROM`), walaupun tidak punya pasangan di tabel kanan. Kolom dari tabel kanan berisi `NULL` untuk baris tanpa pasangan.",
+            "",
+            "Gunakan LEFT JOIN untuk mencari data yang belum punya pasangan, misalnya kelas yang belum punya siswa."
+          ],
+          "code": [
+            "SELECT k.nama_kelas, s.nama",
+            "FROM kelas k",
+            "LEFT JOIN siswa s ON s.kelas_id = k.id;",
+            "-- kelas tanpa siswa tetap tampil dengan nama = NULL"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "`JOIN` digunakan untuk...",
+          "options": [
+            "Menghapus dua tabel",
+            "Menggabungkan baris dari dua tabel yang saling berhubungan",
+            "Mengurutkan data",
+            "Membuat tabel baru"
+          ],
+          "answer": 1,
+          "clue": "\"join\" artinya bergabung.",
+          "explanation": "JOIN menggabungkan baris dua tabel berdasarkan kolom penghubung."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk menulis syarat penghubung pada JOIN adalah...",
+          "options": [
+            "WHERE",
+            "ON",
+            "BY",
+            "WITH"
+          ],
+          "answer": 1,
+          "clue": "Ditulis tepat setelah nama tabel kedua.",
+          "explanation": "Contoh: `JOIN kelas ON siswa.kelas_id = kelas.id`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kolom `siswa.kelas_id` yang menunjuk ke `kelas.id` disebut...",
+          "options": [
+            "Primary key",
+            "Foreign key",
+            "Auto increment",
+            "Alias"
+          ],
+          "answer": 1,
+          "clue": "Kunci yang berasal dari tabel lain.",
+          "explanation": "Foreign key adalah kolom yang menunjuk ke primary key tabel lain."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mengapa nama kolom pada JOIN sering ditulis `siswa.nama`, bukan hanya `nama`?",
+          "options": [
+            "Supaya query lebih panjang",
+            "Supaya jelas kolom itu berasal dari tabel mana",
+            "Karena wajib untuk semua query SELECT",
+            "Supaya nama tabel berubah"
+          ],
+          "answer": 1,
+          "clue": "Dua tabel bisa punya kolom bernama sama, misalnya `id`.",
+          "explanation": "Menulis nama tabel di depan kolom mencegah kebingungan ketika kedua tabel punya kolom bernama sama."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Syarat ON yang benar untuk menggabungkan `siswa` dan `kelas` adalah...",
+          "options": [
+            "ON siswa.id = kelas.id",
+            "ON siswa.kelas_id = kelas.id",
+            "ON siswa.nama = kelas.nama_kelas",
+            "ON siswa = kelas"
+          ],
+          "answer": 1,
+          "clue": "Pasangkan foreign key dengan primary key yang ditunjuknya.",
+          "explanation": "`siswa.kelas_id` menunjuk ke `kelas.id`, jadi keduanya yang dipasangkan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada `FROM siswa s JOIN kelas k ON ...`, huruf `s` dan `k` disebut...",
+          "options": [
+            "Alias (nama singkat tabel)",
+            "Nama kolom",
+            "Fungsi agregat",
+            "Kata kunci SQL"
+          ],
+          "answer": 0,
+          "clue": "Nama panggilan pendek.",
+          "explanation": "`s` dan `k` adalah alias, sehingga `siswa.nama` cukup ditulis `s.nama`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada INNER JOIN, siswa yang `kelas_id`-nya tidak cocok dengan kelas mana pun akan...",
+          "options": [
+            "Tampil dengan nama_kelas NULL",
+            "Tidak ditampilkan",
+            "Menyebabkan error",
+            "Tampil dua kali"
+          ],
+          "answer": 1,
+          "clue": "INNER JOIN hanya menampilkan baris yang punya pasangan.",
+          "explanation": "INNER JOIN hanya mengambil baris yang cocok di kedua tabel."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kita ingin menampilkan semua kelas, termasuk kelas yang belum punya siswa. JOIN yang tepat adalah...",
+          "options": [
+            "FROM siswa JOIN kelas",
+            "FROM kelas LEFT JOIN siswa",
+            "FROM siswa INNER JOIN kelas",
+            "FROM kelas DELETE JOIN siswa"
+          ],
+          "answer": 1,
+          "clue": "Tabel yang ingin ditampilkan semua barisnya ditaruh di kiri.",
+          "explanation": "LEFT JOIN menampilkan semua baris tabel kiri (`kelas`). Kelas tanpa siswa tetap tampil dengan kolom siswa bernilai NULL."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada LEFT JOIN, kolom dari tabel kanan untuk baris yang tidak punya pasangan berisi...",
+          "options": [
+            "0",
+            "Teks kosong",
+            "NULL",
+            "Nilai baris sebelumnya"
+          ],
+          "answer": 2,
+          "clue": "Nilai khusus yang berarti tidak ada.",
+          "explanation": "Baris tanpa pasangan tetap tampil, dan kolom tabel kanannya diisi NULL."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query mana yang menampilkan nama siswa beserta nama kelasnya, khusus kelas 'X-B'?",
+          "options": [
+            "SELECT siswa.nama, kelas.nama_kelas FROM siswa JOIN kelas ON siswa.kelas_id = kelas.id WHERE kelas.nama_kelas = 'X-B';",
+            "SELECT nama FROM siswa WHERE kelas = 'X-B';",
+            "SELECT * FROM siswa, kelas WHERE 'X-B';",
+            "JOIN siswa kelas WHERE nama_kelas = 'X-B';"
+          ],
+          "answer": 0,
+          "clue": "JOIN dulu, baru saring dengan WHERE.",
+          "explanation": "WHERE ditulis setelah JOIN ... ON untuk menyaring hasil gabungan."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menampilkan nama siswa beserta nama kelasnya.",
+          "answer": [
+            "SELECT siswa.nama, kelas.nama_kelas",
+            "FROM siswa",
+            "JOIN kelas",
+            "ON",
+            "siswa.kelas_id = kelas.id",
+            ";"
+          ],
+          "distractors": [
+            "WHERE"
+          ],
+          "clue": "SELECT, FROM tabel pertama, JOIN tabel kedua, lalu ON syaratnya.",
+          "explanation": "`SELECT siswa.nama, kelas.nama_kelas FROM siswa JOIN kelas ON siswa.kelas_id = kelas.id;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query dengan alias `s` dan `k` untuk menampilkan nama siswa dan nama kelas.",
+          "answer": [
+            "SELECT s.nama, k.nama_kelas",
+            "FROM siswa s",
+            "JOIN kelas k",
+            "ON s.kelas_id = k.id",
+            ";"
+          ],
+          "distractors": [
+            "ON s.id = k.id"
+          ],
+          "clue": "Alias ditulis langsung setelah nama tabel. Pasangkan kelas_id dengan id.",
+          "explanation": "`SELECT s.nama, k.nama_kelas FROM siswa s JOIN kelas k ON s.kelas_id = k.id;`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query yang menampilkan semua kelas beserta nama siswanya, termasuk kelas tanpa siswa.",
+          "answer": [
+            "SELECT k.nama_kelas, s.nama",
+            "FROM kelas k",
+            "LEFT JOIN",
+            "siswa s",
+            "ON s.kelas_id = k.id",
+            ";"
+          ],
+          "distractors": [
+            "INNER JOIN"
+          ],
+          "clue": "Tabel yang ingin ditampilkan seluruhnya ditaruh setelah FROM.",
+          "explanation": "`SELECT k.nama_kelas, s.nama FROM kelas k LEFT JOIN siswa s ON s.kelas_id = k.id;`"
+        }
+      ]
     },
     {
       "level_no": 9,
-      "title": "Membuat Tabel"
+      "title": "Membuat Tabel",
+      "cards": [
+        {
+          "title": "CREATE TABLE dan tipe data",
+          "body": [
+            "`CREATE TABLE` membuat tabel baru. Setiap kolom ditulis dengan nama dan **tipe data**-nya, dipisah koma:",
+            "• `INT`: bilangan bulat (umur, nilai, id).",
+            "• `VARCHAR(n)`: teks dengan panjang maksimal n karakter.",
+            "• `TEXT`: teks panjang (deskripsi, isi artikel).",
+            "• `DECIMAL(p, s)`: angka desimal yang tepat, misalnya harga.",
+            "• `DATE`: tanggal dengan format `'2026-12-05'`.",
+            "• `BOOLEAN`: benar/salah."
+          ],
+          "code": [
+            "CREATE TABLE buku (",
+            "  id INT,",
+            "  judul VARCHAR(100),",
+            "  harga DECIMAL(10, 2),",
+            "  terbit DATE",
+            ");"
+          ]
+        },
+        {
+          "title": "Constraint: aturan kolom",
+          "body": [
+            "**Constraint** adalah aturan yang dijaga database untuk setiap baris:",
+            "• `PRIMARY KEY`: unik dan tidak boleh kosong; identitas tiap baris.",
+            "• `AUTO_INCREMENT`: nilai bertambah otomatis (MySQL/MariaDB).",
+            "• `NOT NULL`: kolom wajib diisi.",
+            "• `UNIQUE`: tidak boleh ada nilai kembar, misalnya email.",
+            "• `DEFAULT nilai`: nilai yang dipakai kalau kolom tidak diisi.",
+            "• `FOREIGN KEY (kolom) REFERENCES tabel(id)`: kolom harus menunjuk baris yang ada di tabel lain."
+          ],
+          "code": [
+            "CREATE TABLE peminjaman (",
+            "  id INT PRIMARY KEY AUTO_INCREMENT,",
+            "  siswa_id INT NOT NULL,",
+            "  kode VARCHAR(10) UNIQUE,",
+            "  status VARCHAR(10) DEFAULT 'pinjam',",
+            "  FOREIGN KEY (siswa_id) REFERENCES siswa(id)",
+            ");"
+          ]
+        },
+        {
+          "title": "Mengubah dan menghapus tabel",
+          "body": [
+            "`ALTER TABLE` mengubah struktur tabel yang sudah ada, misalnya menambah kolom dengan `ADD`. Data lama tetap tersimpan.",
+            "",
+            "`DROP TABLE` menghapus tabel beserta seluruh isinya. Perintah ini tidak bisa dibatalkan, jadi gunakan dengan hati-hati."
+          ],
+          "code": [
+            "ALTER TABLE buku ADD penulis VARCHAR(50);",
+            "",
+            "DROP TABLE buku;  -- tabel dan isinya hilang"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Perintah untuk membuat tabel baru adalah...",
+          "options": [
+            "NEW TABLE",
+            "MAKE TABLE",
+            "CREATE TABLE",
+            "INSERT TABLE"
+          ],
+          "answer": 2,
+          "clue": "\"create\" artinya membuat.",
+          "explanation": "`CREATE TABLE nama (...)` membuat tabel baru beserta kolom-kolomnya."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tipe data yang paling cocok untuk kolom `umur` adalah...",
+          "options": [
+            "VARCHAR(3)",
+            "INT",
+            "DATE",
+            "TEXT"
+          ],
+          "answer": 1,
+          "clue": "Umur adalah bilangan bulat.",
+          "explanation": "`INT` menyimpan bilangan bulat dan bisa dihitung, misalnya dibandingkan atau dirata-rata."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Arti `VARCHAR(50)` adalah...",
+          "options": [
+            "Angka maksimal 50",
+            "Teks dengan panjang maksimal 50 karakter",
+            "Tepat 50 baris",
+            "Tanggal ke-50"
+          ],
+          "answer": 1,
+          "clue": "Angka di dalam kurung adalah batas panjang.",
+          "explanation": "`VARCHAR(50)` menyimpan teks sampai 50 karakter."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tipe data yang tepat untuk menyimpan tanggal lahir adalah...",
+          "options": [
+            "INT",
+            "DATE",
+            "BOOLEAN",
+            "DECIMAL"
+          ],
+          "answer": 1,
+          "clue": "Namanya sama dengan arti \"tanggal\" dalam bahasa Inggris.",
+          "explanation": "`DATE` menyimpan tanggal dengan format `'YYYY-MM-DD'`, misalnya `'2012-05-17'`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Constraint `NOT NULL` pada sebuah kolom berarti...",
+          "options": [
+            "Kolom boleh kosong",
+            "Kolom wajib diisi",
+            "Kolom selalu bernilai 0",
+            "Kolom tidak bisa dibaca"
+          ],
+          "answer": 1,
+          "clue": "NULL artinya kosong.",
+          "explanation": "`NOT NULL` menolak baris yang tidak mengisi kolom tersebut."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kolom `email` tidak boleh ada yang kembar antar pengguna. Constraint yang tepat adalah...",
+          "options": [
+            "DEFAULT",
+            "UNIQUE",
+            "AUTO_INCREMENT",
+            "TEXT"
+          ],
+          "answer": 1,
+          "clue": "\"unique\" artinya satu-satunya.",
+          "explanation": "`UNIQUE` menolak nilai yang sudah dipakai baris lain."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada kolom `status VARCHAR(10) DEFAULT 'aktif'`, jika INSERT tidak mengisi kolom status, nilainya menjadi...",
+          "options": [
+            "NULL",
+            "'aktif'",
+            "0",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "DEFAULT adalah nilai bawaan.",
+          "explanation": "Nilai `DEFAULT` dipakai ketika kolom tidak diisi saat INSERT."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perintah untuk menambah kolom `alamat` ke tabel `siswa` yang sudah ada adalah...",
+          "options": [
+            "ALTER TABLE siswa ADD alamat VARCHAR(100);",
+            "UPDATE TABLE siswa ADD alamat;",
+            "INSERT INTO siswa COLUMN alamat;",
+            "CREATE TABLE siswa ADD alamat;"
+          ],
+          "answer": 0,
+          "clue": "Mengubah struktur tabel memakai ALTER TABLE.",
+          "explanation": "`ALTER TABLE ... ADD ...` menambah kolom tanpa menghapus data yang sudah ada."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Pada `FOREIGN KEY (kelas_id) REFERENCES kelas(id)`, apa yang terjadi jika kita INSERT siswa dengan `kelas_id = 99` padahal kelas 99 tidak ada?",
+          "options": [
+            "Kelas 99 dibuat otomatis",
+            "INSERT ditolak karena kelas_id harus menunjuk kelas yang ada",
+            "kelas_id diubah menjadi NULL",
+            "Siswa tersimpan tanpa masalah"
+          ],
+          "answer": 1,
+          "clue": "Foreign key menjaga hubungan antartabel tetap valid.",
+          "explanation": "Database menolak nilai foreign key yang tidak punya pasangan di tabel rujukan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tipe data yang paling tepat untuk menyimpan harga seperti 15000.50 adalah...",
+          "options": [
+            "INT",
+            "DECIMAL(10, 2)",
+            "VARCHAR(10)",
+            "BOOLEAN"
+          ],
+          "answer": 1,
+          "clue": "Butuh angka dengan dua digit di belakang koma yang tepat.",
+          "explanation": "`DECIMAL(10, 2)` menyimpan angka sampai 10 digit, dua di antaranya di belakang koma, tanpa pembulatan."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk membuat tabel `guru` dengan kolom `id` (INT, primary key) dan `nama` (VARCHAR(50)).",
+          "answer": [
+            "CREATE TABLE",
+            "guru",
+            "(",
+            "id INT PRIMARY KEY",
+            ",",
+            "nama VARCHAR(50)",
+            ")",
+            ";"
+          ],
+          "distractors": [
+            "VALUES"
+          ],
+          "clue": "Nama tabel, lalu daftar kolom di dalam kurung yang dipisah koma.",
+          "explanation": "`CREATE TABLE guru (id INT PRIMARY KEY, nama VARCHAR(50));`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menambah kolom `email` bertipe VARCHAR(100) ke tabel `guru`.",
+          "answer": [
+            "ALTER TABLE",
+            "guru",
+            "ADD",
+            "email",
+            "VARCHAR(100)",
+            ";"
+          ],
+          "distractors": [
+            "INSERT"
+          ],
+          "clue": "Ubah struktur dengan ALTER TABLE, lalu ADD kolom baru.",
+          "explanation": "`ALTER TABLE guru ADD email VARCHAR(100);`"
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun definisi kolom `nama` bertipe VARCHAR(50) yang wajib diisi.",
+          "answer": [
+            "nama",
+            "VARCHAR(50)",
+            "NOT",
+            "NULL"
+          ],
+          "distractors": [
+            "DEFAULT"
+          ],
+          "clue": "Nama kolom, tipe data, lalu constraint.",
+          "explanation": "`nama VARCHAR(50) NOT NULL`"
+        }
+      ]
     },
     {
       "level_no": 10,
