@@ -56,6 +56,8 @@ class AiTutorService
                 'headers' => $headers,
                 'json'    => [
                     'model'    => $this->config->aiModel,
+                    'stream'   => false, // 9Router mengirim format streaming kalau tidak diminta eksplisit
+
                     'messages' => [
                         ['role' => 'system', 'content' => $system],
                         ['role' => 'user', 'content' => $user],
@@ -64,6 +66,14 @@ class AiTutorService
             ]);
 
             if ($response->getStatusCode() !== 200) {
+                // Catat penyebabnya (key salah, kuota habis, model tidak ada); API key tidak ikut tercatat
+                $error = json_decode($response->getBody(), true)['error']['message'] ?? substr((string) $response->getBody(), 0, 200);
+                log_message('error', 'AI tutor ditolak server AI (HTTP {status}, model {model}): {error}', [
+                    'status' => $response->getStatusCode(),
+                    'model'  => $this->config->aiModel,
+                    'error'  => is_string($error) ? $error : json_encode($error),
+                ]);
+
                 return null;
             }
 
