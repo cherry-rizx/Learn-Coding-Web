@@ -3,7 +3,7 @@
 | Kendali dokumen | Nilai |
 | --- | --- |
 | ID dokumen | MK-FLOW-001 |
-| Versi | 2.0 |
+| Versi | 2.1 |
 | Tanggal | 5 Desember 2026 |
 | Status | Siap ditinjau pemilik proyek |
 | Cakupan | Misi Koding — autentikasi & mode tamu, peta belajar, kartu materi, kuis, level boss (sandbox kode), petunjuk AI, hearts, bintang, peringkat, portofolio, profil, sertifikat, panel admin, dan hosting melalui ngrok |
@@ -55,6 +55,7 @@ Paket ini berisi 14 jenis diagram UML 2.x yang menggambarkan implementasi reposi
 | --- | --- | --- |
 | 1.0 | 17 November 2026 | Draft awal 14 diagram (dibuat otomatis, tata letak grid seragam). |
 | 2.0 | 5 Desember 2026 | **Semua diagram dibuat ulang** dengan notasi khas tiap jenis diagram dan tata letak manual: batas sistem dan «include»/«extend» (01); atribut bertipe, operasi, multiplisitas, dan enumerasi (02); lifeline dan fragmen (03); swimlane, decision, dan merge (04); pseudostate dan dua mesin terpisah (05); antarmuka komponen (06); hosting ngrok (07); paket bertingkat (08); instance bergaris bawah (09); pesan bernomor di sepanjang link (10); sumbu waktu (11); frame `ref` (12); part, port, dan konektor (13); metaclass dan extension (14). Isi disesuaikan dengan kode terbaru: halaman Profil, panel admin, verifikasi sertifikat publik, filter `csrf` / `group:admin` / `aithrottle`, Dompdf, perintah `guest:cleanup`. Transisi yang salah di diagram state ("jawaban benar → Passed") diperbaiki. Teks stereotipe yang rusak di diagram profile diperbaiki. Logo diperkecil sehingga setiap file turun dari ±650 KB menjadi ±60–190 KB. Ekspor PNG ditambahkan. |
+| 2.1 | 5 Desember 2026 | Disesuaikan dengan konten baru: level 6–9 bab JavaScript, SQL, dan PHP kini berisi materi dan soal, sehingga kelima bab lengkap 10 level (465 soal, 38 tantangan boss). Diperbarui: catatan sertifikat 150 bintang = 3 bintang × 50 level (01, 12), ukuran bank soal 10–13 per level dengan 10 soal acak per percobaan (03, 04), dan isi paket Content (08). Alur dan struktur aplikasi tidak berubah. Versi di kop semua diagram dinaikkan ke 2.1 dan PNG diekspor ulang. |
 
 ## SOP dokumentasi
 
@@ -64,7 +65,8 @@ Paket ini berisi 14 jenis diagram UML 2.x yang menggambarkan implementasi reposi
   - biaya kesalahan: kuis 1, mini boss 2, final boss 3;
   - bintang kuis: ≥ 9 benar → 3, 7–8 → 2, < 7 → 1; lulus bila bintang ≥ 2;
   - boss gagal maksimum 4 kali per siklus;
-  - sertifikat setelah 150 bintang;
+  - sertifikat setelah 150 bintang (3 bintang × 50 level);
+  - bank soal tiap level kuis berisi 10–13 soal, dan 10 diambil acak per percobaan;
   - petunjuk AI dibatasi 5 per menit.
 - Panah menunjukkan arah kontrol atau data; label menunjukkan pemicu, kondisi, atau tujuan.
 - Tampilkan kondisi keputusan dan jalur gagal/ulang ketika berdampak pada progres pengguna.
