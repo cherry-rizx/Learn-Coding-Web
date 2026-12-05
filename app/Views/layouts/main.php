@@ -19,8 +19,15 @@ $focusMode ??= false;
     <title><?= $this->renderSection('title') ?> · <?= esc($appName) ?></title>
     <link rel="icon" href="<?= base_url('favicon.svg') ?>" type="image/svg+xml">
     <link rel="preload" href="<?= base_url('assets/fonts/plus-jakarta-sans-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= asset_url('assets/css/app.css') ?>">
     <?= $this->renderSection('head') ?>
+    <?php // Muat halaman lebih dulu saat kursor diam di atas tautan (Chrome/Edge). Halaman yang mengubah data tidak ikut. ?>
+    <script type="speculationrules">
+    {"prefetch": [{"where": {"and": [
+        {"href_matches": "/*"},
+        {"not": {"href_matches": ["/logout", "/level/*/main", "/sertifikat", "/sertifikat/*", "/api/*"]}}
+    ]}, "eagerness": "moderate"}]}
+    </script>
 </head>
 <body class="<?= esc(trim(($bodyClass ?? '') . ($focusMode ? ' is-focus' : '')), 'attr') ?>">
 <?= icon_sprite() ?>
@@ -48,7 +55,7 @@ $focusMode ??= false;
 <footer class="footer">
     <div class="container">
         <span class="footer-brand">
-            <img src="<?= base_url('assets/img/kodi.png') ?>" alt="" width="22" height="22">
+            <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="" width="22" height="22">
             <strong><?= esc($appName) ?></strong>
             <span>&copy; <?= date('Y') ?> &middot; Platform Belajar Web Dasar Interaktif.</span>
         </span>
@@ -63,7 +70,7 @@ $focusMode ??= false;
 </footer>
 <?php endif ?>
 
-<script src="<?= base_url('assets/js/app.js') ?>"></script>
+<script src="<?= asset_url('assets/js/app.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>

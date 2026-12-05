@@ -13,7 +13,7 @@ $this->setVar('bodyClass', 'page-quiz ch-' . $meta['color']);
     <div class="container focusbar-inner">
         <a class="quiz-close" href="<?= site_url('level/' . $level['id']) ?>" title="Keluar (progres tersimpan)" aria-label="Keluar dari kuis"><?= icon('x') ?></a>
         <a class="brand" href="<?= site_url('peta') ?>">
-            <span class="brand-logo"><img src="<?= base_url('assets/img/kodi.png') ?>" alt=""></span>
+            <span class="brand-logo"><img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt=""></span>
             <span class="brand-copy"><strong><?= esc(config('Game')->appName) ?></strong><small>Belajar Coding Interaktif</small></span>
         </a>
         <div class="focus-progress" data-progress-box>
@@ -51,7 +51,7 @@ $this->setVar('bodyClass', 'page-quiz ch-' . $meta['color']);
 
 <div class="feedback" data-feedback aria-live="polite">
     <div class="container">
-        <div class="fb-icon"><img src="<?= base_url('assets/img/kodi.png') ?>" alt=""><span class="fb-badge" data-fb-badge></span></div>
+        <div class="fb-icon"><img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt=""><span class="fb-badge" data-fb-badge></span></div>
         <div class="fb-text">
             <div class="fb-title"><span data-fb-title></span><span data-fb-chip></span></div>
             <div data-fb-body></div>
@@ -61,7 +61,7 @@ $this->setVar('bodyClass', 'page-quiz ch-' . $meta['color']);
 </div>
 
 <?= json_script('quiz-boot', $boot + [
-    'kodiUrl'     => base_url('assets/img/kodi.png'),
+    'kodiUrl'     => asset_url('assets/img/kodi-sm.png'),
     'libraryUrl'  => site_url('perpustakaan?level=' . $level['id']),
     'levelNo'     => (int) $level['global_no'],
     'levelTitle'  => $level['title'],
@@ -70,5 +70,5 @@ $this->setVar('bodyClass', 'page-quiz ch-' . $meta['color']);
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="<?= base_url('assets/js/quiz.js') ?>"></script>
+<script src="<?= asset_url('assets/js/quiz.js') ?>"></script>
 <?= $this->endSection() ?>

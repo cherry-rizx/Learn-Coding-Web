@@ -15,7 +15,7 @@ $isHome  = $currentUser === null && $path === '';
 <header class="topbar">
     <div class="container topbar-inner">
         <a class="brand" href="<?= site_url($currentUser ? 'peta' : '/') ?>">
-            <span class="brand-logo"><img src="<?= base_url('assets/img/kodi.png') ?>" alt=""></span>
+            <span class="brand-logo"><img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt=""></span>
             <span class="brand-copy">
                 <strong><?= esc($appName) ?></strong>
                 <small><?= $isHome ? 'Platform Belajar Interaktif' : 'Belajar Coding Interaktif' ?></small>

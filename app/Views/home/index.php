@@ -32,7 +32,7 @@
             <div class="home-art" aria-label="Kodi, maskot Misi Koding">
                 <div class="art-glow"></div>
                 <div class="home-art-figure">
-                    <img src="<?= base_url('assets/img/kodi.png') ?>" alt="Kodi, robot tutor Misi Koding">
+                    <img src="<?= asset_url('assets/img/kodi.png') ?>" alt="Kodi, robot tutor Misi Koding">
                     <div class="art-note art-note-ai"><span></span><div><small>AI Tutor On</small><strong>Siap Membantu 24/7</strong></div></div>
                     <div class="art-note art-note-code"><span>&lt;/&gt;</span><div><small>Tantangan Hari Ini:</small><strong>const solve = () =&gt; boss();</strong></div></div>
                 </div>

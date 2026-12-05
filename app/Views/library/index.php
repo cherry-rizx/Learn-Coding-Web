@@ -48,7 +48,7 @@ if ($active !== null) {
         <div>
             <?php if ($totalCards === 0): ?>
                 <div class="card empty-state">
-                    <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                    <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                     <h3>Belum ada materi</h3>
                     <p>Buka level pertama di peta belajar untuk mulai mengumpulkan materi.</p>
                 </div>
@@ -162,7 +162,7 @@ if ($active !== null) {
         <aside class="lib-side">
             <div class="card tip-card">
                 <div class="tip-card-head">
-                    <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                    <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                     <div><span class="badge badge-blue">AI Tutor Teman Belajar</span><h3>Tips Belajar dari Kodi</h3></div>
                 </div>
                 <div class="tip-quote">

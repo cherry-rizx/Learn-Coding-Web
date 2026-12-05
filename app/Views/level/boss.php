@@ -8,7 +8,7 @@ $langLabel = ['html' => 'HTML', 'css' => 'HTML + CSS', 'javascript' => 'JavaScri
 <?= $this->section('title') ?><?= esc(level_type_label($level['type'])) ?>: <?= esc($level['title']) ?><?= $this->endSection() ?>
 
 <?= $this->section('head') ?>
-<link rel="stylesheet" href="<?= base_url('vendor/codemirror/lib/codemirror.css') ?>">
+<link rel="stylesheet" href="<?= asset_url('vendor/codemirror/lib/codemirror.css') ?>">
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -71,17 +71,17 @@ $langLabel = ['html' => 'HTML', 'css' => 'HTML + CSS', 'javascript' => 'JavaScri
     <div class="modal-card" data-modal-body></div>
 </div>
 
-<?= json_script('boss-boot', $boot + ['kodiUrl' => base_url('assets/img/kodi.svg'), 'libraryUrl' => site_url('perpustakaan?level=' . $level['id'])]) ?>
+<?= json_script('boss-boot', $boot + ['kodiUrl' => asset_url('assets/img/kodi.svg'), 'libraryUrl' => site_url('perpustakaan?level=' . $level['id'])]) ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="<?= base_url('vendor/codemirror/lib/codemirror.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/lib/codemirror.js') ?>"></script>
 <?php foreach (['xml', 'javascript', 'css', 'htmlmixed', 'clike', 'php', 'sql'] as $mode): ?>
-<script src="<?= base_url('vendor/codemirror/mode/' . $mode . '/' . $mode . '.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/mode/' . $mode . '/' . $mode . '.js') ?>"></script>
 <?php endforeach ?>
-<script src="<?= base_url('vendor/codemirror/addon/edit/closebrackets.js') ?>"></script>
-<script src="<?= base_url('vendor/codemirror/addon/edit/matchbrackets.js') ?>"></script>
-<script src="<?= base_url('vendor/codemirror/addon/fold/xml-fold.js') ?>"></script>
-<script src="<?= base_url('vendor/codemirror/addon/edit/closetag.js') ?>"></script>
-<script type="module" src="<?= base_url('assets/js/boss.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/addon/edit/closebrackets.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/addon/edit/matchbrackets.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/addon/fold/xml-fold.js') ?>"></script>
+<script src="<?= asset_url('vendor/codemirror/addon/edit/closetag.js') ?>"></script>
+<script type="module" src="<?= asset_url('assets/js/boss.js') ?>"></script>
 <?= $this->endSection() ?>

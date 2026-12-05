@@ -22,7 +22,7 @@
 
     <?php if ($items === []): ?>
         <div class="card empty-state">
-            <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+            <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
             <h3>Portofolio masih kosong</h3>
             <p>Kalahkan mini boss pertama (level 5) untuk menambahkan karya pertamamu.</p>
             <a class="btn" href="<?= site_url('peta') ?>">Ke Peta Belajar <?= icon('arrow-right') ?></a>

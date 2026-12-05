@@ -7,7 +7,7 @@
     <div class="auth-wrap">
         <div class="card auth-card">
             <div class="auth-head">
-                <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                 <h1>Selamat datang lagi!</h1>
                 <p>Masuk untuk melanjutkan misimu.</p>
             </div>

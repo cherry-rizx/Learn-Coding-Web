@@ -18,7 +18,7 @@ $badgesOpen = count(array_filter($badges, static fn ($b) => $b[4]));
             <p><?= $isGuest ? 'Akun tamu' : '@' . esc($currentUser->username ?? $name) ?> &bull; Bergabung <?= esc(tanggal_id((string) $currentUser->created_at)) ?></p>
         </div>
         <div class="kodi-bubble">
-            <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+            <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
             <div><strong>KODI SIAP BANTU!</strong><span>Ayo lanjutkan misimu hari ini.</span></div>
         </div>
         <div class="profile-actions">

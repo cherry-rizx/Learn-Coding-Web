@@ -44,7 +44,7 @@ $avg = $rows === [] ? 0 : (int) round(array_sum(array_column($rows, 'total_stars
         <div>
             <?php if ($rows === []): ?>
                 <div class="card empty-state">
-                    <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                    <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                     <h3>Belum ada yang masuk peringkat</h3>
                     <p>Jadilah yang pertama!</p>
                 </div>
@@ -111,7 +111,7 @@ $avg = $rows === [] ? 0 : (int) round(array_sum(array_column($rows, 'total_stars
                     <a class="btn btn-soft btn-block" href="<?= site_url('peta') ?>">Kumpulkan Bintang Lagi <?= icon('arrow-right') ?></a>
                 <?php else: ?>
                     <div class="position-empty">
-                        <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                        <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                         <strong>Belum Masuk Peringkat</strong>
                         <p>Kamu sudah mengumpulkan <strong><?= (int) $myStars ?> bintang</strong>!<?= $isGuest ? ' Daftar akun gratis untuk menyimpan progres dan bersaing di papan peringkat.' : ' Luluskan level untuk mulai bersaing.' ?></p>
                     </div>

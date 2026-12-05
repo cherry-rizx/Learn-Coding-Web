@@ -1287,8 +1287,16 @@ main { flex: 1; padding: 28px 0 56px; }
   .focus-progress-label span:first-child { display: none; }
   .hearts-pill .hearts .icon { width: 13px; height: 13px; }
 }
+/* Transisi antarhalaman: halaman lama memudar ke halaman baru, topbar tetap diam
+   (Chrome/Edge 126+, Safari 18.2+; browser lain berpindah biasa). */
+@view-transition { navigation: auto; }
+.topbar { view-transition-name: topbar; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+::view-transition-group(topbar) { animation-duration: 0s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
 }
 @media print {
   .topbar, .guest-banner, .footer, .lib-side, .lib-search, .lib-filters, .lib-level-foot .btn, .lib-locked { display: none !important; }

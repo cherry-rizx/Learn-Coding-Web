@@ -31,7 +31,7 @@
         </div>
     <?php elseif ($isGuest): ?>
         <div class="card empty-state">
-            <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+            <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
             <h3>Akun tamu tidak bisa mendapat sertifikat</h3>
             <p>Daftarkan akunmu, progres tamu ikut pindah.</p>
             <a class="btn btn-primary" href="<?= url_to('register') ?>">Daftar sekarang</a>

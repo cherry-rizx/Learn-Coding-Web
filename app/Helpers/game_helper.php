@@ -13,6 +13,18 @@ if (! function_exists('icon')) {
     }
 }
 
+if (! function_exists('asset_url')) {
+    // URL aset statis + ?v=waktu ubah file. Browser boleh menyimpan file lama selamanya,
+    // karena setiap kali file berubah, URL-nya ikut berubah.
+    function asset_url(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $time = @filemtime(FCPATH . $path);
+
+        return base_url($path) . ($time ? '?v=' . $time : '');
+    }
+}
+
 if (! function_exists('icon_sprite')) {
     // Sprite inline: ikon langsung tampil tanpa request tambahan / kedipan
     function icon_sprite(): string

@@ -120,7 +120,7 @@ foreach ($map as $mapChapter) {
 
             <div class="kodi-card">
                 <div class="kodi-card-top">
-                    <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                    <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                     <div><span class="kodi-card-label">KODI SI ROBOT</span><p>"Siap mulai petualangan kodingmu hari ini?"</p></div>
                 </div>
                 <?php if ($currentLevel !== null): ?>
@@ -142,7 +142,7 @@ foreach ($map as $mapChapter) {
 <div class="modal tutorial-modal <?= $showTutorial ? '' : 'hidden' ?>" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tut-title" data-done-url="<?= site_url('tutorial/selesai') ?>" data-seen="<?= $showTutorial ? '0' : '1' ?>">
     <div class="modal-card tutorial-card">
         <div class="tut-step is-active">
-            <div class="tut-kodi"><img src="<?= base_url('assets/img/kodi.png') ?>" alt=""></div>
+            <div class="tut-kodi"><img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt=""></div>
             <h2 id="tut-title">Hai, aku Kodi!</h2>
             <p>Aku akan menemanimu belajar coding dari nol. Ada <strong>50 level</strong> di 5 bab: HTML, CSS, JavaScript, SQL, dan PHP.</p>
         </div>

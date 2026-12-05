@@ -49,6 +49,17 @@ php spark db:seed TestAccountsSeeder # (opsional) akun uji user dan admin
 php spark serve                      # http://localhost:8080
 ```
 
+### Hosting sementara lewat ngrok
+
+Jalankan server bawaan PHP dengan router proyek dan beberapa worker, lalu teruskan port-nya dengan ngrok:
+
+```bash
+PHP_CLI_SERVER_WORKERS=4 php -S localhost:8080 -t public server-router.php
+ngrok http 8080
+```
+
+Set `app.baseURL` di `.env` ke alamat ngrok. [server-router.php](server-router.php) menambahkan header cache, balasan 304, dan kompresi gzip untuk file statis. Tanpa router ini, setiap pindah halaman browser mengunduh ulang semua CSS, JS, font, dan gambar. Dengan `PHP_CLI_SERVER_WORKERS`, beberapa permintaan bisa dilayani bersamaan. Di Apache, aturan cache dan kompresi yang sama sudah ada di `public/.htaccess`.
+
 ### Akun demo (dari `DemoSeeder`)
 
 | Email | Password | Kondisi |

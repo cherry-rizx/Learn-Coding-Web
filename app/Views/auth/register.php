@@ -22,7 +22,7 @@
 
         <div class="card auth-card">
             <div class="auth-head">
-                <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                 <h1><?= $upgrade ? 'Simpan Progres Tamu' : 'Mulai Petualangan Koding!' ?></h1>
                 <p>
                     <?= $upgrade

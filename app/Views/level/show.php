@@ -52,7 +52,7 @@ $canStart = $level['has_content'] && ! $blocked;
     <div class="card" style="margin-top:20px">
         <?php if (! $level['has_content']): ?>
             <div class="empty-state">
-                <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                <img src="<?= asset_url('assets/img/kodi-sm.png') ?>" alt="">
                 <h3>Konten level ini segera hadir</h3>
                 <p>Soal dan tantangan untuk level ini sedang disiapkan.</p>
             </div>
