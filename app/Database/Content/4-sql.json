@@ -3,7 +3,7 @@
   "levels": [
     {
       "level_no": 1,
-      "title": "Kenalan dengan SELECT",
+      "title": "Kenalan dengan SELECT & WHERE",
       "cards": [
         {
           "title": "Database dan tabel",
@@ -12,7 +12,15 @@
             "",
             "**SQL** (Structured Query Language) adalah bahasa untuk berbicara dengan database: membaca, menambah, mengubah, dan menghapus data."
           ],
-          "code": ["Tabel siswa", "+----+-------+-------+", "| id | nama  | kelas |", "+----+-------+-------+", "|  1 | Andi  | XA    |", "|  2 | Citra | XB    |", "+----+-------+-------+"]
+          "code": [
+            "Tabel siswa",
+            "+----+-------+-------+",
+            "| id | nama  | kelas |",
+            "+----+-------+-------+",
+            "|  1 | Andi  | XA    |",
+            "|  2 | Citra | XB    |",
+            "+----+-------+-------+"
+          ]
         },
         {
           "title": "Membaca data dengan SELECT",
@@ -21,120 +29,12 @@
             "",
             "Kata kunci SQL biasanya ditulis huruf besar supaya mudah dibaca (tidak wajib). Akhiri query dengan titik koma."
           ],
-          "code": ["SELECT * FROM siswa;", "", "SELECT nama, kelas FROM siswa;"]
-        }
-      ],
-      "questions": [
-        {
-          "type": "mcq",
-          "prompt": "SQL adalah singkatan dari...",
-          "options": ["Structured Query Language", "Simple Question Language", "Server Quick Logic", "Structured Quality List"],
-          "answer": 0,
-          "clue": "Query = pertanyaan/permintaan data.",
-          "explanation": "SQL = Structured Query Language."
+          "code": [
+            "SELECT * FROM siswa;",
+            "",
+            "SELECT nama, kelas FROM siswa;"
+          ]
         },
-        {
-          "type": "mcq",
-          "prompt": "Satu data utuh di dalam tabel (misalnya data satu siswa) disebut...",
-          "options": ["Baris (record)", "Kolom", "Database", "Query"],
-          "answer": 0,
-          "clue": "Tersusun mendatar.",
-          "explanation": "Satu baris = satu record."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Bagian tabel yang menunjukkan jenis data, seperti nama atau umur, disebut...",
-          "options": ["Kolom", "Baris", "Record", "Index"],
-          "answer": 0,
-          "clue": "Tersusun menurun.",
-          "explanation": "Kolom (field) menentukan jenis data yang disimpan."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Perintah SQL untuk MEMBACA data adalah...",
-          "options": ["SELECT", "READ", "GET", "SHOW DATA"],
-          "answer": 0,
-          "clue": "Artinya \"pilih\".",
-          "explanation": "SELECT memilih dan menampilkan data."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Arti tanda `*` pada `SELECT * FROM siswa;` adalah...",
-          "options": ["Semua kolom", "Semua tabel", "Kalikan", "Baris pertama"],
-          "answer": 0,
-          "clue": "Bintang = semuanya.",
-          "explanation": "`*` berarti ambil semua kolom."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Kata kunci untuk menyebut nama tabel sumber data adalah...",
-          "options": ["FROM", "IN", "TABLE", "AT"],
-          "answer": 0,
-          "clue": "Artinya \"dari\".",
-          "explanation": "`SELECT ... FROM nama_tabel`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Query untuk mengambil kolom nama dan kelas saja dari tabel siswa adalah...",
-          "options": ["SELECT nama, kelas FROM siswa;", "SELECT nama kelas FROM siswa;", "SELECT * FROM nama, kelas;", "GET nama, kelas FROM siswa;"],
-          "answer": 0,
-          "clue": "Nama kolom dipisah koma.",
-          "explanation": "Kolom yang diambil ditulis setelah SELECT, dipisah koma."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apakah `select * from siswa;` (huruf kecil) tetap berjalan?",
-          "options": ["Ya, kata kunci SQL tidak membedakan huruf besar-kecil", "Tidak, wajib huruf besar", "Hanya di hari kerja", "Hanya kalau tabelnya kosong"],
-          "answer": 0,
-          "clue": "Huruf besar hanya kebiasaan supaya mudah dibaca.",
-          "explanation": "Kata kunci SQL tidak case-sensitive."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Tanda yang biasa dipakai untuk mengakhiri query SQL adalah...",
-          "options": [";", ".", ":", "!"],
-          "answer": 0,
-          "clue": "Sama seperti di JavaScript dan CSS.",
-          "explanation": "Titik koma memisahkan satu query dengan query berikutnya."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Tabel siswa punya 4 kolom dan 30 baris. Berapa baris hasil dari `SELECT nama FROM siswa;`?",
-          "options": ["30", "4", "1", "120"],
-          "answer": 0,
-          "clue": "Kolomnya dikurangi, barisnya tidak disaring.",
-          "explanation": "Tanpa WHERE, semua baris diambil. Hanya kolomnya yang tinggal satu."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query untuk mengambil semua kolom dari tabel buku.",
-          "answer": ["SELECT", "*", "FROM", "buku;"],
-          "distractors": ["WHERE"],
-          "clue": "SELECT, apa yang diambil, FROM, nama tabel.",
-          "explanation": "`SELECT * FROM buku;`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query untuk mengambil kolom judul dan penulis dari tabel buku.",
-          "answer": ["SELECT", "judul,", "penulis", "FROM buku;"],
-          "distractors": ["*"],
-          "clue": "Nama kolom dipisah koma, tanpa koma setelah kolom terakhir.",
-          "explanation": "`SELECT judul, penulis FROM buku;`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query untuk mengambil kolom harga dari tabel produk.",
-          "answer": ["SELECT", "harga", "FROM", "produk;"],
-          "distractors": ["GET"],
-          "clue": "Perintah membaca data adalah SELECT.",
-          "explanation": "`SELECT harga FROM produk;`."
-        }
-      ]
-    },
-    {
-      "level_no": 2,
-      "title": "Menyaring dengan WHERE",
-      "cards": [
         {
           "title": "WHERE",
           "body": [
@@ -142,130 +42,160 @@
             "",
             "Teks ditulis di antara **kutip tunggal**: `'XA'`. Angka ditulis tanpa kutip."
           ],
-          "code": ["SELECT * FROM siswa WHERE kelas = 'XA';", "SELECT nama FROM siswa WHERE nilai >= 80;"]
-        },
-        {
-          "title": "AND, OR, NOT",
-          "body": "Gabungkan beberapa syarat dengan `AND` (semua harus benar) atau `OR` (salah satu benar). `NOT` membalik syarat. Pakai kurung kalau mencampur AND dan OR.",
-          "code": ["SELECT * FROM siswa", "WHERE kelas = 'XA' AND nilai >= 80;", "", "SELECT * FROM siswa", "WHERE kelas = 'XA' OR kelas = 'XB';"]
-        },
-        {
-          "title": "LIKE, BETWEEN, IN",
-          "body": "`LIKE` mencari pola teks: `%` mewakili karakter apa saja. `BETWEEN a AND b` untuk rentang (termasuk batasnya). `IN (...)` untuk daftar nilai.",
-          "code": ["SELECT * FROM siswa WHERE nama LIKE 'A%';     -- diawali A", "SELECT * FROM siswa WHERE nilai BETWEEN 70 AND 80;", "SELECT * FROM siswa WHERE kelas IN ('XA', 'XC');"]
+          "code": [
+            "SELECT * FROM siswa WHERE kelas = 'XA';",
+            "SELECT nama FROM siswa WHERE nilai >= 80;"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Kata kunci untuk menyaring baris berdasarkan syarat adalah...",
-          "options": ["WHERE", "FILTER", "IF", "WHEN"],
+          "prompt": "SQL adalah singkatan dari...",
+          "options": [
+            "Simple Query Language",
+            "Structured Query Language",
+            "Standard Question Logic",
+            "System Query Level"
+          ],
+          "answer": 1,
+          "clue": "Structured artinya terstruktur.",
+          "explanation": "SQL = Structured Query Language, bahasa untuk berkomunikasi dengan database."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa fungsi utama SQL?",
+          "options": [
+            "Mendesain gambar",
+            "Membuat video",
+            "Mengelola dan mengambil data di database",
+            "Menjalankan game"
+          ],
+          "answer": 2,
+          "clue": "Query artinya pertanyaan yang diajukan ke database.",
+          "explanation": "SQL dipakai untuk menyimpan, mengubah, dan mengambil data di database."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perintah untuk mengambil data dari tabel adalah...",
+          "options": [
+            "GET",
+            "SELECT",
+            "TAKE",
+            "FETCH"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"pilih\".",
+          "explanation": "`SELECT` mengambil (memilih) data dari tabel."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query untuk menampilkan semua kolom dari tabel `siswa` adalah...",
+          "options": [
+            "SELECT all FROM siswa;",
+            "SELECT # FROM siswa;",
+            "SELECT * FROM siswa;",
+            "GET * siswa;"
+          ],
+          "answer": 2,
+          "clue": "Simbol bintang berarti semua.",
+          "explanation": "`*` berarti semua kolom, jadi `SELECT * FROM siswa;` menampilkan seluruh kolom."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Query untuk menampilkan hanya kolom `nama` dari tabel `siswa` adalah...",
+          "options": [
+            "SELECT nama FROM siswa;",
+            "SELECT siswa FROM nama;",
+            "FROM siswa SELECT nama;",
+            "SHOW nama siswa;"
+          ],
           "answer": 0,
+          "clue": "SELECT diikuti nama kolom, lalu FROM diikuti nama tabel.",
+          "explanation": "`SELECT nama FROM siswa;` hanya mengambil kolom nama. Urutan klausanya selalu SELECT lalu FROM."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk menentukan tabel sumber data adalah...",
+          "options": [
+            "WHERE",
+            "FROM",
+            "TABLE",
+            "IN"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"dari\".",
+          "explanation": "`FROM` menunjukkan tabel asal data."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk memfilter data berdasarkan syarat adalah...",
+          "options": [
+            "FILTER",
+            "IF",
+            "WHERE",
+            "HAVE"
+          ],
+          "answer": 2,
           "clue": "Artinya \"di mana\".",
-          "explanation": "`WHERE` diikuti syarat penyaringan."
+          "explanation": "`WHERE` menyaring baris yang memenuhi syarat."
         },
         {
           "type": "mcq",
-          "prompt": "Penulisan syarat kelas sama dengan XA yang benar adalah...",
-          "options": ["WHERE kelas = 'XA'", "WHERE kelas == XA", "WHERE kelas = XA", "WHERE kelas === 'XA'"],
-          "answer": 0,
-          "clue": "SQL memakai satu tanda sama dengan, dan teks diapit kutip tunggal.",
-          "explanation": "`kelas = 'XA'`."
+          "prompt": "Query `SELECT * FROM siswa WHERE nilai > 80;` menampilkan siswa dengan...",
+          "options": [
+            "Nilai kurang dari 80",
+            "Nilai tepat 80",
+            "Nilai lebih dari 80",
+            "Semua siswa"
+          ],
+          "answer": 2,
+          "clue": "Tanda `>` berarti lebih dari.",
+          "explanation": "`nilai > 80` hanya mengambil baris dengan nilai di atas 80. Nilai tepat 80 tidak ikut."
         },
         {
           "type": "mcq",
-          "prompt": "Operator \"tidak sama dengan\" di SQL adalah...",
-          "options": ["<>", "=/=", "!==", "NOT="],
+          "prompt": "Operator untuk \"tidak sama dengan\" adalah...",
+          "options": [
+            "<>",
+            "==",
+            "=>",
+            "=!"
+          ],
           "answer": 0,
           "clue": "Gabungan tanda kurang dari dan lebih dari.",
-          "explanation": "`<>` (atau `!=` di banyak database)."
+          "explanation": "`<>` berarti tidak sama dengan. Banyak database juga menerima `!=`."
         },
         {
           "type": "mcq",
-          "prompt": "`WHERE nilai >= 80 AND kelas = 'XA'` mengambil siswa yang...",
-          "options": ["Nilainya minimal 80 DAN berada di kelas XA", "Nilainya minimal 80 ATAU di kelas XA", "Bukan kelas XA", "Semua siswa"],
-          "answer": 0,
-          "clue": "AND = kedua syarat harus benar.",
-          "explanation": "AND mengharuskan semua syarat terpenuhi."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`WHERE kelas = 'XA' OR kelas = 'XB'` mengambil siswa dari...",
-          "options": ["Kelas XA dan kelas XB", "Hanya kelas XA", "Bukan XA dan bukan XB", "Tidak ada siswa"],
-          "answer": 0,
-          "clue": "OR = salah satu syarat cukup.",
-          "explanation": "Baris diambil jika kelasnya XA atau XB."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`WHERE nama LIKE 'A%'` mengambil nama yang...",
-          "options": ["Diawali huruf A", "Diakhiri huruf A", "Berisi tepat satu huruf A", "Sama persis dengan A%"],
-          "answer": 0,
-          "clue": "% mewakili karakter apa saja SETELAH A.",
-          "explanation": "Pola `'A%'` = diawali A. Untuk diakhiri A pakai `'%A'`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`WHERE nilai BETWEEN 70 AND 80` mengambil nilai...",
-          "options": ["70 sampai 80, termasuk 70 dan 80", "71 sampai 79 saja", "Di bawah 70 atau di atas 80", "Hanya 70 dan 80"],
-          "answer": 0,
-          "clue": "BETWEEN menyertakan kedua batas.",
-          "explanation": "Sama dengan `nilai >= 70 AND nilai <= 80`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Cara singkat menulis `kelas = 'XA' OR kelas = 'XC'` adalah...",
-          "options": ["kelas IN ('XA', 'XC')", "kelas = ('XA', 'XC')", "kelas LIKE 'XA,XC'", "kelas BETWEEN 'XA' 'XC'"],
-          "answer": 0,
-          "clue": "Nilainya ada \"di dalam\" daftar.",
-          "explanation": "`IN (...)` mengecek apakah nilai termasuk dalam daftar."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Teks pada syarat WHERE ditulis dengan...",
-          "options": ["Kutip tunggal: 'Andi'", "Tanpa kutip: Andi", "Kurung: (Andi)", "Kurung siku: [Andi]"],
-          "answer": 0,
-          "clue": "Angka tanpa kutip, teks dengan kutip.",
-          "explanation": "Standar SQL memakai kutip tunggal untuk teks."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Query `SELECT * FROM siswa WHERE nilai > 100;` pada data nilai 0-100 akan menghasilkan...",
-          "options": ["Tabel kosong (0 baris)", "Error", "Semua siswa", "Siswa dengan nilai 100"],
-          "answer": 0,
-          "clue": "Tidak ada nilai yang lebih dari 100.",
-          "explanation": "Query tetap berhasil, hanya saja tidak ada baris yang cocok."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: ambil semua siswa dari kelas XB.",
-          "answer": ["SELECT * FROM siswa", "WHERE", "kelas = 'XB'", ";"],
-          "distractors": ["kelas == XB"],
-          "clue": "SQL memakai satu tanda sama dengan dan kutip tunggal.",
-          "explanation": "`SELECT * FROM siswa WHERE kelas = 'XB';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: ambil nama siswa dengan nilai minimal 75 dari kelas XA.",
-          "answer": ["SELECT nama FROM siswa", "WHERE nilai >= 75", "AND", "kelas = 'XA';"],
-          "distractors": ["OR"],
-          "clue": "Kedua syarat harus terpenuhi.",
-          "explanation": "`... WHERE nilai >= 75 AND kelas = 'XA';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: ambil produk yang namanya mengandung kata kopi.",
-          "answer": ["SELECT * FROM produk", "WHERE nama", "LIKE", "'%kopi%';"],
-          "distractors": ["= '%kopi%';"],
-          "clue": "Pola teks memakai LIKE, % di kedua sisi.",
-          "explanation": "`WHERE nama LIKE '%kopi%'` = mengandung kata kopi di posisi mana pun."
+          "prompt": "Cara yang benar untuk mencari siswa dari Jakarta adalah...",
+          "options": [
+            "WHERE kota = Jakarta",
+            "WHERE kota = 'Jakarta'",
+            "WHERE kota == \"Jakarta\"",
+            "WHERE kota IS Jakarta"
+          ],
+          "answer": 1,
+          "clue": "Teks di SQL diapit kutip tunggal.",
+          "explanation": "Nilai teks ditulis dengan kutip tunggal dan dibandingkan dengan satu `=`: `WHERE kota = 'Jakarta'`."
         }
       ]
     },
     {
-      "level_no": 3,
-      "title": "Mengurutkan & Membatasi",
+      "level_no": 2,
+      "title": "Syarat, Urutan & Mengubah Data",
       "cards": [
+        {
+          "title": "AND, OR, NOT",
+          "body": "Gabungkan beberapa syarat dengan `AND` (semua harus benar) atau `OR` (salah satu benar). `NOT` membalik syarat. Pakai kurung kalau mencampur AND dan OR.",
+          "code": [
+            "SELECT * FROM siswa",
+            "WHERE kelas = 'XA' AND nilai >= 80;",
+            "",
+            "SELECT * FROM siswa",
+            "WHERE kelas = 'XA' OR kelas = 'XB';"
+          ]
+        },
         {
           "title": "ORDER BY",
           "body": [
@@ -273,134 +203,204 @@
             "",
             "Bisa beberapa kolom: `ORDER BY kelas ASC, nilai DESC` mengurutkan per kelas, lalu nilai tertinggi lebih dulu di dalam tiap kelas."
           ],
-          "code": ["SELECT nama, nilai FROM siswa ORDER BY nilai DESC;", "SELECT * FROM siswa ORDER BY kelas, nama;"]
+          "code": [
+            "SELECT nama, nilai FROM siswa ORDER BY nilai DESC;",
+            "SELECT * FROM siswa ORDER BY kelas, nama;"
+          ]
         },
         {
           "title": "LIMIT, DISTINCT, AS",
           "body": "`LIMIT 3` membatasi jumlah baris hasil (misal top 3). `DISTINCT` menghapus baris kembar di hasil. `AS` memberi nama lain (alias) pada kolom hasil.",
-          "code": ["SELECT nama FROM siswa ORDER BY nilai DESC LIMIT 3;", "SELECT DISTINCT kelas FROM siswa;", "SELECT nama AS siswa_terbaik FROM siswa LIMIT 1;"]
+          "code": [
+            "SELECT nama FROM siswa ORDER BY nilai DESC LIMIT 3;",
+            "SELECT DISTINCT kelas FROM siswa;",
+            "SELECT nama AS siswa_terbaik FROM siswa LIMIT 1;"
+          ]
         },
         {
-          "title": "Urutan penulisan klausa",
-          "body": "Urutan klausa SQL selalu: `SELECT` → `FROM` → `WHERE` → `ORDER BY` → `LIMIT`. Menukar urutannya akan menghasilkan error.",
-          "code": ["SELECT nama, nilai", "FROM siswa", "WHERE kelas = 'XA'", "ORDER BY nilai DESC", "LIMIT 2;"]
+          "title": "INSERT, UPDATE, DELETE, DROP",
+          "body": [
+            "`INSERT INTO` menambah baris baru. `UPDATE ... SET` mengubah data yang sudah ada. `DELETE FROM` menghapus baris. Pada UPDATE dan DELETE, **selalu** pakai `WHERE`: tanpa WHERE, semua baris ikut berubah atau terhapus.",
+            "",
+            "`DROP TABLE` menghapus tabelnya sekaligus seluruh isinya."
+          ],
+          "code": [
+            "INSERT INTO siswa (nama) VALUES ('Eko');",
+            "UPDATE siswa SET nilai = 90 WHERE id = 1;",
+            "DELETE FROM siswa WHERE id = 3;",
+            "DROP TABLE siswa;  -- tabel hilang"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Kata kunci untuk mengurutkan hasil query adalah...",
-          "options": ["ORDER BY", "SORT BY", "GROUP BY", "ARRANGE"],
-          "answer": 0,
-          "clue": "order = urutan.",
-          "explanation": "`ORDER BY kolom`."
+          "prompt": "Operator yang mengharuskan kedua syarat terpenuhi adalah...",
+          "options": [
+            "OR",
+            "NOT",
+            "AND",
+            "ALSO"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"dan\".",
+          "explanation": "`AND` hanya meloloskan baris yang memenuhi kedua syarat."
         },
         {
           "type": "mcq",
-          "prompt": "Untuk mengurutkan dari nilai TERBESAR ke terkecil, gunakan...",
-          "options": ["DESC", "ASC", "UP", "REVERSE"],
+          "prompt": "Operator yang cukup salah satu syarat terpenuhi adalah...",
+          "options": [
+            "OR",
+            "AND",
+            "EITHER",
+            "ANY"
+          ],
           "answer": 0,
+          "clue": "Artinya \"atau\".",
+          "explanation": "`OR` meloloskan baris yang memenuhi salah satu syarat."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk mengurutkan hasil adalah...",
+          "options": [
+            "SORT",
+            "ORDER BY",
+            "ARRANGE",
+            "GROUP BY"
+          ],
+          "answer": 1,
+          "clue": "Dua kata: urutkan berdasarkan.",
+          "explanation": "`ORDER BY kolom` mengurutkan hasil. `GROUP BY` untuk mengelompokkan, bukan mengurutkan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Untuk mengurutkan dari nilai terbesar ke terkecil, tambahkan...",
+          "options": [
+            "ASC",
+            "DOWN",
+            "DESC",
+            "REVERSE"
+          ],
+          "answer": 2,
           "clue": "Singkatan dari descending (menurun).",
-          "explanation": "`ORDER BY nilai DESC`."
+          "explanation": "`DESC` mengurutkan dari besar ke kecil. `ASC` (default) dari kecil ke besar."
         },
         {
           "type": "mcq",
-          "prompt": "Jika ORDER BY ditulis tanpa ASC atau DESC, urutannya...",
-          "options": ["Naik (ASC)", "Turun (DESC)", "Acak", "Error"],
-          "answer": 0,
-          "clue": "Default-nya dari kecil ke besar.",
-          "explanation": "ASC adalah urutan default."
+          "prompt": "Untuk membatasi hasil hanya 5 baris, gunakan...",
+          "options": [
+            "TOP = 5",
+            "LIMIT 5",
+            "MAX 5",
+            "ONLY 5"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"batas\".",
+          "explanation": "`LIMIT 5` membatasi hasil maksimal 5 baris dan ditulis di akhir query."
         },
         {
           "type": "mcq",
-          "prompt": "Kata kunci untuk membatasi jumlah baris hasil adalah...",
-          "options": ["LIMIT", "TOP ONLY", "MAX", "STOP"],
-          "answer": 0,
-          "clue": "limit = batas.",
-          "explanation": "`LIMIT 5` mengambil maksimal 5 baris."
+          "prompt": "Perintah untuk menambah data baru ke tabel adalah...",
+          "options": [
+            "ADD DATA",
+            "NEW ROW",
+            "INSERT INTO",
+            "APPEND"
+          ],
+          "answer": 2,
+          "clue": "\"Masukkan ke dalam...\"",
+          "explanation": "`INSERT INTO tabel (kolom) VALUES (nilai);` menambah baris baru."
         },
         {
           "type": "mcq",
-          "prompt": "Query untuk mengambil 3 siswa dengan nilai tertinggi adalah...",
-          "options": ["SELECT * FROM siswa ORDER BY nilai DESC LIMIT 3;", "SELECT * FROM siswa LIMIT 3 ORDER BY nilai DESC;", "SELECT * FROM siswa ORDER BY nilai ASC LIMIT 3;", "SELECT TOP nilai FROM siswa;"],
-          "answer": 0,
-          "clue": "Urutkan turun dulu, baru batasi. LIMIT ditulis paling akhir.",
-          "explanation": "ORDER BY ... DESC lalu LIMIT 3."
+          "prompt": "Perintah untuk mengubah data yang sudah ada adalah...",
+          "options": [
+            "CHANGE",
+            "MODIFY",
+            "EDIT",
+            "UPDATE"
+          ],
+          "answer": 3,
+          "clue": "Artinya \"perbarui\".",
+          "explanation": "`UPDATE tabel SET kolom = nilai WHERE ...;` mengubah data yang sudah ada."
         },
         {
           "type": "mcq",
-          "prompt": "`SELECT DISTINCT kelas FROM siswa;` menampilkan...",
-          "options": ["Daftar kelas tanpa duplikat", "Semua kelas termasuk duplikat", "Jumlah kelas", "Kelas yang paling banyak siswanya"],
-          "answer": 0,
-          "clue": "distinct = berbeda/unik.",
-          "explanation": "DISTINCT menghapus baris yang sama di hasil."
+          "prompt": "Apa yang terjadi jika `UPDATE siswa SET nilai = 100;` dijalankan tanpa WHERE?",
+          "options": [
+            "Error",
+            "Hanya baris pertama berubah",
+            "Semua baris berubah",
+            "Tidak ada yang berubah"
+          ],
+          "answer": 2,
+          "clue": "Tanpa syarat, baris mana saja yang terkena?",
+          "explanation": "Tanpa `WHERE`, UPDATE berlaku untuk semua baris. Selalu periksa WHERE sebelum menjalankan UPDATE atau DELETE."
         },
         {
           "type": "mcq",
-          "prompt": "Fungsi `AS` pada `SELECT nama AS siswa FROM siswa;` adalah...",
-          "options": ["Memberi nama lain (alias) pada kolom hasil", "Menyaring baris", "Mengurutkan", "Mengubah nama tabel secara permanen"],
-          "answer": 0,
-          "clue": "Hanya berlaku di hasil query.",
-          "explanation": "Alias mengubah judul kolom di hasil, bukan di tabel aslinya."
+          "prompt": "Perintah untuk menghapus baris data tertentu adalah...",
+          "options": [
+            "REMOVE FROM",
+            "DELETE FROM",
+            "DROP ROW",
+            "ERASE"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"hapus dari\".",
+          "explanation": "`DELETE FROM siswa WHERE id = 3;` menghapus baris yang cocok dengan syarat."
         },
         {
           "type": "mcq",
-          "prompt": "Urutan klausa yang benar adalah...",
-          "options": ["SELECT, FROM, WHERE, ORDER BY, LIMIT", "SELECT, WHERE, FROM, LIMIT, ORDER BY", "FROM, SELECT, ORDER BY, WHERE, LIMIT", "SELECT, FROM, LIMIT, WHERE, ORDER BY"],
-          "answer": 0,
-          "clue": "Pilih kolom, dari tabel, saring, urutkan, batasi.",
-          "explanation": "SELECT → FROM → WHERE → ORDER BY → LIMIT."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`ORDER BY kelas, nilai DESC` artinya...",
-          "options": ["Urut kelas A-Z, lalu di dalam tiap kelas nilai tertinggi lebih dulu", "Urut nilai saja", "Urut kelas Z-A", "Error karena dua kolom"],
-          "answer": 0,
-          "clue": "Kolom pertama prioritas utama.",
-          "explanation": "Kolom kedua dipakai saat kolom pertama bernilai sama."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`ORDER BY nama ASC` mengurutkan nama...",
-          "options": ["A ke Z", "Z ke A", "Dari yang terpanjang", "Sesuai urutan input"],
-          "answer": 0,
-          "clue": "ASC = naik.",
-          "explanation": "Teks diurutkan secara alfabet."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: ambil nama produk dengan harga termurah dulu.",
-          "answer": ["SELECT nama FROM produk", "ORDER BY", "harga", "ASC;"],
-          "distractors": ["DESC;"],
-          "clue": "Termurah dulu = naik.",
-          "explanation": "`SELECT nama FROM produk ORDER BY harga ASC;`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: ambil 5 buku terbaru berdasarkan tahun.",
-          "answer": ["SELECT * FROM buku", "ORDER BY tahun DESC", "LIMIT 5;"],
-          "distractors": ["LIMIT 5 ORDER BY"],
-          "clue": "LIMIT selalu di akhir.",
-          "explanation": "`SELECT * FROM buku ORDER BY tahun DESC LIMIT 5;`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun query: tampilkan daftar kota pelanggan tanpa duplikat.",
-          "answer": ["SELECT", "DISTINCT", "kota", "FROM pelanggan;"],
-          "distractors": ["UNIQUE"],
-          "clue": "Kata kuncinya diletakkan tepat setelah SELECT.",
-          "explanation": "`SELECT DISTINCT kota FROM pelanggan;`."
+          "prompt": "Perintah `DROP TABLE siswa;` akan...",
+          "options": [
+            "Menghapus semua isi, tabel tetap ada",
+            "Menghapus tabel beserta isinya",
+            "Mengganti nama tabel",
+            "Menyalin tabel"
+          ],
+          "answer": 1,
+          "clue": "DROP membuang tabelnya, bukan hanya isinya.",
+          "explanation": "`DROP TABLE` menghapus tabel beserta seluruh isinya. Untuk menghapus isi saja dipakai `DELETE FROM` tanpa WHERE."
         }
       ]
     },
     {
-      "level_no": 4,
-      "title": "Fungsi Agregat",
+      "level_no": 3,
+      "title": "Tabel, Agregat & Pola",
       "cards": [
+        {
+          "title": "Membuat tabel",
+          "body": [
+            "`CREATE TABLE` membuat tabel baru. Setiap kolom diberi **tipe data**: `INT` untuk bilangan bulat, `VARCHAR(n)` untuk teks maksimal n karakter, `DATE` untuk tanggal, `FLOAT` untuk desimal.",
+            "",
+            "**Primary key** adalah kolom yang nilainya unik dan menjadi identitas setiap baris, biasanya `id`."
+          ],
+          "code": [
+            "CREATE TABLE siswa (",
+            "  id INT PRIMARY KEY,",
+            "  nama VARCHAR(50),",
+            "  nilai INT",
+            ");"
+          ]
+        },
         {
           "title": "Menghitung dengan agregat",
           "body": "Fungsi agregat merangkum banyak baris menjadi satu nilai: `COUNT()` jumlah baris, `SUM()` total, `AVG()` rata-rata, `MIN()` terkecil, `MAX()` terbesar.",
-          "code": ["SELECT COUNT(*) FROM siswa;", "SELECT AVG(nilai) AS rata_rata FROM siswa;", "SELECT MAX(nilai), MIN(nilai) FROM siswa;"]
+          "code": [
+            "SELECT COUNT(*) FROM siswa;",
+            "SELECT AVG(nilai) AS rata_rata FROM siswa;",
+            "SELECT MAX(nilai), MIN(nilai) FROM siswa;"
+          ]
+        },
+        {
+          "title": "LIKE, BETWEEN, IN",
+          "body": "`LIKE` mencari pola teks: `%` mewakili karakter apa saja. `BETWEEN a AND b` untuk rentang (termasuk batasnya). `IN (...)` untuk daftar nilai.",
+          "code": [
+            "SELECT * FROM siswa WHERE nama LIKE 'A%';     -- diawali A",
+            "SELECT * FROM siswa WHERE nilai BETWEEN 70 AND 80;",
+            "SELECT * FROM siswa WHERE kelas IN ('XA', 'XC');"
+          ]
         },
         {
           "title": "GROUP BY",
@@ -409,183 +409,1055 @@
             "",
             "Kolom di SELECT yang bukan agregat sebaiknya juga ditulis di GROUP BY."
           ],
-          "code": ["SELECT kelas, COUNT(*) AS jumlah", "FROM siswa", "GROUP BY kelas;"]
-        },
-        {
-          "title": "HAVING",
-          "body": "`WHERE` menyaring **baris** sebelum dikelompokkan. `HAVING` menyaring **kelompok** setelah agregat dihitung.",
-          "code": ["SELECT kelas, AVG(nilai) AS rata_rata", "FROM siswa", "GROUP BY kelas", "HAVING AVG(nilai) >= 80;"]
+          "code": [
+            "SELECT kelas, COUNT(*) AS jumlah",
+            "FROM siswa",
+            "GROUP BY kelas;"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Fungsi untuk menghitung JUMLAH BARIS adalah...",
-          "options": ["COUNT()", "SUM()", "TOTAL()", "NUMBER()"],
-          "answer": 0,
-          "clue": "count = hitung.",
-          "explanation": "`COUNT(*)` menghitung banyaknya baris."
+          "prompt": "Perintah untuk membuat tabel baru adalah...",
+          "options": [
+            "NEW TABLE",
+            "MAKE TABLE",
+            "BUILD TABLE",
+            "CREATE TABLE"
+          ],
+          "answer": 3,
+          "clue": "Artinya \"buat tabel\".",
+          "explanation": "`CREATE TABLE nama (kolom tipe, ...);` membuat tabel baru."
         },
         {
           "type": "mcq",
-          "prompt": "Fungsi untuk menjumlahkan nilai dalam satu kolom adalah...",
-          "options": ["SUM()", "COUNT()", "ADD()", "PLUS()"],
-          "answer": 0,
-          "clue": "sum = jumlah/total.",
-          "explanation": "`SUM(harga)` menjumlahkan seluruh harga."
+          "prompt": "Kolom yang nilainya unik dan mengidentifikasi tiap baris disebut...",
+          "options": [
+            "Foreign Key",
+            "Primary Key",
+            "Main Column",
+            "Index Key"
+          ],
+          "answer": 1,
+          "clue": "Kunci utama sebuah tabel.",
+          "explanation": "Primary key bernilai unik di setiap baris, biasanya kolom `id`. Foreign key menunjuk ke primary key tabel lain."
         },
         {
           "type": "mcq",
-          "prompt": "Fungsi untuk menghitung rata-rata adalah...",
-          "options": ["AVG()", "MEAN()", "MID()", "RATA()"],
-          "answer": 0,
+          "prompt": "Tipe data yang cocok untuk menyimpan teks seperti nama adalah...",
+          "options": [
+            "INT",
+            "DATE",
+            "VARCHAR",
+            "FLOAT"
+          ],
+          "answer": 2,
+          "clue": "Singkatan dari variable character.",
+          "explanation": "`VARCHAR(n)` menyimpan teks dengan panjang maksimal n karakter. INT untuk bilangan bulat, DATE untuk tanggal."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk menghitung jumlah baris adalah...",
+          "options": [
+            "SUM()",
+            "COUNT()",
+            "TOTAL()",
+            "NUMBER()"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"hitung\".",
+          "explanation": "`COUNT(*)` menghitung banyaknya baris. `SUM()` menjumlahkan nilai kolom."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk mencari nilai rata-rata adalah...",
+          "options": [
+            "MEAN()",
+            "MID()",
+            "AVG()",
+            "AVERAGE_ALL()"
+          ],
+          "answer": 2,
           "clue": "Singkatan dari average.",
-          "explanation": "`AVG(nilai)`."
+          "explanation": "`AVG(kolom)` menghitung rata-rata."
         },
         {
           "type": "mcq",
           "prompt": "Fungsi untuk mencari nilai tertinggi adalah...",
-          "options": ["MAX()", "TOP()", "HIGH()", "BIG()"],
-          "answer": 0,
-          "clue": "Singkatan dari maximum.",
-          "explanation": "`MAX(nilai)`. Pasangannya `MIN()`."
+          "options": [
+            "HIGH()",
+            "TOP()",
+            "BIG()",
+            "MAX()"
+          ],
+          "answer": 3,
+          "clue": "Kebalikan dari MIN.",
+          "explanation": "`MAX(kolom)` mencari nilai tertinggi, `MIN(kolom)` nilai terendah."
         },
         {
           "type": "mcq",
-          "prompt": "Nilai di tabel: 70, 80, 90. Hasil `SELECT AVG(nilai)` adalah...",
-          "options": ["80", "240", "3", "90"],
-          "answer": 0,
-          "clue": "Jumlahkan lalu bagi banyaknya data.",
-          "explanation": "(70 + 80 + 90) / 3 = 80."
+          "prompt": "Fungsi untuk menjumlahkan semua nilai dalam kolom adalah...",
+          "options": [
+            "ADD()",
+            "SUM()",
+            "PLUS()",
+            "COUNT()"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"jumlah total\".",
+          "explanation": "`SUM(kolom)` menjumlahkan semua nilai. Jangan tertukar dengan `COUNT()` yang menghitung banyaknya baris."
         },
         {
           "type": "mcq",
-          "prompt": "Nilai di tabel: 70, 80, 90. Hasil `SELECT SUM(nilai)` adalah...",
-          "options": ["240", "80", "3", "90"],
-          "answer": 0,
-          "clue": "Jumlahkan semuanya.",
-          "explanation": "70 + 80 + 90 = 240."
+          "prompt": "Query `WHERE nama LIKE 'A%'` mencari nama yang...",
+          "options": [
+            "Berakhiran A",
+            "Mengandung A di tengah",
+            "Berawalan A",
+            "Persis \"A\""
+          ],
+          "answer": 2,
+          "clue": "`%` mewakili huruf apa saja, dan letaknya setelah A.",
+          "explanation": "`'A%'` berarti diawali A lalu apa saja. `'%A'` berakhiran A, `'%A%'` mengandung A."
         },
         {
           "type": "mcq",
-          "prompt": "Untuk menghitung jumlah siswa DI SETIAP kelas, dipakai...",
-          "options": ["GROUP BY kelas", "ORDER BY kelas", "DISTINCT kelas", "WHERE kelas"],
-          "answer": 0,
-          "clue": "Kelompokkan dulu per kelas.",
-          "explanation": "`SELECT kelas, COUNT(*) FROM siswa GROUP BY kelas;`."
+          "prompt": "`SELECT DISTINCT kota FROM siswa;` akan menampilkan...",
+          "options": [
+            "Semua kota termasuk yang berulang",
+            "Kota tanpa duplikat",
+            "Jumlah kota",
+            "Kota terbanyak"
+          ],
+          "answer": 1,
+          "clue": "Distinct artinya berbeda.",
+          "explanation": "`DISTINCT` membuang baris kembar dari hasil, jadi setiap kota hanya tampil sekali."
         },
         {
           "type": "mcq",
-          "prompt": "Untuk menyaring KELOMPOK hasil GROUP BY (misalnya rata-rata minimal 80), dipakai...",
-          "options": ["HAVING", "WHERE", "LIMIT", "FILTER"],
-          "answer": 0,
-          "clue": "WHERE bekerja sebelum pengelompokan.",
-          "explanation": "HAVING menyaring setelah agregat dihitung."
+          "prompt": "GROUP BY digunakan untuk...",
+          "options": [
+            "Mengurutkan data",
+            "Menghapus data",
+            "Mengelompokkan data yang memiliki nilai sama",
+            "Menggabungkan dua database"
+          ],
+          "answer": 2,
+          "clue": "Group artinya kelompok.",
+          "explanation": "`GROUP BY kota` mengelompokkan baris yang kotanya sama, biasanya dipakai bersama `COUNT()` atau `AVG()`."
+        }
+      ]
+    },
+    {
+      "level_no": 4,
+      "title": "Susun Query SQL",
+      "cards": [
+        {
+          "title": "Urutan penulisan klausa",
+          "body": "Urutan klausa SQL selalu: `SELECT` → `FROM` → `WHERE` → `ORDER BY` → `LIMIT`. Menukar urutannya akan menghasilkan error.",
+          "code": [
+            "SELECT nama, nilai",
+            "FROM siswa",
+            "WHERE kelas = 'XA'",
+            "ORDER BY nilai DESC",
+            "LIMIT 2;"
+          ]
         },
         {
-          "type": "mcq",
-          "prompt": "Hasil `SELECT COUNT(*) FROM siswa WHERE kelas = 'XA';` berbentuk...",
-          "options": ["Satu baris berisi satu angka", "Daftar nama siswa XA", "Semua kolom siswa XA", "Error"],
-          "answer": 0,
-          "clue": "Agregat merangkum menjadi satu nilai.",
-          "explanation": "COUNT mengembalikan satu angka: banyaknya siswa di kelas XA."
-        },
+          "title": "Pola query mengubah data",
+          "body": "`INSERT INTO tabel (kolom) VALUES (nilai);`, `UPDATE tabel SET kolom = nilai WHERE syarat;`, dan `DELETE FROM tabel WHERE syarat;`. Setiap query diakhiri titik koma.",
+          "code": [
+            "INSERT INTO siswa (nama) VALUES ('Eko');",
+            "UPDATE siswa SET nilai = 90 WHERE id = 1;",
+            "DELETE FROM siswa WHERE id = 3;"
+          ]
+        }
+      ],
+      "questions": [
         {
-          "type": "mcq",
-          "prompt": "Pada `SELECT kelas, COUNT(*) FROM siswa GROUP BY kelas;`, ada 3 kelas berbeda. Hasilnya berapa baris?",
-          "options": ["3", "1", "Sebanyak jumlah siswa", "0"],
-          "answer": 0,
-          "clue": "Satu baris per kelompok.",
-          "explanation": "GROUP BY menghasilkan satu baris untuk setiap kelompok."
+          "type": "arrange",
+          "prompt": "Susun query untuk menampilkan semua kolom dari tabel `siswa`.",
+          "answer": [
+            "SELECT",
+            "*",
+            "FROM",
+            "siswa;"
+          ],
+          "distractors": [],
+          "clue": "SELECT, apa yang diambil, FROM, lalu nama tabel.",
+          "explanation": "`SELECT * FROM siswa;` mengambil semua kolom dari tabel siswa."
         },
         {
           "type": "arrange",
-          "prompt": "Susun query: hitung banyaknya baris di tabel produk.",
-          "answer": ["SELECT", "COUNT(*)", "FROM", "produk;"],
-          "distractors": ["SUM(*)"],
-          "clue": "Menghitung baris memakai COUNT.",
-          "explanation": "`SELECT COUNT(*) FROM produk;`."
+          "prompt": "Susun query untuk menampilkan nama siswa yang nilainya lebih dari 80.",
+          "answer": [
+            "SELECT",
+            "nama",
+            "FROM siswa",
+            "WHERE",
+            "nilai",
+            "> 80;"
+          ],
+          "distractors": [],
+          "clue": "Kolom yang ditampilkan ditulis setelah SELECT, syaratnya setelah WHERE.",
+          "explanation": "`SELECT nama FROM siswa WHERE nilai > 80;` menampilkan kolom nama untuk siswa bernilai di atas 80."
         },
         {
           "type": "arrange",
-          "prompt": "Susun query: total penjualan (kolom jumlah) per kota.",
-          "answer": ["SELECT kota, SUM(jumlah)", "FROM penjualan", "GROUP BY kota;"],
-          "distractors": ["ORDER BY kota;"],
-          "clue": "Agregat per kelompok memakai GROUP BY.",
-          "explanation": "`SELECT kota, SUM(jumlah) FROM penjualan GROUP BY kota;`."
+          "prompt": "Susun query untuk menampilkan semua siswa, diurutkan dari nilai tertinggi.",
+          "answer": [
+            "SELECT * FROM siswa",
+            "ORDER BY",
+            "nilai",
+            "DESC;"
+          ],
+          "distractors": [],
+          "clue": "ORDER BY ditulis setelah FROM, diikuti kolom lalu arah urutan.",
+          "explanation": "`SELECT * FROM siswa ORDER BY nilai DESC;` mengurutkan dari nilai terbesar."
         },
         {
           "type": "arrange",
-          "prompt": "Susun query: kelas yang rata-rata nilainya minimal 80.",
-          "answer": ["SELECT kelas, AVG(nilai)", "FROM siswa", "GROUP BY kelas", "HAVING AVG(nilai) >= 80;"],
-          "distractors": ["WHERE AVG(nilai) >= 80"],
-          "clue": "Syarat agregat ditulis setelah GROUP BY.",
-          "explanation": "HAVING dipakai untuk syarat pada hasil agregat."
+          "prompt": "Susun query untuk menambahkan siswa bernama Eko.",
+          "answer": [
+            "INSERT INTO",
+            "siswa",
+            "(nama)",
+            "VALUES",
+            "('Eko');"
+          ],
+          "distractors": [],
+          "clue": "INSERT INTO tabel (kolom) VALUES (nilai).",
+          "explanation": "`INSERT INTO siswa (nama) VALUES ('Eko');` menambah satu baris baru."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menghapus siswa dengan id 3.",
+          "answer": [
+            "DELETE FROM",
+            "siswa",
+            "WHERE",
+            "id = 3;"
+          ],
+          "distractors": [],
+          "clue": "DELETE FROM tabel, lalu syarat baris yang dihapus.",
+          "explanation": "`DELETE FROM siswa WHERE id = 3;` hanya menghapus baris ber-id 3."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk mengubah nilai siswa ber-id 1 menjadi 90.",
+          "answer": [
+            "UPDATE",
+            "siswa",
+            "SET",
+            "nilai = 90",
+            "WHERE id = 1;"
+          ],
+          "distractors": [],
+          "clue": "UPDATE tabel SET perubahan WHERE syarat.",
+          "explanation": "`UPDATE siswa SET nilai = 90 WHERE id = 1;` mengubah nilai siswa ber-id 1 saja."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menghitung jumlah baris di tabel `siswa`.",
+          "answer": [
+            "SELECT",
+            "COUNT(*)",
+            "FROM siswa;"
+          ],
+          "distractors": [],
+          "clue": "Fungsi agregat ditulis setelah SELECT.",
+          "explanation": "`SELECT COUNT(*) FROM siswa;` menghasilkan banyaknya baris."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menampilkan 5 baris pertama tabel `siswa`.",
+          "answer": [
+            "SELECT * FROM",
+            "siswa",
+            "LIMIT 5;"
+          ],
+          "distractors": [],
+          "clue": "LIMIT selalu berada di akhir query.",
+          "explanation": "`SELECT * FROM siswa LIMIT 5;` membatasi hasil menjadi 5 baris."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menampilkan daftar kota tanpa duplikat.",
+          "answer": [
+            "SELECT",
+            "DISTINCT",
+            "kota",
+            "FROM siswa;"
+          ],
+          "distractors": [],
+          "clue": "DISTINCT ditulis tepat setelah SELECT.",
+          "explanation": "`SELECT DISTINCT kota FROM siswa;` menampilkan setiap kota satu kali."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun query untuk menampilkan siswa yang namanya berawalan A.",
+          "answer": [
+            "SELECT * FROM siswa",
+            "WHERE",
+            "nama",
+            "LIKE 'A%';"
+          ],
+          "distractors": [],
+          "clue": "Syarat pola teks ditulis setelah WHERE.",
+          "explanation": "`SELECT * FROM siswa WHERE nama LIKE 'A%';` mencari nama yang diawali huruf A."
         }
       ]
     },
     {
       "level_no": 5,
-      "title": "Laporan Nilai",
+      "title": "Laporan Data Siswa",
       "cards": [
         {
           "title": "Ringkasan: SELECT dan WHERE",
           "body": "`SELECT kolom FROM tabel WHERE syarat;`. Operator `= <> > < >= <=`, gabungkan dengan `AND`/`OR`. Pola teks `LIKE 'A%'`, rentang `BETWEEN`, daftar `IN (...)`. Teks diapit kutip tunggal.",
-          "code": ["SELECT nama, nilai", "FROM siswa", "WHERE kelas = 'XA' AND nilai >= 80;"]
+          "code": [
+            "SELECT nama, nilai",
+            "FROM siswa",
+            "WHERE kelas = 'XA' AND nilai >= 80;"
+          ]
         },
         {
           "title": "Ringkasan: urut dan agregat",
           "body": "`ORDER BY kolom DESC`, `LIMIT n`, `DISTINCT`, alias `AS`. Agregat `COUNT SUM AVG MIN MAX` dengan `GROUP BY` dan `HAVING`. Urutan klausa: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.",
-          "code": ["SELECT kelas, COUNT(*) AS jumlah", "FROM siswa", "GROUP BY kelas", "ORDER BY kelas;"]
+          "code": [
+            "SELECT kelas, COUNT(*) AS jumlah",
+            "FROM siswa",
+            "GROUP BY kelas",
+            "ORDER BY kelas;"
+          ]
+        },
+        {
+          "title": "Ringkasan: mengubah data",
+          "body": "`UPDATE tabel SET kolom = nilai WHERE syarat;` mengubah baris tertentu. Tanpa `WHERE`, semua baris ikut berubah. Setelah UPDATE, jalankan `SELECT` untuk memeriksa hasilnya.",
+          "code": [
+            "UPDATE siswa SET nilai = 80 WHERE id = 2;",
+            "SELECT * FROM siswa WHERE id = 2;"
+          ]
         }
       ],
       "challenges": [
         {
           "instruction": [
-            "Tabel `siswa` (kolom: `id`, `nama`, `kelas`, `nilai`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
             "",
-            "Tulis **satu query** yang menampilkan kolom `nama` dan `nilai` milik siswa yang nilainya **minimal 80**, diurutkan dari nilai **tertinggi**."
+            "Tampilkan kolom `nama` dan `nilai` milik semua siswa dari kota **Bandung**."
           ],
-          "starter": ["-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu", "SELECT * FROM siswa;"],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
           "setup": [
-            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kelas TEXT, nilai INTEGER);",
-            "INSERT INTO siswa (nama, kelas, nilai) VALUES",
-            "  ('Andi', 'XA', 85), ('Budi', 'XA', 72), ('Citra', 'XB', 90), ('Dewi', 'XB', 78),",
-            "  ('Eka', 'XA', 95), ('Fajar', 'XC', 60), ('Gita', 'XC', 88), ('Hana', 'XB', 81);"
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
           ],
           "tests": [
-            { "desc": "Hasil berisi kolom nama dan nilai", "type": "result", "columns": ["nama", "nilai"] },
-            { "desc": "Hanya siswa dengan nilai minimal 80", "type": "result", "expect": [["Eka", 95], ["Citra", 90], ["Gita", 88], ["Andi", 85], ["Hana", 81]] },
-            { "desc": "Urut dari nilai tertinggi", "type": "result", "ordered": true, "expect": [["Eka", 95], ["Citra", 90], ["Gita", 88], ["Andi", 85], ["Hana", 81]] }
+            {
+              "desc": "Hasil berisi kolom nama dan nilai",
+              "type": "result",
+              "columns": [
+                "nama",
+                "nilai"
+              ]
+            },
+            {
+              "desc": "Hanya siswa dari Bandung",
+              "type": "result",
+              "expect": [
+                [
+                  "Budi",
+                  72
+                ],
+                [
+                  "Dewi",
+                  65
+                ]
+              ]
+            }
           ],
-          "solution": ["SELECT nama, nilai", "FROM siswa", "WHERE nilai >= 80", "ORDER BY nilai DESC;"]
+          "solution": [
+            "SELECT nama, nilai FROM siswa WHERE kota = 'Bandung';"
+          ]
         },
         {
           "instruction": [
-            "Tabel `siswa` (kolom: `id`, `nama`, `kelas`, `nilai`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
             "",
-            "Tulis **satu query** yang menampilkan rekap **per kelas** dengan tiga kolom bernama persis: `kelas`, `jumlah` (banyaknya siswa), dan `rata_rata` (rata-rata nilai). Urutkan berdasarkan kelas **A-Z**."
+            "Tampilkan **semua kolom** siswa yang nilainya **70 sampai 90 (termasuk 70 dan 90)**, diurutkan dari nilai **tertinggi**."
           ],
-          "starter": ["-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu", "SELECT * FROM siswa;"],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
           "setup": [
-            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kelas TEXT, nilai INTEGER);",
-            "INSERT INTO siswa (nama, kelas, nilai) VALUES",
-            "  ('Andi', 'XA', 85), ('Budi', 'XA', 72), ('Citra', 'XB', 90), ('Dewi', 'XB', 78),",
-            "  ('Eka', 'XA', 95), ('Fajar', 'XC', 60), ('Gita', 'XC', 88), ('Hana', 'XB', 81);"
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
           ],
           "tests": [
-            { "desc": "Hasil berisi kolom kelas, jumlah, rata_rata", "type": "result", "columns": ["kelas", "jumlah", "rata_rata"] },
-            { "desc": "Isi rekap per kelas benar (jumlah dan rata-rata)", "type": "result", "expect": [["XA", 3, 84], ["XB", 3, 83], ["XC", 2, 74]] },
-            { "desc": "Urut berdasarkan kelas A-Z", "type": "result", "ordered": true, "expect": [["XA", 3, 84], ["XB", 3, 83], ["XC", 2, 74]] }
+            {
+              "desc": "Hanya siswa dengan nilai 70 sampai 90",
+              "type": "result",
+              "expect": [
+                [
+                  3,
+                  "Citra",
+                  "Bogor",
+                  90,
+                  2
+                ],
+                [
+                  1,
+                  "Andi",
+                  "Jakarta",
+                  85,
+                  1
+                ],
+                [
+                  5,
+                  "Eka",
+                  "Jakarta",
+                  78,
+                  3
+                ],
+                [
+                  2,
+                  "Budi",
+                  "Bandung",
+                  72,
+                  1
+                ],
+                [
+                  7,
+                  "Gita",
+                  "Bogor",
+                  70,
+                  1
+                ]
+              ]
+            },
+            {
+              "desc": "Urut dari nilai tertinggi",
+              "type": "result",
+              "ordered": true,
+              "expect": [
+                [
+                  3,
+                  "Citra",
+                  "Bogor",
+                  90,
+                  2
+                ],
+                [
+                  1,
+                  "Andi",
+                  "Jakarta",
+                  85,
+                  1
+                ],
+                [
+                  5,
+                  "Eka",
+                  "Jakarta",
+                  78,
+                  3
+                ],
+                [
+                  2,
+                  "Budi",
+                  "Bandung",
+                  72,
+                  1
+                ],
+                [
+                  7,
+                  "Gita",
+                  "Bogor",
+                  70,
+                  1
+                ]
+              ]
+            }
           ],
-          "solution": ["SELECT kelas, COUNT(*) AS jumlah, AVG(nilai) AS rata_rata", "FROM siswa", "GROUP BY kelas", "ORDER BY kelas;"]
+          "solution": [
+            "SELECT * FROM siswa",
+            "WHERE nilai BETWEEN 70 AND 90",
+            "ORDER BY nilai DESC;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Hitung **rata-rata nilai** seluruh siswa. Hasilnya cukup satu kolom dan satu baris."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Rata-rata nilai seluruh siswa adalah 76.875",
+              "type": "result",
+              "expect": [
+                [
+                  76.875
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT AVG(nilai) FROM siswa;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Ubah nilai siswa dengan `id = 4` menjadi **100**. Siswa lain tidak boleh ikut berubah."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Nilai siswa id 4 menjadi 100",
+              "type": "query",
+              "query": "SELECT nilai FROM siswa WHERE id = 4",
+              "expect": [
+                [
+                  100
+                ]
+              ]
+            },
+            {
+              "desc": "Nilai siswa lain tidak berubah",
+              "type": "query",
+              "query": "SELECT id, nilai FROM siswa WHERE id <> 4 ORDER BY id",
+              "ordered": true,
+              "expect": [
+                [
+                  1,
+                  85
+                ],
+                [
+                  2,
+                  72
+                ],
+                [
+                  3,
+                  90
+                ],
+                [
+                  5,
+                  78
+                ],
+                [
+                  6,
+                  95
+                ],
+                [
+                  7,
+                  70
+                ],
+                [
+                  8,
+                  60
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "UPDATE siswa SET nilai = 100 WHERE id = 4;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Tampilkan **jumlah siswa di setiap kota**. Hasilnya dua kolom: kolom `kota` lebih dulu, lalu jumlah siswanya."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Jumlah siswa per kota benar",
+              "type": "result",
+              "expect": [
+                [
+                  "Bandung",
+                  2
+                ],
+                [
+                  "Bogor",
+                  2
+                ],
+                [
+                  "Jakarta",
+                  3
+                ],
+                [
+                  "Surabaya",
+                  1
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT kota, COUNT(*) FROM siswa GROUP BY kota;"
+          ]
         }
       ]
     },
-    { "level_no": 6, "title": "Menambah Data (INSERT)" },
-    { "level_no": 7, "title": "Mengubah & Menghapus Data" },
-    { "level_no": 8, "title": "Menggabungkan Tabel (JOIN)" },
-    { "level_no": 9, "title": "Membuat Tabel" },
-    { "level_no": 10, "title": "Database Perpustakaan" }
+    {
+      "level_no": 6,
+      "title": "Menambah Data (INSERT)"
+    },
+    {
+      "level_no": 7,
+      "title": "Mengubah & Menghapus Data"
+    },
+    {
+      "level_no": 8,
+      "title": "Menggabungkan Tabel (JOIN)"
+    },
+    {
+      "level_no": 9,
+      "title": "Membuat Tabel"
+    },
+    {
+      "level_no": 10,
+      "title": "Database Sekolah",
+      "cards": [
+        {
+          "title": "HAVING",
+          "body": "`WHERE` menyaring **baris** sebelum dikelompokkan. `HAVING` menyaring **kelompok** setelah agregat dihitung.",
+          "code": [
+            "SELECT kelas, AVG(nilai) AS rata_rata",
+            "FROM siswa",
+            "GROUP BY kelas",
+            "HAVING AVG(nilai) >= 80;"
+          ]
+        },
+        {
+          "title": "Menggabungkan tabel dengan JOIN",
+          "body": [
+            "`JOIN` menggabungkan baris dari dua tabel yang saling berhubungan. Syarat penghubungnya ditulis setelah `ON`, biasanya kolom yang menunjuk ke `id` tabel lain.",
+            "",
+            "Kalau nama kolom bisa tertukar antar tabel, tulis lengkap dengan nama tabelnya: `siswa.nama`, `kelas.nama_kelas`."
+          ],
+          "code": [
+            "SELECT siswa.nama, kelas.nama_kelas",
+            "FROM siswa",
+            "JOIN kelas ON siswa.kelas_id = kelas.id;"
+          ]
+        },
+        {
+          "title": "Ringkasan: membuat tabel dan mengisi data",
+          "body": "`CREATE TABLE` dengan tipe kolom (`INT`, `VARCHAR(n)`) dan `PRIMARY KEY`, lalu isi dengan `INSERT INTO ... VALUES ...`. Beberapa query boleh ditulis berurutan, masing-masing diakhiri titik koma.",
+          "code": [
+            "CREATE TABLE mapel (",
+            "  id INT PRIMARY KEY,",
+            "  nama VARCHAR(30)",
+            ");",
+            "INSERT INTO mapel (id, nama) VALUES (1, 'IPA');"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Tampilkan kolom `nama` dan `nilai` dari **3 siswa dengan nilai tertinggi**, urut dari yang tertinggi."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Hasil berisi kolom nama dan nilai",
+              "type": "result",
+              "columns": [
+                "nama",
+                "nilai"
+              ]
+            },
+            {
+              "desc": "Tiga siswa dengan nilai tertinggi, urut menurun",
+              "type": "result",
+              "ordered": true,
+              "expect": [
+                [
+                  "Fajar",
+                  95
+                ],
+                [
+                  "Citra",
+                  90
+                ],
+                [
+                  "Andi",
+                  85
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT nama, nilai FROM siswa",
+            "ORDER BY nilai DESC",
+            "LIMIT 3;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Tampilkan **semua kolom** siswa dari **Jakarta atau Bogor** yang nilainya **minimal 75**, urut nama **A-Z**.",
+            "",
+            "Hati-hati mencampur `AND` dan `OR`: gunakan kurung."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Hanya siswa Jakarta/Bogor dengan nilai minimal 75",
+              "type": "result",
+              "expect": [
+                [
+                  1,
+                  "Andi",
+                  "Jakarta",
+                  85,
+                  1
+                ],
+                [
+                  3,
+                  "Citra",
+                  "Bogor",
+                  90,
+                  2
+                ],
+                [
+                  5,
+                  "Eka",
+                  "Jakarta",
+                  78,
+                  3
+                ]
+              ]
+            },
+            {
+              "desc": "Urut nama A-Z",
+              "type": "result",
+              "ordered": true,
+              "expect": [
+                [
+                  1,
+                  "Andi",
+                  "Jakarta",
+                  85,
+                  1
+                ],
+                [
+                  3,
+                  "Citra",
+                  "Bogor",
+                  90,
+                  2
+                ],
+                [
+                  5,
+                  "Eka",
+                  "Jakarta",
+                  78,
+                  3
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT * FROM siswa",
+            "WHERE (kota = 'Jakarta' OR kota = 'Bogor') AND nilai >= 75",
+            "ORDER BY nama ASC;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) sudah tersedia. Tekan **Run** dengan `SELECT * FROM siswa;` untuk melihat isinya.",
+            "",
+            "Tampilkan kolom `kota` untuk kota yang memiliki **lebih dari 1 siswa**.",
+            "",
+            "Petunjuk: pakai `GROUP BY` dan `HAVING`."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Hasil hanya berisi kolom kota",
+              "type": "result",
+              "columns": [
+                "kota"
+              ]
+            },
+            {
+              "desc": "Kota dengan lebih dari 1 siswa",
+              "type": "result",
+              "expect": [
+                [
+                  "Bandung"
+                ],
+                [
+                  "Bogor"
+                ],
+                [
+                  "Jakarta"
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT kota FROM siswa",
+            "GROUP BY kota",
+            "HAVING COUNT(*) > 1;"
+          ]
+        },
+        {
+          "instruction": [
+            "Tabel `siswa` (kolom: `id`, `nama`, `kota`, `nilai`, `kelas_id`) dan tabel `kelas` (kolom: `id`, `nama_kelas`) sudah tersedia. Kolom `siswa.kelas_id` menunjuk ke `kelas.id`.",
+            "",
+            "Tampilkan `nama` siswa beserta `nama_kelas`-nya dengan menggabungkan kedua tabel.",
+            "",
+            "Petunjuk: pakai `JOIN`."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Hasil berisi kolom nama dan nama_kelas",
+              "type": "result",
+              "columns": [
+                "nama",
+                "nama_kelas"
+              ]
+            },
+            {
+              "desc": "Setiap siswa tampil dengan kelasnya",
+              "type": "result",
+              "expect": [
+                [
+                  "Andi",
+                  "X-A"
+                ],
+                [
+                  "Budi",
+                  "X-A"
+                ],
+                [
+                  "Citra",
+                  "X-B"
+                ],
+                [
+                  "Dewi",
+                  "X-B"
+                ],
+                [
+                  "Eka",
+                  "X-C"
+                ],
+                [
+                  "Fajar",
+                  "X-C"
+                ],
+                [
+                  "Gita",
+                  "X-A"
+                ],
+                [
+                  "Hana",
+                  "X-B"
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "SELECT siswa.nama, kelas.nama_kelas",
+            "FROM siswa",
+            "JOIN kelas ON siswa.kelas_id = kelas.id;"
+          ]
+        },
+        {
+          "instruction": [
+            "Buat tabel `guru` dengan kolom:",
+            "",
+            "1. `id`: angka, primary key",
+            "2. `nama`: teks maksimal 50 karakter",
+            "3. `mapel`: teks maksimal 30 karakter",
+            "",
+            "Lalu masukkan **satu** data guru (isinya bebas)."
+          ],
+          "starter": [
+            "-- Lihat dulu isi tabel, lalu ganti dengan query jawabanmu",
+            "SELECT * FROM siswa;"
+          ],
+          "setup": [
+            "CREATE TABLE kelas (id INTEGER PRIMARY KEY, nama_kelas TEXT);",
+            "INSERT INTO kelas (id, nama_kelas) VALUES (1, 'X-A'), (2, 'X-B'), (3, 'X-C');",
+            "CREATE TABLE siswa (id INTEGER PRIMARY KEY, nama TEXT, kota TEXT, nilai INTEGER, kelas_id INTEGER);",
+            "INSERT INTO siswa (id, nama, kota, nilai, kelas_id) VALUES",
+            "  (1, 'Andi', 'Jakarta', 85, 1), (2, 'Budi', 'Bandung', 72, 1),",
+            "  (3, 'Citra', 'Bogor', 90, 2), (4, 'Dewi', 'Bandung', 65, 2),",
+            "  (5, 'Eka', 'Jakarta', 78, 3), (6, 'Fajar', 'Surabaya', 95, 3),",
+            "  (7, 'Gita', 'Bogor', 70, 1), (8, 'Hana', 'Jakarta', 60, 2);"
+          ],
+          "tests": [
+            {
+              "desc": "Tabel guru punya kolom id, nama, mapel dengan tipe yang diminta",
+              "type": "query",
+              "query": "SELECT name, CASE WHEN upper(type) LIKE 'INT%' THEN 'angka' WHEN upper(replace(type, ' ', '')) = 'VARCHAR(50)' THEN 'teks50' WHEN upper(replace(type, ' ', '')) = 'VARCHAR(30)' THEN 'teks30' ELSE type END FROM pragma_table_info('guru') ORDER BY cid",
+              "ordered": true,
+              "expect": [
+                [
+                  "id",
+                  "angka"
+                ],
+                [
+                  "nama",
+                  "teks50"
+                ],
+                [
+                  "mapel",
+                  "teks30"
+                ]
+              ]
+            },
+            {
+              "desc": "Kolom id adalah primary key",
+              "type": "query",
+              "query": "SELECT name FROM pragma_table_info('guru') WHERE pk = 1",
+              "expect": [
+                [
+                  "id"
+                ]
+              ]
+            },
+            {
+              "desc": "Tabel guru berisi satu data",
+              "type": "query",
+              "query": "SELECT COUNT(*) FROM guru",
+              "expect": [
+                [
+                  1
+                ]
+              ]
+            }
+          ],
+          "solution": [
+            "CREATE TABLE guru (",
+            "  id INT PRIMARY KEY,",
+            "  nama VARCHAR(50),",
+            "  mapel VARCHAR(30)",
+            ");",
+            "INSERT INTO guru (id, nama, mapel) VALUES (1, 'Bu Rina', 'Matematika');"
+          ]
+        }
+      ]
+    }
   ]
 }

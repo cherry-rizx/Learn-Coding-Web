@@ -3,7 +3,7 @@
   "levels": [
     {
       "level_no": 1,
-      "title": "Kenalan dengan JavaScript",
+      "title": "Kenalan, Variabel & Tipe Data",
       "cards": [
         {
           "title": "Apa itu JavaScript?",
@@ -12,7 +12,13 @@
             "",
             "HTML = kerangka, CSS = tampilan, JavaScript = perilaku. JS berjalan langsung di browser."
           ],
-          "code": ["<button onclick=\"alert('Halo!')\">Klik aku</button>", "", "<script>", "  console.log('JavaScript sudah jalan');", "</script>"]
+          "code": [
+            "<button onclick=\"alert('Halo!')\">Klik aku</button>",
+            "",
+            "<script>",
+            "  console.log('JavaScript sudah jalan');",
+            "</script>"
+          ]
         },
         {
           "title": "console.log",
@@ -21,255 +27,184 @@
             "",
             "Teks (string) ditulis di antara tanda kutip: `'...'` atau `\"...\"`. Angka ditulis tanpa kutip."
           ],
-          "code": ["console.log('Halo Dunia!');", "console.log(2 + 3);      // 5", "console.log('2' + '3');  // 23 (teks digabung)"]
+          "code": [
+            "console.log('Halo Dunia!');",
+            "console.log(2 + 3);      // 5",
+            "console.log('2' + '3');  // 23 (teks digabung)"
+          ]
         },
         {
           "title": "Pernyataan dan komentar",
           "body": "Setiap perintah disebut **pernyataan** dan biasanya diakhiri titik koma `;`. Komentar satu baris diawali `//`, komentar banyak baris ditulis di antara `/*` dan `*/`. JavaScript **membedakan huruf besar dan kecil**: `console.log` benar, `Console.Log` salah.",
-          "code": ["// ini komentar satu baris", "/* ini komentar", "   banyak baris */", "console.log('Selesai');"]
-        }
-      ],
-      "questions": [
-        {
-          "type": "mcq",
-          "prompt": "Peran utama JavaScript di halaman web adalah...",
-          "options": ["Mengatur perilaku dan interaksi halaman", "Menyusun kerangka halaman", "Mengatur warna dan font", "Menyimpan file di server"],
-          "answer": 0,
-          "clue": "HTML kerangka, CSS tampilan, JavaScript...?",
-          "explanation": "JavaScript membuat halaman interaktif: merespons klik, menghitung, mengubah isi."
+          "code": [
+            "// ini komentar satu baris",
+            "/* ini komentar",
+            "   banyak baris */",
+            "console.log('Selesai');"
+          ]
         },
-        {
-          "type": "mcq",
-          "prompt": "Perintah untuk menampilkan pesan ke console adalah...",
-          "options": ["console.log()", "print()", "echo", "System.out.println()"],
-          "answer": 0,
-          "clue": "Diawali kata console.",
-          "explanation": "`console.log('pesan')`. Pilihan lain adalah perintah di bahasa lain."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Tag HTML untuk menulis kode JavaScript adalah...",
-          "options": ["<script>", "<js>", "<javascript>", "<code>"],
-          "answer": 0,
-          "clue": "Artinya \"naskah\".",
-          "explanation": "Kode JavaScript ditulis di dalam `<script>...</script>`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Komentar satu baris di JavaScript diawali dengan...",
-          "options": ["//", "#", "<!--", "--"],
-          "answer": 0,
-          "clue": "Dua garis miring.",
-          "explanation": "`// komentar`. Untuk banyak baris pakai `/* ... */`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apa hasil `console.log(2 + 3);`?",
-          "options": ["5", "23", "2 + 3", "Error"],
-          "answer": 0,
-          "clue": "Keduanya angka, bukan teks.",
-          "explanation": "Angka dijumlahkan: 5."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apa hasil `console.log('2' + '3');`?",
-          "options": ["23", "5", "'2' + '3'", "Error"],
-          "answer": 0,
-          "clue": "Keduanya berada di dalam tanda kutip.",
-          "explanation": "Tanda `+` pada dua teks menggabungkannya: \"23\"."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Penulisan teks (string) yang benar adalah...",
-          "options": ["'Halo'", "Halo", "(Halo)", "<Halo>"],
-          "answer": 0,
-          "clue": "Teks harus diapit tanda kutip.",
-          "explanation": "String ditulis di dalam kutip tunggal `'...'` atau ganda `\"...\"`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apakah JavaScript membedakan huruf besar dan kecil?",
-          "options": ["Ya, console.log berbeda dengan Console.Log", "Tidak, semua sama", "Hanya untuk angka", "Hanya di dalam komentar"],
-          "answer": 0,
-          "clue": "Istilahnya case-sensitive.",
-          "explanation": "JavaScript case-sensitive. `Console.Log` akan error."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Tanda yang biasa dipakai untuk mengakhiri pernyataan JavaScript adalah...",
-          "options": [";", ".", ":", ","],
-          "answer": 0,
-          "clue": "Sama seperti di akhir deklarasi CSS.",
-          "explanation": "Titik koma `;` menandai akhir pernyataan."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Di mana JavaScript pada halaman web dijalankan?",
-          "options": ["Di browser pengguna", "Di printer", "Hanya di database", "Di dalam file CSS"],
-          "answer": 0,
-          "clue": "Program yang kamu pakai untuk membuka situs.",
-          "explanation": "JavaScript untuk halaman web dijalankan oleh browser."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun perintah untuk menampilkan teks Halo ke console.",
-          "answer": ["console", ".log(", "'Halo'", ");"],
-          "distractors": ["print("],
-          "clue": "console, titik log, isi di dalam kurung, titik koma.",
-          "explanation": "`console.log('Halo');`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun tag script yang menampilkan angka 10 ke console.",
-          "answer": ["<script>", "console.log(10);", "</script>"],
-          "distractors": ["<js>"],
-          "clue": "Kode JavaScript berada di dalam tag script.",
-          "explanation": "`<script>console.log(10);</script>`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun komentar banyak baris berisi kata catatan.",
-          "answer": ["/*", "catatan", "*/"],
-          "distractors": ["//"],
-          "clue": "Garis miring bintang di awal, bintang garis miring di akhir.",
-          "explanation": "`/* catatan */`."
-        }
-      ]
-    },
-    {
-      "level_no": 2,
-      "title": "Variabel & Tipe Data",
-      "cards": [
         {
           "title": "Variabel",
           "body": [
             "**Variabel** adalah wadah bernama untuk menyimpan nilai. Buat dengan `let` (nilainya boleh diubah) atau `const` (tidak boleh diubah setelah diisi). Kamu mungkin melihat `var` di kode lama.",
             "",
-            "Nama variabel tidak boleh diawali angka dan tidak boleh mengandung spasi. Biasanya ditulis camelCase: `namaDepan`, `totalHarga`."
+            "Mengisi ulang variabel `let` **menimpa** nilai lamanya. Nama variabel tidak boleh diawali angka, tidak boleh mengandung spasi atau tanda minus `-`. Biasanya ditulis camelCase: `namaDepan`, `totalHarga`."
           ],
-          "code": ["let umur = 17;", "umur = 18;           // boleh, karena let", "const nama = 'Rina';", "// nama = 'Sari';   // error, karena const"]
+          "code": [
+            "let umur = 17;",
+            "umur = 18;           // boleh, karena let",
+            "const nama = 'Rina';",
+            "// nama = 'Sari';   // error, karena const"
+          ]
         },
         {
           "title": "Tipe data dasar",
           "body": "**string** (teks, `'Halo'`), **number** (angka, `42` atau `3.14`), **boolean** (`true`/`false`), **undefined** (variabel belum diisi), dan **null** (sengaja kosong). Operator `typeof` memberi tahu tipe sebuah nilai.",
-          "code": ["typeof 'Halo'   // 'string'", "typeof 42       // 'number'", "typeof true     // 'boolean'", "let x;", "typeof x        // 'undefined'"]
-        },
-        {
-          "title": "Menggabungkan teks",
-          "body": "Teks bisa digabung dengan `+`. Cara yang lebih rapi adalah **template literal**: teks di antara backtick, lalu sisipkan nilai dengan `${...}`.",
-          "code": ["const nama = 'Rina';", "const umur = 17;", "console.log('Halo ' + nama);", "console.log(`${nama} berumur ${umur} tahun`);"]
+          "code": [
+            "typeof 'Halo'   // 'string'",
+            "typeof 42       // 'number'",
+            "typeof true     // 'boolean'",
+            "let x;",
+            "typeof x        // 'undefined'"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Kata kunci untuk membuat variabel yang nilainya TIDAK boleh diubah adalah...",
-          "options": ["const", "let", "var", "fix"],
+          "prompt": "JavaScript paling sering digunakan untuk...",
+          "options": [
+            "Membuat website menjadi interaktif",
+            "Mengedit foto",
+            "Memperbaiki hardware komputer",
+            "Menggambar desain cetak"
+          ],
           "answer": 0,
-          "clue": "Singkatan dari constant (tetap).",
-          "explanation": "`const` tidak bisa diisi ulang. Pakai `let` kalau nilainya akan berubah."
+          "clue": "HTML untuk kerangka, CSS untuk tampilan, JavaScript untuk...?",
+          "explanation": "JavaScript berjalan di browser dan membuat halaman bisa merespons klik, menghitung, dan mengubah isinya."
         },
         {
           "type": "mcq",
-          "prompt": "Kata kunci untuk membuat variabel yang nilainya BOLEH diubah adalah...",
-          "options": ["let", "const", "final", "static"],
+          "prompt": "Cara menulis komentar satu baris di JavaScript adalah...",
+          "options": [
+            "// ini komentar",
+            "## ini komentar",
+            "-- ini komentar",
+            "** ini komentar"
+          ],
           "answer": 0,
-          "clue": "Artinya \"biarkan\".",
-          "explanation": "`let skor = 0; skor = 10;` boleh dilakukan."
+          "clue": "Diawali dua garis miring.",
+          "explanation": "Komentar satu baris diawali `//` dan diabaikan saat program jalan. `--` dipakai di SQL, bukan JavaScript."
         },
         {
           "type": "mcq",
-          "prompt": "Nama variabel mana yang VALID?",
-          "options": ["totalHarga", "2harga", "total harga", "total-harga"],
+          "prompt": "Keyword untuk membuat variabel yang nilainya boleh diubah adalah...",
+          "options": [
+            "let",
+            "fixed",
+            "number",
+            "text"
+          ],
           "answer": 0,
-          "clue": "Tidak boleh diawali angka, tidak boleh spasi atau tanda minus.",
-          "explanation": "`totalHarga` memakai gaya camelCase yang umum di JavaScript."
+          "clue": "Kata kuncinya tiga huruf, artinya \"biarkan\".",
+          "explanation": "`let` membuat variabel yang nilainya boleh diubah. Untuk nilai tetap dipakai `const`."
         },
         {
           "type": "mcq",
-          "prompt": "`typeof 'Halo'` menghasilkan...",
-          "options": ["'string'", "'number'", "'text'", "'boolean'"],
-          "answer": 0,
-          "clue": "Teks dalam kutip.",
-          "explanation": "Teks bertipe string."
+          "prompt": "Kode `console.log(\"Halo\")` berfungsi untuk...",
+          "options": [
+            "Menghapus tulisan Halo",
+            "Menampilkan tulisan Halo di console",
+            "Membuat variabel bernama Halo",
+            "Menutup program"
+          ],
+          "answer": 1,
+          "clue": "\"log\" artinya catatan. Catatan itu ditulis ke mana?",
+          "explanation": "`console.log()` menampilkan isi di dalam kurung ke console."
         },
         {
           "type": "mcq",
-          "prompt": "`typeof 3.14` menghasilkan...",
-          "options": ["'number'", "'float'", "'decimal'", "'string'"],
-          "answer": 0,
-          "clue": "JavaScript tidak membedakan bilangan bulat dan desimal.",
-          "explanation": "Semua angka bertipe number."
+          "prompt": "`\"Budi\"` adalah contoh tipe data...",
+          "options": [
+            "number",
+            "boolean",
+            "string",
+            "array"
+          ],
+          "answer": 2,
+          "clue": "Perhatikan tanda kutipnya.",
+          "explanation": "Teks yang diapit tanda kutip bertipe string."
         },
         {
           "type": "mcq",
-          "prompt": "Nilai boolean hanya ada dua, yaitu...",
-          "options": ["true dan false", "1 dan 2", "ya dan tidak", "on dan off"],
-          "answer": 0,
-          "clue": "Benar dan salah dalam bahasa Inggris.",
-          "explanation": "Boolean: `true` atau `false`."
+          "prompt": "`25` adalah contoh tipe data...",
+          "options": [
+            "string",
+            "number",
+            "boolean",
+            "object"
+          ],
+          "answer": 1,
+          "clue": "Angka yang ditulis tanpa tanda kutip.",
+          "explanation": "Angka tanpa kutip bertipe number. Kalau ditulis `\"25\"`, tipenya menjadi string."
         },
         {
           "type": "mcq",
-          "prompt": "Nilai variabel yang dibuat dengan `let x;` tanpa diisi adalah...",
-          "options": ["undefined", "0", "null", "''"],
-          "answer": 0,
-          "clue": "Belum didefinisikan.",
-          "explanation": "Variabel yang belum diisi bernilai `undefined`."
+          "prompt": "Tipe data yang hanya bernilai `true` atau `false` adalah...",
+          "options": [
+            "string",
+            "number",
+            "boolean",
+            "array"
+          ],
+          "answer": 2,
+          "clue": "Nilainya hanya benar atau salah.",
+          "explanation": "boolean hanya punya dua nilai: `true` dan `false`."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `const nama = 'Rina';`, hasil template literal `Halo ${nama}!` (diapit backtick) adalah...",
-          "options": ["Halo Rina!", "Halo ${nama}!", "Halo nama!", "Error"],
-          "answer": 0,
-          "clue": "Di dalam backtick, ${...} diganti nilainya.",
-          "explanation": "Template literal menyisipkan nilai variabel."
+          "prompt": "Perhatikan kode `let umur = 10; umur = 12;`. Berapa nilai `umur` sekarang?",
+          "options": [
+            "10",
+            "12",
+            "22",
+            "2"
+          ],
+          "answer": 1,
+          "clue": "Nilai lama diganti, bukan dijumlahkan.",
+          "explanation": "`umur = 12;` menimpa nilai sebelumnya, jadi `umur` sekarang bernilai 12."
         },
         {
           "type": "mcq",
-          "prompt": "Apa yang terjadi pada `const a = 5; a = 7;`?",
-          "options": ["Error, karena const tidak bisa diisi ulang", "a menjadi 7", "a menjadi 12", "a tetap 5 tanpa error"],
-          "answer": 0,
-          "clue": "Ingat arti const.",
-          "explanation": "Mengisi ulang const menghasilkan TypeError."
+          "prompt": "Hasil dari `5 + 3` adalah...",
+          "options": [
+            "2",
+            "15",
+            "8",
+            "53"
+          ],
+          "answer": 2,
+          "clue": "Penjumlahan biasa dua angka.",
+          "explanation": "5 + 3 = 8. Hasil 53 hanya muncul jika salah satunya string, misalnya `\"5\" + 3`."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `let skor = 10;` lalu `skor = skor + 5;`, nilai skor sekarang...",
-          "options": ["15", "10", "105", "5"],
-          "answer": 0,
-          "clue": "Ambil nilai lama, tambah 5, simpan lagi.",
-          "explanation": "skor = 10 + 5 = 15."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: buat variabel umur bernilai 17 yang boleh diubah.",
-          "answer": ["let", "umur", "=", "17;"],
-          "distractors": ["const"],
-          "clue": "Nilainya boleh diubah.",
-          "explanation": "`let umur = 17;`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: buat konstanta kota berisi teks Bandung.",
-          "answer": ["const", "kota", "=", "'Bandung';"],
-          "distractors": ["Bandung;"],
-          "clue": "Teks harus diapit kutip.",
-          "explanation": "`const kota = 'Bandung';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan tipe data variabel x ke console.",
-          "answer": ["console.log(", "typeof", "x", ");"],
-          "distractors": ["type"],
-          "clue": "Operator tipe adalah typeof.",
-          "explanation": "`console.log(typeof x);`."
+          "prompt": "Hasil dari `10 - 4` adalah...",
+          "options": [
+            "14",
+            "6",
+            "4",
+            "40"
+          ],
+          "answer": 1,
+          "clue": "Tanda `-` berarti pengurangan.",
+          "explanation": "10 - 4 = 6."
         }
       ]
     },
     {
-      "level_no": 3,
-      "title": "Operator & Kondisi",
+      "level_no": 2,
+      "title": "Operator, String & Array",
       "cards": [
         {
           "title": "Operator aritmetika dan perbandingan",
@@ -278,130 +213,23 @@
             "",
             "Perbandingan menghasilkan boolean: `===` (sama nilai dan tipe), `!==` (tidak sama), `>`, `<`, `>=`, `<=`. Hindari `==` karena mengubah tipe diam-diam (`'5' == 5` bernilai true)."
           ],
-          "code": ["console.log(7 * 3);      // 21", "console.log(10 % 3);     // 1", "console.log(5 === 5);    // true", "console.log('5' === 5);  // false"]
+          "code": [
+            "console.log(7 * 3);      // 21",
+            "console.log(10 % 3);     // 1",
+            "console.log(5 === 5);    // true",
+            "console.log('5' === 5);  // false"
+          ]
         },
         {
-          "title": "Operator logika",
-          "body": "`&&` (DAN): true jika kedua sisi true. `||` (ATAU): true jika salah satu true. `!` (BUKAN): membalik true/false.",
-          "code": ["const umur = 20;", "const punyaKTP = true;", "console.log(umur >= 17 && punyaKTP); // true", "console.log(!punyaKTP);             // false"]
+          "title": "Menggabungkan teks",
+          "body": "Teks bisa digabung dengan `+`. Cara yang lebih rapi adalah **template literal**: teks di antara backtick, lalu sisipkan nilai dengan `${...}`.",
+          "code": [
+            "const nama = 'Rina';",
+            "const umur = 17;",
+            "console.log('Halo ' + nama);",
+            "console.log(`${nama} berumur ${umur} tahun`);"
+          ]
         },
-        {
-          "title": "if, else if, else",
-          "body": "`if` menjalankan blok kode hanya jika kondisinya true. `else if` mengecek kondisi lain, dan `else` dijalankan jika semua kondisi sebelumnya false. Kondisi dicek dari atas ke bawah, dan hanya **satu** blok yang dijalankan.",
-          "code": ["const nilai = 75;", "if (nilai >= 85) {", "  console.log('A');", "} else if (nilai >= 70) {", "  console.log('B');", "} else {", "  console.log('C');", "}", "// tampil: B"]
-        }
-      ],
-      "questions": [
-        {
-          "type": "mcq",
-          "prompt": "Hasil dari `10 % 3` adalah...",
-          "options": ["1", "3", "3.33", "0"],
-          "answer": 0,
-          "clue": "% adalah sisa pembagian.",
-          "explanation": "10 dibagi 3 = 3 sisa 1."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Operator perkalian di JavaScript adalah...",
-          "options": ["*", "x", "×", "^"],
-          "answer": 0,
-          "clue": "Tanda bintang.",
-          "explanation": "`*` untuk kali. `^` bukan pangkat di JavaScript."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Hasil dari `'5' === 5` adalah...",
-          "options": ["false", "true", "Error", "undefined"],
-          "answer": 0,
-          "clue": "=== juga membandingkan tipe data.",
-          "explanation": "Tipe berbeda (string vs number), jadi false."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Operator untuk \"tidak sama dengan\" yang dianjurkan adalah...",
-          "options": ["!==", "<>", "=!", "!="],
-          "answer": 0,
-          "clue": "Pasangan dari ===.",
-          "explanation": "`!==` membandingkan nilai dan tipe."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`true && false` bernilai...",
-          "options": ["false", "true", "null", "Error"],
-          "answer": 0,
-          "clue": "&& butuh KEDUA sisi true.",
-          "explanation": "Salah satu false, jadi hasilnya false."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`true || false` bernilai...",
-          "options": ["true", "false", "undefined", "Error"],
-          "answer": 0,
-          "clue": "|| cukup salah satu true.",
-          "explanation": "Salah satu true, jadi hasilnya true."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`!true` bernilai...",
-          "options": ["false", "true", "0", "Error"],
-          "answer": 0,
-          "clue": "! membalik nilai.",
-          "explanation": "Kebalikan true adalah false."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Jika `nilai = 90`, kode berikut menampilkan apa?\n`if (nilai >= 85) { console.log('A'); } else if (nilai >= 70) { console.log('B'); }`",
-          "options": ["A", "B", "A lalu B", "Tidak ada"],
-          "answer": 0,
-          "clue": "Kondisi dicek dari atas, berhenti di yang pertama true.",
-          "explanation": "90 >= 85 true, jadi hanya 'A' yang tampil."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Blok `else` dijalankan ketika...",
-          "options": ["Semua kondisi sebelumnya false", "Kondisi if true", "Selalu dijalankan", "Tidak pernah dijalankan"],
-          "answer": 0,
-          "clue": "Else = selain itu.",
-          "explanation": "else adalah pilihan terakhir jika tidak ada kondisi yang terpenuhi."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Kondisi untuk mengecek apakah bilangan `n` genap adalah...",
-          "options": ["n % 2 === 0", "n / 2 === 0", "n % 2 === 1", "n === 2"],
-          "answer": 0,
-          "clue": "Bilangan genap habis dibagi 2.",
-          "explanation": "Sisa bagi 2 sama dengan 0 berarti genap."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: jika umur minimal 17, tampilkan Boleh.",
-          "answer": ["if", "(umur >= 17)", "{", "console.log('Boleh');", "}"],
-          "distractors": ["then"],
-          "clue": "Kondisi di dalam kurung, blok di dalam kurung kurawal.",
-          "explanation": "`if (umur >= 17) { console.log('Boleh'); }`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan Genap atau Ganjil untuk n.",
-          "answer": ["if (n % 2 === 0) {", "console.log('Genap');", "} else {", "console.log('Ganjil');", "}"],
-          "distractors": ["} elseif {"],
-          "clue": "Penulisannya else, bukan elseif.",
-          "explanation": "`if (...) { ... } else { ... }`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kondisi: umur minimal 17 DAN punya KTP.",
-          "answer": ["umur >= 17", "&&", "punyaKTP"],
-          "distractors": ["||"],
-          "clue": "DAN memakai dua tanda &.",
-          "explanation": "`umur >= 17 && punyaKTP`."
-        }
-      ]
-    },
-    {
-      "level_no": 4,
-      "title": "Perulangan & Array",
-      "cards": [
         {
           "title": "Array",
           "body": [
@@ -409,250 +237,1091 @@
             "",
             "`.length` memberi jumlah isi array, `.push()` menambah nilai di akhir."
           ],
-          "code": ["const buah = ['apel', 'jeruk', 'mangga'];", "console.log(buah[0]);      // apel", "console.log(buah.length);  // 3", "buah.push('pisang');", "console.log(buah.length);  // 4"]
-        },
-        {
-          "title": "Perulangan for",
-          "body": "`for` mengulang kode dengan tiga bagian: nilai awal, syarat lanjut, dan perubahan setiap putaran. Pola ini sering dipakai untuk menelusuri array dari indeks 0 sampai `length - 1`.",
-          "code": ["for (let i = 1; i <= 3; i++) {", "  console.log(i);", "}", "// 1, 2, 3", "", "const nilai = [80, 90];", "for (let i = 0; i < nilai.length; i++) {", "  console.log(nilai[i]);", "}"]
-        },
-        {
-          "title": "for...of dan while",
-          "body": "`for...of` mengambil setiap isi array secara langsung tanpa indeks. `while` mengulang selama syaratnya true. Pastikan syaratnya suatu saat menjadi false, kalau tidak terjadi **infinite loop**.",
-          "code": ["let total = 0;", "for (const n of [5, 10, 15]) {", "  total += n;", "}", "console.log(total); // 30", "", "let hitung = 3;", "while (hitung > 0) {", "  console.log(hitung);", "  hitung--;", "}"]
+          "code": [
+            "const buah = ['apel', 'jeruk', 'mangga'];",
+            "console.log(buah[0]);      // apel",
+            "console.log(buah.length);  // 3",
+            "buah.push('pisang');",
+            "console.log(buah.length);  // 4"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Jika `const warna = ['merah', 'hijau', 'biru'];`, nilai `warna[1]` adalah...",
-          "options": ["'hijau'", "'merah'", "'biru'", "undefined"],
-          "answer": 0,
-          "clue": "Indeks dimulai dari 0.",
-          "explanation": "Indeks 0 = merah, 1 = hijau, 2 = biru."
+          "prompt": "Hasil dari `2 * 3` adalah...",
+          "options": [
+            "5",
+            "23",
+            "6",
+            "8"
+          ],
+          "answer": 2,
+          "clue": "Tanda `*` berarti kali.",
+          "explanation": "`*` adalah operator perkalian: 2 * 3 = 6."
         },
         {
           "type": "mcq",
-          "prompt": "Indeks pertama sebuah array adalah...",
-          "options": ["0", "1", "-1", "Tergantung isinya"],
+          "prompt": "Hasil dari `10 / 2` adalah...",
+          "options": [
+            "5",
+            "8",
+            "12",
+            "20"
+          ],
           "answer": 0,
-          "clue": "Programmer mulai menghitung dari nol.",
-          "explanation": "Array JavaScript berindeks mulai 0."
+          "clue": "Tanda `/` berarti bagi.",
+          "explanation": "`/` adalah operator pembagian: 10 / 2 = 5."
         },
         {
           "type": "mcq",
-          "prompt": "Cara mengetahui jumlah isi array `data` adalah...",
-          "options": ["data.length", "data.size()", "count(data)", "data.total"],
-          "answer": 0,
-          "clue": "length = panjang.",
-          "explanation": "`data.length` memberi jumlah elemen."
+          "prompt": "Operator `%` menghasilkan...",
+          "options": [
+            "Persen dari angka",
+            "Hasil kali",
+            "Sisa bagi",
+            "Hasil tambah"
+          ],
+          "answer": 2,
+          "clue": "Coba `7 % 2`. Hasilnya 1.",
+          "explanation": "`%` (modulus) memberi sisa pembagian, misalnya `10 % 3` = 1. Sering dipakai untuk mengecek genap atau ganjil."
         },
         {
           "type": "mcq",
-          "prompt": "Cara menambah nilai 5 di akhir array `angka` adalah...",
-          "options": ["angka.push(5);", "angka.add(5);", "angka[] = 5;", "push(angka, 5);"],
-          "answer": 0,
-          "clue": "push = dorong masuk.",
-          "explanation": "`.push()` menambah elemen di akhir array."
+          "prompt": "Hasil dari `\"Halo\" + \" Dunia\"` adalah...",
+          "options": [
+            "\"HaloDunia\"",
+            "\"Halo Dunia\"",
+            "\"Halo + Dunia\"",
+            "Error"
+          ],
+          "answer": 1,
+          "clue": "Perhatikan spasi di depan kata Dunia.",
+          "explanation": "`+` pada string menggabungkan teks apa adanya. Spasi di awal `\" Dunia\"` ikut tergabung, jadi hasilnya `\"Halo Dunia\"`."
         },
         {
           "type": "mcq",
-          "prompt": "Berapa kali `console.log` dijalankan pada `for (let i = 0; i < 4; i++) { console.log(i); }`?",
-          "options": ["4 kali", "3 kali", "5 kali", "Tidak terbatas"],
-          "answer": 0,
-          "clue": "i bernilai 0, 1, 2, 3.",
-          "explanation": "Berhenti saat i = 4 karena 4 < 4 false."
+          "prompt": "`[\"apel\", \"jeruk\"]` disebut...",
+          "options": [
+            "string",
+            "boolean",
+            "function",
+            "array"
+          ],
+          "answer": 3,
+          "clue": "Banyak nilai di dalam kurung siku.",
+          "explanation": "Kumpulan nilai di dalam kurung siku `[ ]` disebut array."
         },
         {
           "type": "mcq",
-          "prompt": "`i++` artinya...",
-          "options": ["Menambah i dengan 1", "Mengalikan i dengan 2", "Menambah i dengan i", "Mengurangi i dengan 1"],
+          "prompt": "Elemen pertama dalam array berada pada indeks...",
+          "options": [
+            "0",
+            "1",
+            "-1",
+            "2"
+          ],
           "answer": 0,
-          "clue": "Kebalikannya i--.",
-          "explanation": "`i++` sama dengan `i = i + 1`."
+          "clue": "JavaScript mulai menghitung indeks dari nol.",
+          "explanation": "Indeks array dimulai dari 0, jadi elemen pertama adalah `arr[0]`."
         },
         {
           "type": "mcq",
-          "prompt": "`total += 5;` sama dengan...",
-          "options": ["total = total + 5;", "total = 5;", "total + 5;", "total == 5;"],
-          "answer": 0,
-          "clue": "Tambah lalu simpan kembali.",
-          "explanation": "Operator `+=` adalah singkatan tambah lalu simpan."
+          "prompt": "Diketahui `let buah = [\"apel\", \"jeruk\", \"mangga\"];` maka `buah[1]` adalah...",
+          "options": [
+            "\"apel\"",
+            "\"jeruk\"",
+            "\"mangga\"",
+            "undefined"
+          ],
+          "answer": 1,
+          "clue": "Indeks 0 adalah apel. Indeks 1 adalah...?",
+          "explanation": "Indeks dimulai dari 0: `buah[0]` apel, `buah[1]` jeruk, `buah[2]` mangga."
         },
         {
           "type": "mcq",
-          "prompt": "Perulangan yang mengambil setiap isi array secara langsung (tanpa indeks) adalah...",
-          "options": ["for...of", "for...in", "if...else", "switch"],
-          "answer": 0,
-          "clue": "for (const x ... array).",
-          "explanation": "`for (const x of arr)` mengambil nilai satu per satu."
+          "prompt": "Diketahui `let buah = [\"apel\", \"jeruk\", \"mangga\"];` maka `buah.length` menghasilkan...",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "0"
+          ],
+          "answer": 1,
+          "clue": "`length` menghitung banyaknya isi, bukan indeks terakhir.",
+          "explanation": "Array berisi 3 elemen, jadi `buah.length` bernilai 3. Indeks terakhirnya 2."
         },
         {
           "type": "mcq",
-          "prompt": "Apa yang terjadi jika syarat `while` tidak pernah menjadi false?",
-          "options": ["Terjadi infinite loop (tidak berhenti)", "Program langsung selesai", "Perulangan dijalankan sekali", "Muncul angka 0"],
-          "answer": 0,
-          "clue": "Perulangan terus berjalan.",
-          "explanation": "Halaman bisa macet. Pastikan syarat berubah di setiap putaran."
+          "prompt": "Metode untuk menambah elemen di akhir array adalah...",
+          "options": [
+            "add()",
+            "insert()",
+            "push()",
+            "put()"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"dorong\" ke belakang.",
+          "explanation": "`push()` menambah elemen di akhir array, misalnya `buah.push(\"mangga\")`."
         },
         {
           "type": "mcq",
-          "prompt": "Indeks terakhir dari array berisi 5 elemen adalah...",
-          "options": ["4", "5", "6", "0"],
+          "prompt": "Operator untuk mengecek apakah dua nilai sama adalah...",
+          "options": [
+            "=",
+            "===",
+            "=>",
+            "!"
+          ],
+          "answer": 1,
+          "clue": "Satu tanda `=` dipakai untuk mengisi variabel.",
+          "explanation": "`===` membandingkan nilai dan tipe, hasilnya true atau false. `=` mengisi nilai ke variabel, bukan membandingkan."
+        }
+      ]
+    },
+    {
+      "level_no": 3,
+      "title": "Kondisi, Perulangan & Fungsi",
+      "cards": [
+        {
+          "title": "if, else if, else",
+          "body": "`if` menjalankan blok kode hanya jika kondisinya true. `else if` mengecek kondisi lain, dan `else` dijalankan jika semua kondisi sebelumnya false. Kondisi dicek dari atas ke bawah, dan hanya **satu** blok yang dijalankan.",
+          "code": [
+            "const nilai = 75;",
+            "if (nilai >= 85) {",
+            "  console.log('A');",
+            "} else if (nilai >= 70) {",
+            "  console.log('B');",
+            "} else {",
+            "  console.log('C');",
+            "}",
+            "// tampil: B"
+          ]
+        },
+        {
+          "title": "Perulangan for",
+          "body": "`for` mengulang kode dengan tiga bagian: nilai awal, syarat lanjut, dan perubahan setiap putaran. Pola ini sering dipakai untuk menelusuri array dari indeks 0 sampai `length - 1`.",
+          "code": [
+            "for (let i = 1; i <= 3; i++) {",
+            "  console.log(i);",
+            "}",
+            "// 1, 2, 3",
+            "",
+            "const nilai = [80, 90];",
+            "for (let i = 0; i < nilai.length; i++) {",
+            "  console.log(nilai[i]);",
+            "}"
+          ]
+        },
+        {
+          "title": "Fungsi dan return",
+          "body": [
+            "**Fungsi** (function) adalah kumpulan kode yang diberi nama supaya bisa dipanggil berulang kali. Panggil fungsi dengan namanya diikuti kurung: `halo()`.",
+            "",
+            "`return` mengembalikan nilai dari fungsi ke tempat ia dipanggil, lalu fungsi berhenti."
+          ],
+          "code": [
+            "function halo() {",
+            "  console.log('Halo!');",
+            "}",
+            "halo();            // Halo!",
+            "",
+            "function tambah(a, b) {",
+            "  return a + b;",
+            "}",
+            "console.log(tambah(2, 3)); // 5"
+          ]
+        },
+        {
+          "title": "Objek",
+          "body": "**Objek** menyimpan data berpasangan `kunci: nilai` di dalam kurung kurawal. Ambil isinya dengan titik: `orang.nama`, atau dengan kurung siku berkutip: `orang[\"nama\"]`.",
+          "code": [
+            "let orang = { nama: \"Budi\", umur: 15 };",
+            "console.log(orang.nama);     // Budi",
+            "console.log(orang[\"umur\"]);  // 15"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Hasil dari `5 > 3` adalah...",
+          "options": [
+            "true",
+            "false",
+            "5",
+            "3"
+          ],
           "answer": 0,
-          "clue": "Mulai dari 0.",
-          "explanation": "Indeks terakhir = length - 1 = 4."
+          "clue": "Operator perbandingan selalu menghasilkan boolean.",
+          "explanation": "5 memang lebih besar dari 3, jadi hasilnya `true`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perintah `if` digunakan untuk...",
+          "options": [
+            "Mengulang kode",
+            "Membuat variabel",
+            "Mengambil keputusan berdasarkan kondisi",
+            "Menampilkan tulisan"
+          ],
+          "answer": 2,
+          "clue": "`if` artinya \"jika\".",
+          "explanation": "`if` menjalankan blok kode hanya jika kondisinya bernilai true."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Bagian `else` dijalankan ketika...",
+          "options": [
+            "Kondisi if benar",
+            "Kondisi if salah",
+            "Program error",
+            "Program selesai"
+          ],
+          "answer": 1,
+          "clue": "`else` artinya \"selain itu\".",
+          "explanation": "Blok `else` dijalankan ketika kondisi `if` bernilai false."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perintah `for` digunakan untuk...",
+          "options": [
+            "Perulangan",
+            "Komentar",
+            "Membuat array",
+            "Menghapus variabel"
+          ],
+          "answer": 0,
+          "clue": "Dipakai ketika kode perlu dijalankan berkali-kali.",
+          "explanation": "`for` adalah perulangan: blok kodenya dijalankan berulang selama syaratnya true."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Function adalah...",
+          "options": [
+            "Tipe data angka",
+            "Kumpulan kode yang bisa dipanggil berulang kali",
+            "Nama lain dari variabel",
+            "Tanda untuk komentar"
+          ],
+          "answer": 1,
+          "clue": "Ditulis sekali, dipakai berkali-kali.",
+          "explanation": "Function membungkus kode dengan sebuah nama supaya bisa dipanggil kapan saja."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Jika ada fungsi bernama `halo`, cara memanggilnya adalah...",
+          "options": [
+            "halo",
+            "halo()",
+            "call halo",
+            "run.halo"
+          ],
+          "answer": 1,
+          "clue": "Memanggil fungsi selalu memakai kurung.",
+          "explanation": "Fungsi dipanggil dengan namanya diikuti kurung: `halo()`. Tanpa kurung, fungsinya tidak dijalankan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci `return` pada fungsi berfungsi untuk...",
+          "options": [
+            "Mengulang fungsi",
+            "Menghapus fungsi",
+            "Mengembalikan nilai dari fungsi",
+            "Membuat komentar"
+          ],
+          "answer": 2,
+          "clue": "\"return\" artinya kembali.",
+          "explanation": "`return` mengirim nilai hasil ke tempat fungsi dipanggil, lalu fungsi berhenti."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Diketahui `let orang = { nama: \"Budi\" };` cara mengambil isi `nama` adalah...",
+          "options": [
+            "orang(nama)",
+            "orang.nama",
+            "nama.orang",
+            "orang[nama]"
+          ],
+          "answer": 1,
+          "clue": "Nama objek, titik, lalu nama properti.",
+          "explanation": "Properti objek diambil dengan titik: `orang.nama`. Bentuk kurung siku harus memakai kutip: `orang[\"nama\"]`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Variabel yang sudah dibuat tetapi belum diberi nilai akan bernilai...",
+          "options": [
+            "0",
+            "null",
+            "undefined",
+            "kosong"
+          ],
+          "answer": 2,
+          "clue": "Artinya \"belum terdefinisi\".",
+          "explanation": "`let x;` tanpa nilai membuat x bernilai `undefined`. `null` adalah nilai kosong yang diisi dengan sengaja."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Penulisan nama variabel yang benar adalah...",
+          "options": [
+            "1nama",
+            "nama saya",
+            "nama-saya",
+            "namaSaya"
+          ],
+          "answer": 3,
+          "clue": "Tidak boleh diawali angka, tidak boleh ada spasi atau tanda minus.",
+          "explanation": "`namaSaya` (camelCase) valid. Nama variabel tidak boleh diawali angka, berisi spasi, atau memakai tanda `-`."
+        }
+      ]
+    },
+    {
+      "level_no": 4,
+      "title": "Susun Kode JavaScript",
+      "cards": [
+        {
+          "title": "Pola baris kode",
+          "body": "Satu pernyataan JavaScript biasanya diakhiri titik koma `;`. Pola yang sering dipakai: membuat variabel (`let`/`const` nama `=` nilai), menampilkan (`console.log(...)`), dan memanggil metode (`buah.push(...)`).",
+          "code": [
+            "let umur = 10;",
+            "const nama = \"Budi\";",
+            "console.log(\"Halo\");",
+            "let buah = [\"apel\", \"jeruk\"];",
+            "buah.push(\"mangga\");"
+          ]
+        },
+        {
+          "title": "Pola blok kode",
+          "body": "`if`, `for`, dan `function` diikuti kurung `( )` lalu blok kurung kurawal `{ }`. Bagian dalam kurung `for` berisi tiga bagian yang dipisah dua titik koma. Objek juga memakai `{ }`, berisi pasangan `kunci: nilai`.",
+          "code": [
+            "if (nilai > 70) { }",
+            "for (let i = 0; i < 3; i++) { }",
+            "function halo() { }",
+            "let orang = { nama: \"Budi\" };"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat variabel `umur` berisi 10.",
+          "answer": [
+            "let",
+            "umur",
+            "=",
+            "10",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Kata kunci, nama variabel, tanda =, nilai, lalu titik koma.",
+          "explanation": "`let umur = 10;` membuat variabel umur yang nilainya boleh diubah."
         },
         {
           "type": "arrange",
-          "prompt": "Susun perulangan yang menampilkan angka 1 sampai 5.",
-          "answer": ["for (let i = 1;", "i <= 5;", "i++) {", "console.log(i);", "}"],
-          "distractors": ["i < 1;"],
-          "clue": "Nilai awal, syarat lanjut, lalu perubahan.",
-          "explanation": "`for (let i = 1; i <= 5; i++) { console.log(i); }`."
+          "prompt": "Susun kode untuk membuat konstanta `nama` berisi \"Budi\".",
+          "answer": [
+            "const",
+            "nama",
+            "=",
+            "\"Budi\"",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Polanya sama seperti let, hanya kata kuncinya const.",
+          "explanation": "`const nama = \"Budi\";` membuat variabel yang nilainya tidak boleh diubah."
         },
         {
           "type": "arrange",
-          "prompt": "Susun kode: buat array hewan berisi kucing dan anjing.",
-          "answer": ["const hewan", "=", "[", "'kucing',", "'anjing'", "];"],
-          "distractors": ["{"],
-          "clue": "Array memakai kurung siku.",
-          "explanation": "`const hewan = ['kucing', 'anjing'];`."
+          "prompt": "Susun kode untuk menampilkan \"Halo\" di console.",
+          "answer": [
+            "console",
+            ".",
+            "log",
+            "(",
+            "\"Halo\"",
+            ")",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "console, titik, log, lalu isinya di dalam kurung.",
+          "explanation": "`console.log(\"Halo\");` menampilkan Halo di console."
         },
         {
           "type": "arrange",
-          "prompt": "Susun kode: jumlahkan semua isi array nilai ke variabel total.",
-          "answer": ["let total = 0;", "for (const n of nilai) {", "total += n;", "}"],
-          "distractors": ["total = n;"],
-          "clue": "Mulai dari 0, lalu tambahkan satu per satu.",
-          "explanation": "Pola akumulasi: siapkan total 0, lalu `total += n` di setiap putaran."
+          "prompt": "Susun kode untuk membuat variabel `total` berisi hasil 5 + 3 (angka 5 ditulis lebih dulu).",
+          "answer": [
+            "let",
+            "total",
+            "=",
+            "5",
+            "+",
+            "3",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Buat variabelnya dulu, lalu tulis penjumlahannya setelah tanda =.",
+          "explanation": "`let total = 5 + 3;` membuat total bernilai 8."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode `if` yang mengecek apakah `nilai` lebih dari 70.",
+          "answer": [
+            "if",
+            "(",
+            "nilai",
+            ">",
+            "70",
+            ")",
+            "{",
+            "}"
+          ],
+          "distractors": [],
+          "clue": "if, lalu kondisi di dalam kurung, lalu blok kurung kurawal.",
+          "explanation": "`if (nilai > 70) { }` menjalankan isi `{ }` jika nilai lebih dari 70."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat array `buah` berisi \"apel\" lalu \"jeruk\".",
+          "answer": [
+            "let",
+            "buah",
+            "=",
+            "[",
+            "\"apel\"",
+            ",",
+            "\"jeruk\"",
+            "]",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Isi array ditulis di antara kurung siku dan dipisah koma.",
+          "explanation": "`let buah = [\"apel\", \"jeruk\"];` menyimpan apel di indeks 0 dan jeruk di indeks 1."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menambahkan \"mangga\" ke akhir array `buah`.",
+          "answer": [
+            "buah",
+            ".",
+            "push",
+            "(",
+            "\"mangga\"",
+            ")",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Nama array, titik, push, lalu isi baru di dalam kurung.",
+          "explanation": "`buah.push(\"mangga\");` menambahkan mangga di akhir array."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat fungsi bernama `halo` tanpa parameter.",
+          "answer": [
+            "function",
+            "halo",
+            "(",
+            ")",
+            "{",
+            "}"
+          ],
+          "distractors": [],
+          "clue": "Kata kunci function, nama fungsi, kurung, lalu kurung kurawal.",
+          "explanation": "`function halo() { }` membuat fungsi. Panggil dengan `halo()`."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat objek `orang` dengan properti `nama` berisi \"Budi\".",
+          "answer": [
+            "let",
+            "orang",
+            "=",
+            "{",
+            "nama",
+            ":",
+            "\"Budi\"",
+            "}",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Objek ditulis di dalam { } dengan format kunci: nilai.",
+          "explanation": "`let orang = { nama: \"Budi\" };` membuat objek. Ambil isinya dengan `orang.nama`."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun perulangan `for` yang berjalan 3 kali, mulai dari `i = 0`. Satu potongan tidak dipakai.",
+          "answer": [
+            "for",
+            "(",
+            "let",
+            "i",
+            "=",
+            "0",
+            ";",
+            "i",
+            "<",
+            "3",
+            ";",
+            "i",
+            "++",
+            ")",
+            "{",
+            "}"
+          ],
+          "distractors": [
+            ";"
+          ],
+          "clue": "for (nilai awal; syarat; perubahan) { }. Isi kurungnya dipisah dua titik koma.",
+          "explanation": "`for (let i = 0; i < 3; i++) { }` berjalan untuk i = 0, 1, dan 2. Titik koma ketiga tidak diperlukan."
         }
       ]
     },
     {
       "level_no": 5,
-      "title": "Olah Data Nilai",
+      "title": "Misi Dasar JavaScript",
       "cards": [
         {
           "title": "Ringkasan: variabel dan kondisi",
           "body": "`let` untuk nilai yang berubah, `const` untuk yang tetap. Tipe: string, number, boolean. Operator `+ - * / %`, perbandingan `=== !== > < >= <=`, logika `&& || !`. Percabangan `if / else if / else`. Template literal (diapit backtick): `Total: ${total}`.",
-          "code": ["let total = 0;", "const batas = 70;", "if (total >= batas) {", "  console.log(`Lulus dengan ${total}`);", "}"]
+          "code": [
+            "let total = 0;",
+            "const batas = 70;",
+            "if (total >= batas) {",
+            "  console.log(`Lulus dengan ${total}`);",
+            "}"
+          ]
         },
         {
           "title": "Ringkasan: array dan perulangan",
           "body": "Array `[a, b, c]`, indeks mulai 0, `.length`, `.push()`. Perulangan `for (let i = 0; i < arr.length; i++)`, `for (const x of arr)`, dan `while`. Pola akumulasi: siapkan `total = 0`, lalu `total += x`.",
-          "code": ["const data = [3, 8, 2];", "let jumlah = 0;", "for (const x of data) {", "  jumlah += x;", "}", "console.log(jumlah / data.length);"]
+          "code": [
+            "const data = [3, 8, 2];",
+            "let jumlah = 0;",
+            "for (const x of data) {",
+            "  jumlah += x;",
+            "}",
+            "console.log(jumlah / data.length);"
+          ]
         }
       ],
       "challenges": [
         {
           "instruction": [
-            "Array `nilai` berisi nilai ujian 5 siswa. Lengkapi kodenya supaya:",
+            "**Perkenalan Diri.** Buat tiga variabel:",
             "",
-            "1. Variabel `total` berisi jumlah semua nilai.",
-            "2. Variabel `rata` berisi rata-rata nilai.",
-            "3. Variabel `jumlahLulus` berisi banyaknya nilai yang **minimal 70**.",
-            "4. Console menampilkan tiga baris persis seperti ini:",
+            "1. `nama` berisi `\"Budi\"`",
+            "2. `umur` berisi angka `15`",
+            "3. `kota` berisi `\"Jakarta\"`",
             "",
-            "`Total: 362`",
-            "`Rata-rata: 72.4`",
-            "`Lulus: 3`",
+            "Lalu tampilkan kalimat berikut di console dengan **memakai isi variabel** (boleh digabung dengan `+` atau template literal):",
             "",
-            "Gunakan perulangan, jangan menulis angka hasilnya secara langsung."
+            "`Nama saya Budi, umur 15 tahun, tinggal di Jakarta`"
           ],
           "starter": [
-            "const nilai = [80, 65, 90, 72, 55];",
+            "// 1. buat variabel nama, umur, dan kota",
             "",
-            "let total = 0;",
-            "let jumlahLulus = 0;",
             "",
-            "// 1. jumlahkan semua nilai dengan perulangan",
-            "",
-            "// 2. hitung rata-rata",
-            "let rata = 0;",
-            "",
-            "// 3. tampilkan hasilnya",
-            "console.log('Total: ' + total);"
+            "// 2. tampilkan kalimat perkenalan memakai variabel"
           ],
           "tests": [
-            { "desc": "Variabel total bernilai 362", "check": "typeof total !== 'undefined' && total === 362" },
-            { "desc": "Variabel rata bernilai 72.4", "check": "typeof rata !== 'undefined' && Math.abs(rata - 72.4) < 0.0001" },
-            { "desc": "Variabel jumlahLulus bernilai 3", "check": "typeof jumlahLulus !== 'undefined' && jumlahLulus === 3" },
-            { "desc": "Console menampilkan Total: 362", "check": "__logs.includes('Total: 362')" },
-            { "desc": "Console menampilkan Rata-rata: 72.4", "check": "__logs.includes('Rata-rata: 72.4')" },
-            { "desc": "Console menampilkan Lulus: 3", "check": "__logs.includes('Lulus: 3')" }
+            {
+              "desc": "Variabel nama berisi \"Budi\"",
+              "check": "typeof nama !== 'undefined' && nama === 'Budi'"
+            },
+            {
+              "desc": "Variabel umur berisi angka 15",
+              "check": "typeof umur !== 'undefined' && umur === 15"
+            },
+            {
+              "desc": "Variabel kota berisi \"Jakarta\"",
+              "check": "typeof kota !== 'undefined' && kota === 'Jakarta'"
+            },
+            {
+              "desc": "Console menampilkan kalimat perkenalan",
+              "check": "__logs.includes('Nama saya Budi, umur 15 tahun, tinggal di Jakarta')"
+            }
           ],
           "solution": [
-            "const nilai = [80, 65, 90, 72, 55];",
-            "",
-            "let total = 0;",
-            "let jumlahLulus = 0;",
-            "",
-            "for (const n of nilai) {",
-            "  total += n;",
-            "  if (n >= 70) {",
-            "    jumlahLulus++;",
-            "  }",
-            "}",
-            "",
-            "let rata = total / nilai.length;",
-            "",
-            "console.log('Total: ' + total);",
-            "console.log('Rata-rata: ' + rata);",
-            "console.log('Lulus: ' + jumlahLulus);"
+            "let nama = \"Budi\";",
+            "let umur = 15;",
+            "let kota = \"Jakarta\";",
+            "console.log(\"Nama saya \" + nama + \", umur \" + umur + \" tahun, tinggal di \" + kota);"
           ]
         },
         {
           "instruction": [
-            "Buat program **hitung mundur roket** dan **kumpulan bilangan genap**:",
+            "**Kalkulator Mini.** Buat dua variabel angka, `a = 12` dan `b = 4`.",
             "",
-            "1. Tampilkan angka **5, 4, 3, 2, 1** (satu angka per `console.log`), lalu teks `Meluncur!`.",
-            "2. Buat array `genap` berisi bilangan genap dari 2 sampai 10, diisi lewat perulangan dan `.push()`.",
-            "3. Variabel `jumlahGenap` berisi jumlah seluruh isi `genap`.",
-            "4. Tampilkan `Jumlah genap: 30` di console."
+            "Tampilkan hasil tambah, kurang, kali, dan bagi di baris terpisah, persis seperti ini:",
+            "",
+            "`Tambah: 16`",
+            "`Kurang: 8`",
+            "`Kali: 48`",
+            "`Bagi: 3`",
+            "",
+            "Hitung dengan operator, jangan menulis angka hasilnya langsung."
           ],
           "starter": [
-            "// 1. hitung mundur 5 sampai 1, lalu Meluncur!",
+            "let a = 12;",
+            "let b = 4;",
             "",
-            "",
-            "// 2. kumpulkan bilangan genap 2..10",
-            "const genap = [];",
-            "",
-            "",
-            "// 3. jumlahkan isi genap",
-            "let jumlahGenap = 0;",
-            ""
+            "// tampilkan hasil tambah, kurang, kali, dan bagi",
+            "console.log(\"Tambah: \" + (a + b));"
           ],
           "tests": [
-            { "desc": "Console menampilkan 5, 4, 3, 2, 1 lalu Meluncur!", "check": "__logs.join('|').includes('5|4|3|2|1|Meluncur!')" },
-            { "desc": "Array genap berisi 2, 4, 6, 8, 10", "check": "Array.isArray(genap) && genap.join(',') === '2,4,6,8,10'" },
-            { "desc": "Variabel jumlahGenap bernilai 30", "check": "typeof jumlahGenap !== 'undefined' && jumlahGenap === 30" },
-            { "desc": "Console menampilkan Jumlah genap: 30", "check": "__logs.includes('Jumlah genap: 30')" }
+            {
+              "desc": "a bernilai 12 dan b bernilai 4",
+              "check": "typeof a !== 'undefined' && typeof b !== 'undefined' && a === 12 && b === 4"
+            },
+            {
+              "desc": "Console menampilkan Tambah: 16",
+              "check": "__logs.includes('Tambah: 16')"
+            },
+            {
+              "desc": "Console menampilkan Kurang: 8",
+              "check": "__logs.includes('Kurang: 8')"
+            },
+            {
+              "desc": "Console menampilkan Kali: 48",
+              "check": "__logs.includes('Kali: 48')"
+            },
+            {
+              "desc": "Console menampilkan Bagi: 3",
+              "check": "__logs.includes('Bagi: 3')"
+            }
           ],
           "solution": [
-            "for (let i = 5; i >= 1; i--) {",
-            "  console.log(i);",
-            "}",
-            "console.log('Meluncur!');",
+            "let a = 12;",
+            "let b = 4;",
+            "console.log(\"Tambah: \" + (a + b));",
+            "console.log(\"Kurang: \" + (a - b));",
+            "console.log(\"Kali: \" + (a * b));",
+            "console.log(\"Bagi: \" + (a / b));"
+          ]
+        },
+        {
+          "instruction": [
+            "**Genap atau Ganjil.** Buat variabel `angka` berisi `7`.",
             "",
-            "const genap = [];",
-            "for (let i = 2; i <= 10; i += 2) {",
-            "  genap.push(i);",
-            "}",
+            "Gunakan `if` dan operator `%` untuk menampilkan `Genap` jika angka habis dibagi 2, atau `Ganjil` jika tidak.",
             "",
-            "let jumlahGenap = 0;",
-            "for (const n of genap) {",
-            "  jumlahGenap += n;",
+            "Setelah lulus, coba ganti `angka` menjadi `10` dan tekan **Run** untuk melihat hasilnya berubah."
+          ],
+          "starter": [
+            "let angka = 7;",
+            "",
+            "// cek sisa bagi angka dengan 2"
+          ],
+          "tests": [
+            {
+              "desc": "Variabel angka berisi 7",
+              "check": "typeof angka !== 'undefined' && angka === 7"
+            },
+            {
+              "desc": "Console menampilkan Ganjil",
+              "check": "__logs.includes('Ganjil')"
+            },
+            {
+              "desc": "Console tidak menampilkan Genap",
+              "check": "!__logs.includes('Genap')"
+            }
+          ],
+          "solution": [
+            "let angka = 7;",
+            "if (angka % 2 === 0) {",
+            "  console.log(\"Genap\");",
+            "} else {",
+            "  console.log(\"Ganjil\");",
+            "}"
+          ]
+        },
+        {
+          "instruction": [
+            "**Tabel Perkalian.** Gunakan perulangan `for` untuk menampilkan tabel perkalian 5 dari 1 sampai 10, satu baris per hasil:",
+            "",
+            "`5 x 1 = 5`",
+            "`5 x 2 = 10`",
+            "...",
+            "`5 x 10 = 50`"
+          ],
+          "starter": [
+            "// tampilkan tabel perkalian 5 dengan for"
+          ],
+          "tests": [
+            {
+              "desc": "Baris pertama: 5 x 1 = 5",
+              "check": "__logs[0] === '5 x 1 = 5'"
+            },
+            {
+              "desc": "Baris terakhir: 5 x 10 = 50",
+              "check": "__logs.includes('5 x 10 = 50')"
+            },
+            {
+              "desc": "Semua baris 1 sampai 10 tepat dan berurutan",
+              "check": "JSON.stringify(__logs) === JSON.stringify([1,2,3,4,5,6,7,8,9,10].map(function (i) { return '5 x ' + i + ' = ' + (5 * i); }))"
+            }
+          ],
+          "solution": [
+            "for (let i = 1; i <= 10; i++) {",
+            "  console.log(\"5 x \" + i + \" = \" + (5 * i));",
+            "}"
+          ]
+        },
+        {
+          "instruction": [
+            "**Daftar Buah.** Buat array `buah` berisi 3 nama buah (bebas).",
+            "",
+            "1. Tambahkan satu buah lagi memakai `push()`.",
+            "2. Tampilkan semua isi array satu per satu memakai `for`.",
+            "3. Di akhir, tampilkan jumlah buah memakai `length` dengan format `Jumlah buah: 4`."
+          ],
+          "starter": [
+            "let buah = [\"apel\", \"jeruk\", \"mangga\"];",
+            "",
+            "// 1. tambahkan satu buah dengan push()",
+            "",
+            "// 2. tampilkan isi array satu per satu dengan for",
+            "",
+            "// 3. tampilkan jumlah buah"
+          ],
+          "tests": [
+            {
+              "desc": "Array buah berisi 4 elemen",
+              "check": "typeof buah !== 'undefined' && Array.isArray(buah) && buah.length === 4"
+            },
+            {
+              "desc": "Setiap buah tampil di console",
+              "check": "typeof buah !== 'undefined' && Array.isArray(buah) && buah.every(function (b) { return __logs.includes(String(b)); })"
+            },
+            {
+              "desc": "Console menampilkan Jumlah buah: 4",
+              "check": "__logs.includes('Jumlah buah: 4')"
+            }
+          ],
+          "solution": [
+            "let buah = [\"apel\", \"jeruk\", \"mangga\"];",
+            "buah.push(\"pisang\");",
+            "for (let i = 0; i < buah.length; i++) {",
+            "  console.log(buah[i]);",
             "}",
-            "console.log('Jumlah genap: ' + jumlahGenap);"
+            "console.log(\"Jumlah buah: \" + buah.length);"
           ]
         }
       ]
     },
-    { "level_no": 6, "title": "Fungsi" },
-    { "level_no": 7, "title": "Objek" },
-    { "level_no": 8, "title": "DOM: Mengubah Halaman" },
-    { "level_no": 9, "title": "Event: Merespons Klik" },
-    { "level_no": 10, "title": "Aplikasi To-Do" }
+    {
+      "level_no": 6,
+      "title": "Fungsi"
+    },
+    {
+      "level_no": 7,
+      "title": "Objek"
+    },
+    {
+      "level_no": 8,
+      "title": "DOM: Mengubah Halaman"
+    },
+    {
+      "level_no": 9,
+      "title": "Event: Merespons Klik"
+    },
+    {
+      "level_no": 10,
+      "title": "Final: Logika Program",
+      "cards": [
+        {
+          "title": "Ringkasan: fungsi dan kondisi",
+          "body": "Fungsi bisa menerima nilai (parameter) dan mengembalikan hasil dengan `return`. Gabungkan dengan `if / else if / else` untuk membuat keputusan. `%` membantu mengecek kelipatan: `i % 3 === 0` berarti i kelipatan 3.",
+          "code": [
+            "function cekLulus(nilai) {",
+            "  if (nilai >= 70) {",
+            "    return \"Lulus\";",
+            "  }",
+            "  return \"Tidak Lulus\";",
+            "}",
+            "console.log(cekLulus(80)); // Lulus"
+          ]
+        },
+        {
+          "title": "Ringkasan: array objek dan break",
+          "body": "Array bisa berisi objek: `siswa[i].nama`. Pola akumulasi menghitung total di dalam perulangan. `break` menghentikan perulangan saat itu juga, misalnya setelah jawaban yang dicari ditemukan.",
+          "code": [
+            "let data = [{ nama: \"Ani\", nilai: 80 }, { nama: \"Rio\", nilai: 60 }];",
+            "for (let i = 0; i < data.length; i++) {",
+            "  if (data[i].nilai < 70) {",
+            "    console.log(data[i].nama + \" perlu remedial\");",
+            "    break;",
+            "  }",
+            "}"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "instruction": [
+            "**Penentu Nilai Huruf.** Buat fungsi `tentukanGrade(nilai)` yang mengembalikan (`return`):",
+            "",
+            "- `\"A\"` jika nilai 85 ke atas",
+            "- `\"B\"` jika nilai 70 ke atas",
+            "- `\"C\"` jika nilai 60 ke atas",
+            "- `\"D\"` jika di bawah 60",
+            "",
+            "Panggil fungsi dengan nilai 90, 72, dan 40, lalu tampilkan hasilnya di console."
+          ],
+          "starter": [
+            "function tentukanGrade(nilai) {",
+            "  // kembalikan \"A\", \"B\", \"C\", atau \"D\"",
+            "}",
+            "",
+            "console.log(tentukanGrade(90));"
+          ],
+          "tests": [
+            {
+              "desc": "tentukanGrade adalah fungsi",
+              "check": "typeof tentukanGrade === 'function'"
+            },
+            {
+              "desc": "Nilai 90 dan 85 mendapat A",
+              "check": "tentukanGrade(90) === 'A' && tentukanGrade(85) === 'A'"
+            },
+            {
+              "desc": "Nilai 72 dan 70 mendapat B",
+              "check": "tentukanGrade(72) === 'B' && tentukanGrade(70) === 'B'"
+            },
+            {
+              "desc": "Nilai 65 dan 60 mendapat C",
+              "check": "tentukanGrade(65) === 'C' && tentukanGrade(60) === 'C'"
+            },
+            {
+              "desc": "Nilai 40 mendapat D",
+              "check": "tentukanGrade(40) === 'D'"
+            },
+            {
+              "desc": "Console menampilkan A, B, dan D",
+              "check": "__logs.includes('A') && __logs.includes('B') && __logs.includes('D')"
+            }
+          ],
+          "solution": [
+            "function tentukanGrade(nilai) {",
+            "  if (nilai >= 85) {",
+            "    return \"A\";",
+            "  } else if (nilai >= 70) {",
+            "    return \"B\";",
+            "  } else if (nilai >= 60) {",
+            "    return \"C\";",
+            "  } else {",
+            "    return \"D\";",
+            "  }",
+            "}",
+            "console.log(tentukanGrade(90)); // A",
+            "console.log(tentukanGrade(72)); // B",
+            "console.log(tentukanGrade(40)); // D"
+          ]
+        },
+        {
+          "instruction": [
+            "**Total dan Angka Terbesar.** Diberikan array `angka = [4, 9, 2, 7]`.",
+            "",
+            "Tanpa memakai `Math.max` atau `reduce`, gunakan perulangan untuk:",
+            "",
+            "1. Menghitung total semua angka ke variabel `total`.",
+            "2. Mencari angka terbesar ke variabel `terbesar`.",
+            "",
+            "Tampilkan `Total: 22` dan `Terbesar: 9`."
+          ],
+          "starter": [
+            "let angka = [4, 9, 2, 7];",
+            "let total = 0;",
+            "let terbesar = angka[0];",
+            "",
+            "// telusuri array dengan perulangan",
+            "",
+            "console.log(\"Total: \" + total);"
+          ],
+          "tests": [
+            {
+              "desc": "total bernilai 22",
+              "check": "typeof total !== 'undefined' && total === 22"
+            },
+            {
+              "desc": "terbesar bernilai 9",
+              "check": "typeof terbesar !== 'undefined' && terbesar === 9"
+            },
+            {
+              "desc": "Console menampilkan Total: 22",
+              "check": "__logs.includes('Total: 22')"
+            },
+            {
+              "desc": "Console menampilkan Terbesar: 9",
+              "check": "__logs.includes('Terbesar: 9')"
+            }
+          ],
+          "solution": [
+            "let angka = [4, 9, 2, 7];",
+            "let total = 0;",
+            "let terbesar = angka[0];",
+            "for (let i = 0; i < angka.length; i++) {",
+            "  total = total + angka[i];",
+            "  if (angka[i] > terbesar) {",
+            "    terbesar = angka[i];",
+            "  }",
+            "}",
+            "console.log(\"Total: \" + total);",
+            "console.log(\"Terbesar: \" + terbesar);"
+          ]
+        },
+        {
+          "instruction": [
+            "**FizzBuzz Pemula.** Tampilkan angka 1 sampai 15, satu angka per `console.log`, dengan aturan:",
+            "",
+            "1. Kelipatan 3 dan 5 sekaligus → tampilkan `FizzBuzz`.",
+            "2. Kelipatan 3 saja → tampilkan `Fizz`.",
+            "3. Kelipatan 5 saja → tampilkan `Buzz`.",
+            "4. Selain itu → tampilkan angkanya."
+          ],
+          "starter": [
+            "for (let i = 1; i <= 15; i++) {",
+            "  // cek kelipatan 3 dan 5 lebih dulu",
+            "  console.log(i);",
+            "}"
+          ],
+          "tests": [
+            {
+              "desc": "Baris ke-3 menampilkan Fizz",
+              "check": "__logs[2] === 'Fizz'"
+            },
+            {
+              "desc": "Baris ke-5 menampilkan Buzz",
+              "check": "__logs[4] === 'Buzz'"
+            },
+            {
+              "desc": "Baris ke-15 menampilkan FizzBuzz",
+              "check": "__logs[14] === 'FizzBuzz'"
+            },
+            {
+              "desc": "Seluruh 15 baris tepat",
+              "check": "JSON.stringify(__logs) === JSON.stringify(['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz'])"
+            }
+          ],
+          "solution": [
+            "for (let i = 1; i <= 15; i++) {",
+            "  if (i % 3 === 0 && i % 5 === 0) {",
+            "    console.log(\"FizzBuzz\");",
+            "  } else if (i % 3 === 0) {",
+            "    console.log(\"Fizz\");",
+            "  } else if (i % 5 === 0) {",
+            "    console.log(\"Buzz\");",
+            "  } else {",
+            "    console.log(i);",
+            "  }",
+            "}"
+          ]
+        },
+        {
+          "instruction": [
+            "**Data Siswa.** Array `siswa` berisi 3 objek dengan `nama` dan `nilai`. Siswa **lulus** jika nilainya 70 ke atas.",
+            "",
+            "1. Gunakan perulangan untuk menampilkan setiap siswa dengan format `Budi: 80 (Lulus)` atau `Sari: 55 (Tidak Lulus)`.",
+            "2. Hitung rata-rata nilai ke variabel `rata`.",
+            "3. Di akhir, tampilkan `Rata-rata: 75`."
+          ],
+          "starter": [
+            "let siswa = [",
+            "  { nama: \"Budi\", nilai: 80 },",
+            "  { nama: \"Sari\", nilai: 55 },",
+            "  { nama: \"Andi\", nilai: 90 }",
+            "];",
+            "let jumlah = 0;",
+            "",
+            "// tampilkan status setiap siswa dan jumlahkan nilainya",
+            "",
+            "let rata = 0;"
+          ],
+          "tests": [
+            {
+              "desc": "Console menampilkan Budi: 80 (Lulus)",
+              "check": "__logs.includes('Budi: 80 (Lulus)')"
+            },
+            {
+              "desc": "Console menampilkan Sari: 55 (Tidak Lulus)",
+              "check": "__logs.includes('Sari: 55 (Tidak Lulus)')"
+            },
+            {
+              "desc": "Console menampilkan Andi: 90 (Lulus)",
+              "check": "__logs.includes('Andi: 90 (Lulus)')"
+            },
+            {
+              "desc": "rata bernilai 75",
+              "check": "typeof rata !== 'undefined' && rata === 75"
+            },
+            {
+              "desc": "Console menampilkan Rata-rata: 75",
+              "check": "__logs.includes('Rata-rata: 75')"
+            }
+          ],
+          "solution": [
+            "let siswa = [",
+            "  { nama: \"Budi\", nilai: 80 },",
+            "  { nama: \"Sari\", nilai: 55 },",
+            "  { nama: \"Andi\", nilai: 90 }",
+            "];",
+            "let jumlah = 0;",
+            "for (let i = 0; i < siswa.length; i++) {",
+            "  let status = \"Tidak Lulus\";",
+            "  if (siswa[i].nilai >= 70) {",
+            "    status = \"Lulus\";",
+            "  }",
+            "  console.log(siswa[i].nama + \": \" + siswa[i].nilai + \" (\" + status + \")\");",
+            "  jumlah = jumlah + siswa[i].nilai;",
+            "}",
+            "let rata = jumlah / siswa.length;",
+            "console.log(\"Rata-rata: \" + rata);"
+          ]
+        },
+        {
+          "instruction": [
+            "**Tebak Angka.** Diberikan `angkaRahasia = 7` dan array `tebakan = [3, 9, 7, 1]`.",
+            "",
+            "Gunakan perulangan untuk memeriksa tebakan satu per satu:",
+            "",
+            "- Jika salah, tampilkan `Tebakan ke-1 salah` (nomor sesuai urutan).",
+            "- Jika benar, tampilkan `Tebakan ke-3 benar!` lalu hentikan perulangan dengan `break`.",
+            "",
+            "Tebakan sesudah yang benar tidak boleh diperiksa lagi."
+          ],
+          "starter": [
+            "let angkaRahasia = 7;",
+            "let tebakan = [3, 9, 7, 1];",
+            "",
+            "// periksa tebakan satu per satu"
+          ],
+          "tests": [
+            {
+              "desc": "Tebakan ke-1 dan ke-2 salah",
+              "check": "__logs[0] === 'Tebakan ke-1 salah' && __logs[1] === 'Tebakan ke-2 salah'"
+            },
+            {
+              "desc": "Tebakan ke-3 benar",
+              "check": "__logs[2] === 'Tebakan ke-3 benar!'"
+            },
+            {
+              "desc": "Perulangan berhenti setelah tebakan benar",
+              "check": "__logs.length === 3"
+            }
+          ],
+          "solution": [
+            "let angkaRahasia = 7;",
+            "let tebakan = [3, 9, 7, 1];",
+            "for (let i = 0; i < tebakan.length; i++) {",
+            "  if (tebakan[i] === angkaRahasia) {",
+            "    console.log(\"Tebakan ke-\" + (i + 1) + \" benar!\");",
+            "    break;",
+            "  } else {",
+            "    console.log(\"Tebakan ke-\" + (i + 1) + \" salah\");",
+            "  }",
+            "}"
+          ]
+        }
+      ]
+    }
   ]
 }

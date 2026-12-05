@@ -10,7 +10,7 @@
           "body": [
             "**PHP** adalah bahasa pemrograman yang berjalan di **server**. Server menjalankan kode PHP, lalu mengirim hasilnya (biasanya HTML) ke browser. Pengguna tidak pernah melihat kode PHP-nya.",
             "",
-            "Aplikasi yang sedang kamu pakai ini juga dibuat dengan PHP (framework CodeIgniter)."
+            "File PHP berekstensi `.php`, misalnya `index.php`. Aplikasi yang sedang kamu pakai ini juga dibuat dengan PHP (framework CodeIgniter)."
           ]
         },
         {
@@ -20,125 +20,12 @@
             "",
             "`echo` menampilkan teks. Setiap pernyataan **wajib** diakhiri titik koma `;`. Untuk pindah baris di output teks, pakai `\"\\n\"` (di dalam kutip ganda)."
           ],
-          "code": ["<?php", "echo \"Halo Dunia!\\n\";", "echo 'Belajar PHP';"]
+          "code": [
+            "<?php",
+            "echo \"Halo Dunia!\\n\";",
+            "echo 'Belajar PHP';"
+          ]
         },
-        {
-          "title": "Menggabung teks dan komentar",
-          "body": "Teks digabung dengan operator **titik** `.` (bukan `+` seperti JavaScript). Komentar satu baris memakai `//` atau `#`, komentar banyak baris memakai `/* ... */`.",
-          "code": ["<?php", "// komentar satu baris", "echo 'Halo ' . 'Rina';   // Halo Rina", "echo 10 + 5;             // 15"]
-        }
-      ],
-      "questions": [
-        {
-          "type": "mcq",
-          "prompt": "Di mana kode PHP dijalankan?",
-          "options": ["Di server", "Di browser pengguna", "Di dalam file CSS", "Di printer"],
-          "answer": 0,
-          "clue": "Pengguna hanya menerima hasilnya.",
-          "explanation": "PHP adalah bahasa sisi server (server-side)."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Tag pembuka kode PHP adalah...",
-          "options": ["<?php", "<php>", "<script php>", "<%php"],
-          "answer": 0,
-          "clue": "Diawali tanda kurang dari dan tanda tanya.",
-          "explanation": "Kode PHP dibuka dengan `<?php`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Perintah untuk menampilkan teks di PHP adalah...",
-          "options": ["echo", "console.log", "print()", "write"],
-          "answer": 0,
-          "clue": "Artinya \"gema\".",
-          "explanation": "`echo 'teks';` (PHP juga punya `print`, tapi echo paling umum)."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Setiap pernyataan PHP harus diakhiri dengan...",
-          "options": [";", ".", ":", "Enter saja"],
-          "answer": 0,
-          "clue": "Lupa tanda ini adalah error paling sering di PHP.",
-          "explanation": "Titik koma wajib di akhir pernyataan."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Operator untuk menggabungkan teks di PHP adalah...",
-          "options": [".", "+", "&", ","],
-          "answer": 0,
-          "clue": "Berbeda dengan JavaScript.",
-          "explanation": "`'Halo ' . 'Rina'` menghasilkan Halo Rina."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apa output dari `echo 'Halo' . ' ' . 'PHP';`?",
-          "options": ["Halo PHP", "HaloPHP", "Halo . PHP", "Error"],
-          "answer": 0,
-          "clue": "Ada spasi yang ikut digabung di tengah.",
-          "explanation": "Tiga teks digabung: Halo + spasi + PHP."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apa output dari `echo 7 + 3;`?",
-          "options": ["10", "73", "7 + 3", "Error"],
-          "answer": 0,
-          "clue": "Keduanya angka.",
-          "explanation": "Angka dijumlahkan: 10."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Komentar satu baris di PHP bisa ditulis dengan...",
-          "options": ["// atau #", "<!-- -->", "-- saja", "%"],
-          "answer": 0,
-          "clue": "Ada dua pilihan yang sama-sama benar.",
-          "explanation": "PHP menerima `//` dan `#` untuk komentar satu baris."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Untuk pindah baris di output teks, PHP memakai...",
-          "options": ["\"\\n\" di dalam kutip ganda", "'\\n' di dalam kutip tunggal", "Tag <newline>", "Tanda +"],
-          "answer": 0,
-          "clue": "Karakter khusus hanya diproses di dalam kutip ganda.",
-          "explanation": "`echo \"Baris 1\\nBaris 2\";`. Di halaman HTML biasanya dipakai `<br>`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Ekstensi file PHP adalah...",
-          "options": [".php", ".ph", ".html", ".server"],
-          "answer": 0,
-          "clue": "Sama dengan nama bahasanya.",
-          "explanation": "Contoh: `index.php`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode PHP yang menampilkan Halo.",
-          "answer": ["<?php", "echo", "'Halo'", ";"],
-          "distractors": ["console.log"],
-          "clue": "Tag pembuka, perintah tampil, teks, titik koma.",
-          "explanation": "`<?php echo 'Halo';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan gabungan teks Selamat dan Pagi (dengan spasi).",
-          "answer": ["echo", "'Selamat '", ".", "'Pagi';"],
-          "distractors": ["+"],
-          "clue": "PHP menggabung teks dengan titik.",
-          "explanation": "`echo 'Selamat ' . 'Pagi';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan Baris 1, pindah baris, lalu Baris 2.",
-          "answer": ["echo", "\"Baris 1\\nBaris 2\"", ";"],
-          "distractors": ["'Baris 1\\nBaris 2'"],
-          "clue": "\\n hanya diproses di dalam kutip ganda.",
-          "explanation": "`echo \"Baris 1\\nBaris 2\";`."
-        }
-      ]
-    },
-    {
-      "level_no": 2,
-      "title": "Variabel & Tipe Data",
-      "cards": [
         {
           "title": "Variabel diawali $",
           "body": [
@@ -146,128 +33,183 @@
             "",
             "Nama variabel tidak boleh diawali angka dan **membedakan** huruf besar-kecil (`$nama` berbeda dengan `$Nama`)."
           ],
-          "code": ["<?php", "$nama = 'Rina';", "$umur = 17;", "$umur = $umur + 1;  // 18"]
+          "code": [
+            "<?php",
+            "$nama = 'Rina';",
+            "$umur = 17;",
+            "$umur = $umur + 1;  // 18"
+          ]
+        },
+        {
+          "title": "Menggabung teks dan komentar",
+          "body": "Teks digabung dengan operator **titik** `.` (bukan `+` seperti JavaScript). Komentar satu baris memakai `//` atau `#`, komentar banyak baris memakai `/* ... */`.",
+          "code": [
+            "<?php",
+            "// komentar satu baris",
+            "echo 'Halo ' . 'Rina';   // Halo Rina",
+            "echo 10 + 5;             // 15"
+          ]
         },
         {
           "title": "Tipe data",
           "body": "**string** (`'Halo'`), **int** (bilangan bulat, `42`), **float** (desimal, `3.14`), **bool** (`true`/`false`), **array**, dan **null** (kosong). `var_dump()` menampilkan tipe sekaligus nilainya, cocok untuk memeriksa variabel.",
-          "code": ["<?php", "var_dump(42);      // int(42)", "var_dump(3.14);    // float(3.14)", "var_dump('Hai');   // string(3) \"Hai\"", "var_dump(true);    // bool(true)"]
-        },
-        {
-          "title": "Kutip ganda vs kutip tunggal",
-          "body": "Di dalam **kutip ganda**, variabel otomatis diganti nilainya (interpolasi) dan `\\n` menjadi baris baru. Di dalam **kutip tunggal**, semuanya ditampilkan apa adanya.",
-          "code": ["<?php", "$nama = 'Rina';", "echo \"Halo $nama\\n\";  // Halo Rina", "echo 'Halo $nama';     // Halo $nama"]
+          "code": [
+            "<?php",
+            "var_dump(42);      // int(42)",
+            "var_dump(3.14);    // float(3.14)",
+            "var_dump('Hai');   // string(3) \"Hai\"",
+            "var_dump(true);    // bool(true)"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Variabel di PHP selalu diawali tanda...",
-          "options": ["$", "@", "#", "&"],
-          "answer": 0,
-          "clue": "Tanda mata uang dolar.",
-          "explanation": "Contoh: `$nama`, `$total`."
+          "prompt": "PHP adalah singkatan dari...",
+          "options": [
+            "Personal Hyper Page",
+            "PHP: Hypertext Preprocessor",
+            "Programming High Page",
+            "Private Home Processor"
+          ],
+          "answer": 1,
+          "clue": "Singkatannya berulang: huruf P pertama adalah PHP itu sendiri.",
+          "explanation": "PHP adalah singkatan rekursif dari \"PHP: Hypertext Preprocessor\". Dulu PHP berarti Personal Home Page."
         },
         {
           "type": "mcq",
-          "prompt": "Penulisan variabel yang benar adalah...",
-          "options": ["$umur = 17;", "let umur = 17;", "$umur == 17;", "umur = 17;"],
-          "answer": 0,
-          "clue": "Pakai $ dan satu tanda sama dengan.",
-          "explanation": "Isi variabel dengan `=`. Tanda `==` untuk membandingkan."
+          "prompt": "Tag pembuka untuk menulis kode PHP adalah...",
+          "options": [
+            "<php>",
+            "<?",
+            "<?php",
+            "<script php>"
+          ],
+          "answer": 2,
+          "clue": "Tanda `<?` lalu langsung diikuti nama bahasanya.",
+          "explanation": "Kode PHP dibuka dengan `<?php` dan ditutup dengan `?>`."
         },
         {
           "type": "mcq",
-          "prompt": "Nama variabel mana yang VALID?",
-          "options": ["$totalHarga", "$2harga", "$total harga", "$total-harga"],
+          "prompt": "Ekstensi file PHP yang benar adalah...",
+          "options": [
+            ".php",
+            ".html",
+            ".phtm",
+            ".ph"
+          ],
           "answer": 0,
-          "clue": "Tidak boleh diawali angka, spasi, atau tanda minus.",
-          "explanation": "`$totalHarga` atau `$total_harga` sama-sama valid."
+          "clue": "Sama dengan nama bahasanya.",
+          "explanation": "File PHP berekstensi `.php`, misalnya `index.php`."
         },
         {
           "type": "mcq",
-          "prompt": "Tipe data dari nilai `3.14` adalah...",
-          "options": ["float", "int", "string", "bool"],
-          "answer": 0,
-          "clue": "Bilangan dengan koma desimal.",
-          "explanation": "Bilangan desimal bertipe float."
+          "prompt": "Perintah untuk menampilkan teks ke layar adalah...",
+          "options": [
+            "show",
+            "write",
+            "display",
+            "echo"
+          ],
+          "answer": 3,
+          "clue": "Kata bahasa Inggris yang berarti gema.",
+          "explanation": "`echo` menampilkan teks ke layar: `echo \"Halo\";`."
         },
         {
           "type": "mcq",
-          "prompt": "Tipe data dari nilai `42` adalah...",
-          "options": ["int", "float", "string", "number"],
-          "answer": 0,
-          "clue": "Singkatan dari integer.",
-          "explanation": "Bilangan bulat bertipe int."
+          "prompt": "Setiap perintah (statement) PHP diakhiri dengan tanda...",
+          "options": [
+            ".",
+            ";",
+            ":",
+            ","
+          ],
+          "answer": 1,
+          "clue": "Sama seperti di JavaScript.",
+          "explanation": "Setiap pernyataan PHP wajib diakhiri titik koma `;`. Kalau lupa, muncul error."
         },
         {
           "type": "mcq",
-          "prompt": "Fungsi untuk menampilkan tipe dan nilai sebuah variabel adalah...",
-          "options": ["var_dump()", "typeof()", "echo_type()", "show()"],
+          "prompt": "Nama variabel di PHP selalu diawali dengan simbol...",
+          "options": [
+            "$",
+            "@",
+            "#",
+            "&"
+          ],
           "answer": 0,
-          "clue": "Diawali var.",
-          "explanation": "`var_dump($x);` menampilkan misalnya `int(42)`."
+          "clue": "Simbol mata uang dolar.",
+          "explanation": "Semua variabel PHP diawali `$`, misalnya `$nama`."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `$nama = 'Rina';`, output dari `echo \"Halo $nama\";` adalah...",
-          "options": ["Halo Rina", "Halo $nama", "Halo nama", "Error"],
-          "answer": 0,
-          "clue": "Kutip ganda mengganti variabel dengan nilainya.",
-          "explanation": "Interpolasi bekerja di kutip ganda."
+          "prompt": "Cara menulis komentar satu baris di PHP adalah...",
+          "options": [
+            "<!-- komentar -->",
+            "** komentar",
+            "// komentar",
+            "?? komentar"
+          ],
+          "answer": 2,
+          "clue": "Dua garis miring.",
+          "explanation": "Komentar satu baris memakai `//` (atau `#`). `<!-- -->` adalah komentar HTML."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `$nama = 'Rina';`, output dari `echo 'Halo $nama';` adalah...",
-          "options": ["Halo $nama", "Halo Rina", "Halo", "Error"],
-          "answer": 0,
-          "clue": "Kutip tunggal menampilkan apa adanya.",
-          "explanation": "Kutip tunggal tidak melakukan interpolasi."
+          "prompt": "Penulisan nama variabel yang benar adalah...",
+          "options": [
+            "$1nama",
+            "$nama depan",
+            "nama",
+            "$nama"
+          ],
+          "answer": 3,
+          "clue": "Diawali $, tidak diawali angka, dan tanpa spasi.",
+          "explanation": "`$nama` valid. `$1nama` diawali angka, `$nama depan` berisi spasi, dan `nama` tidak memakai `$`."
         },
         {
           "type": "mcq",
-          "prompt": "Apakah `$Nama` dan `$nama` adalah variabel yang sama?",
-          "options": ["Tidak, nama variabel membedakan huruf besar-kecil", "Ya, sama saja", "Ya, kalau isinya teks", "Error saat dibuat"],
-          "answer": 0,
-          "clue": "Case-sensitive.",
-          "explanation": "Keduanya dianggap variabel yang berbeda."
+          "prompt": "Tipe data dari `\"Halo\"` adalah...",
+          "options": [
+            "integer",
+            "string",
+            "boolean",
+            "float"
+          ],
+          "answer": 1,
+          "clue": "Perhatikan tanda kutipnya.",
+          "explanation": "Teks di dalam kutip bertipe string."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `$a = 5; $a = $a * 2;`, nilai `$a` sekarang...",
-          "options": ["10", "5", "52", "7"],
+          "prompt": "Tipe data dari angka `10` adalah...",
+          "options": [
+            "integer",
+            "string",
+            "array",
+            "boolean"
+          ],
           "answer": 0,
-          "clue": "Ambil nilai lama, kalikan 2, simpan kembali.",
-          "explanation": "5 * 2 = 10."
+          "clue": "Bilangan bulat.",
+          "explanation": "10 adalah bilangan bulat, jadi tipenya integer (int)."
         },
         {
-          "type": "arrange",
-          "prompt": "Susun kode: buat variabel kota berisi teks Bandung.",
-          "answer": ["$kota", "=", "'Bandung'", ";"],
-          "distractors": ["let"],
-          "clue": "Variabel PHP diawali $ tanpa kata kunci.",
-          "explanation": "`$kota = 'Bandung';`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan \"Umur: \" diikuti nilai $umur dengan interpolasi.",
-          "answer": ["echo", "\"Umur: $umur\"", ";"],
-          "distractors": ["'Umur: $umur'"],
-          "clue": "Interpolasi butuh kutip ganda.",
-          "explanation": "`echo \"Umur: $umur\";`."
-        },
-        {
-          "type": "arrange",
-          "prompt": "Susun kode: periksa tipe dan nilai variabel $harga.",
-          "answer": ["var_dump(", "$harga", ");"],
-          "distractors": ["typeof"],
-          "clue": "Fungsi pemeriksa variabel diawali var.",
-          "explanation": "`var_dump($harga);`."
+          "type": "mcq",
+          "prompt": "Kode `$nama = \"Ani\"` lalu di baris berikutnya `echo $nama;` menghasilkan error. Apa penyebabnya?",
+          "options": [
+            "Baris pertama kurang tanda titik koma (;)",
+            "echo harus ditulis dengan huruf kapital",
+            "Variabel harus diawali @",
+            "Teks harus memakai kutip tunggal"
+          ],
+          "answer": 0,
+          "clue": "Setiap pernyataan PHP diakhiri tanda apa?",
+          "explanation": "Setiap pernyataan PHP wajib diakhiri `;`. Perbaikannya: `$nama = \"Ani\";`."
         }
       ]
     },
     {
-      "level_no": 3,
+      "level_no": 2,
       "title": "Operator & Kondisi",
       "cards": [
         {
@@ -277,378 +219,1094 @@
             "",
             "Logika: `&&` (dan), `||` (atau), `!` (bukan)."
           ],
-          "code": ["<?php", "var_dump(10 % 3);      // int(1)", "var_dump('5' == 5);    // bool(true)", "var_dump('5' === 5);   // bool(false)"]
+          "code": [
+            "<?php",
+            "var_dump(10 % 3);      // int(1)",
+            "var_dump('5' == 5);    // bool(true)",
+            "var_dump('5' === 5);   // bool(false)"
+          ]
         },
         {
           "title": "if, elseif, else",
           "body": "Struktur kondisi PHP mirip JavaScript, tapi kata kuncinya `elseif` (boleh juga `else if`). Kondisi dicek dari atas, dan hanya satu blok yang dijalankan.",
-          "code": ["<?php", "$nilai = 75;", "if ($nilai >= 85) {", "    echo 'A';", "} elseif ($nilai >= 70) {", "    echo 'B';", "} else {", "    echo 'C';", "}", "// output: B"]
+          "code": [
+            "<?php",
+            "$nilai = 75;",
+            "if ($nilai >= 85) {",
+            "    echo 'A';",
+            "} elseif ($nilai >= 70) {",
+            "    echo 'B';",
+            "} else {",
+            "    echo 'C';",
+            "}",
+            "// output: B"
+          ]
+        },
+        {
+          "title": "for dan while",
+          "body": "`for` sama seperti JavaScript, hanya variabelnya memakai `$`. `while` mengulang selama syaratnya true.",
+          "code": [
+            "<?php",
+            "for ($i = 1; $i <= 3; $i++) {",
+            "    echo $i . \"\\n\";",
+            "}",
+            "",
+            "$n = 3;",
+            "while ($n > 0) {",
+            "    echo $n;",
+            "    $n--;",
+            "}"
+          ]
         }
       ],
       "questions": [
         {
           "type": "mcq",
-          "prompt": "Hasil dari `17 % 5` adalah...",
-          "options": ["2", "3", "3.4", "12"],
-          "answer": 0,
-          "clue": "17 dibagi 5 = 3 sisa ...",
-          "explanation": "17 = 5 x 3 + 2, sisanya 2."
+          "prompt": "Tipe data dari angka `3.14` adalah...",
+          "options": [
+            "integer",
+            "string",
+            "float",
+            "null"
+          ],
+          "answer": 2,
+          "clue": "Angka dengan titik desimal.",
+          "explanation": "Bilangan desimal seperti 3.14 bertipe float."
         },
         {
           "type": "mcq",
-          "prompt": "`'5' == 5` di PHP bernilai...",
-          "options": ["true", "false", "null", "Error"],
-          "answer": 0,
-          "clue": "== hanya membandingkan nilai.",
-          "explanation": "Nilainya sama setelah tipe disesuaikan, jadi true."
+          "prompt": "Nilai `true` dan `false` termasuk tipe data...",
+          "options": [
+            "string",
+            "boolean",
+            "integer",
+            "array"
+          ],
+          "answer": 1,
+          "clue": "Hanya benar atau salah.",
+          "explanation": "`true` dan `false` bertipe boolean (bool)."
         },
         {
           "type": "mcq",
-          "prompt": "`'5' === 5` di PHP bernilai...",
-          "options": ["false", "true", "null", "Error"],
-          "answer": 0,
-          "clue": "=== juga membandingkan tipe.",
-          "explanation": "string vs int, jadi false."
+          "prompt": "Operator untuk penjumlahan adalah...",
+          "options": [
+            "-",
+            "*",
+            "/",
+            "+"
+          ],
+          "answer": 3,
+          "clue": "Tanda tambah.",
+          "explanation": "`+` menjumlahkan angka: `2 + 3` = 5."
         },
         {
           "type": "mcq",
-          "prompt": "Kata kunci PHP untuk \"jika tidak, cek kondisi lain\" adalah...",
-          "options": ["elseif", "elif", "otherwise", "then"],
+          "prompt": "Operator untuk menggabungkan dua string di PHP adalah...",
+          "options": [
+            ". (titik)",
+            "+",
+            "&",
+            ","
+          ],
           "answer": 0,
-          "clue": "Gabungan dua kata tanpa spasi (boleh juga dengan spasi).",
-          "explanation": "`elseif` (atau `else if`). `elif` adalah milik Python."
+          "clue": "Berbeda dengan JavaScript yang memakai +.",
+          "explanation": "PHP menggabungkan string dengan titik: `\"Halo \" . \"Budi\"`."
         },
         {
           "type": "mcq",
-          "prompt": "Operator logika DAN di PHP adalah...",
-          "options": ["&&", "&", "AND&", "++"],
-          "answer": 0,
-          "clue": "Dua tanda ampersand.",
-          "explanation": "`&&` bernilai true jika kedua sisi true."
+          "prompt": "Operator untuk membandingkan apakah dua nilai sama adalah...",
+          "options": [
+            "=",
+            "=>",
+            "==",
+            "!"
+          ],
+          "answer": 2,
+          "clue": "Satu tanda `=` dipakai untuk mengisi nilai.",
+          "explanation": "`==` membandingkan nilai. `===` lebih ketat karena juga membandingkan tipe. `=` dipakai untuk mengisi variabel."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `$umur = 15;`, kode `if ($umur >= 17) { echo 'Dewasa'; } else { echo 'Remaja'; }` menampilkan...",
-          "options": ["Remaja", "Dewasa", "DewasaRemaja", "Tidak ada"],
-          "answer": 0,
-          "clue": "15 >= 17 bernilai apa?",
-          "explanation": "Kondisi false, jadi blok else dijalankan."
+          "prompt": "Hasil dari kode `$x = 5; echo $x * 2;` adalah...",
+          "options": [
+            "5",
+            "10",
+            "7",
+            "52"
+          ],
+          "answer": 1,
+          "clue": "Tanda `*` berarti kali.",
+          "explanation": "`$x * 2` = 5 × 2 = 10."
         },
         {
           "type": "mcq",
-          "prompt": "Kondisi untuk mengecek apakah `$n` habis dibagi 3 adalah...",
-          "options": ["$n % 3 == 0", "$n / 3 == 0", "$n % 3 == 1", "$n == 3"],
+          "prompt": "Hasil dari `echo 10 % 3;` adalah...",
+          "options": [
+            "1",
+            "3",
+            "0",
+            "30"
+          ],
           "answer": 0,
-          "clue": "Habis dibagi = sisa bagi nol.",
-          "explanation": "Sisa bagi 3 sama dengan 0 berarti kelipatan 3."
+          "clue": "`%` memberi sisa pembagian.",
+          "explanation": "10 dibagi 3 = 3 sisa 1, jadi hasilnya 1."
         },
         {
           "type": "mcq",
-          "prompt": "`!true` bernilai...",
-          "options": ["false", "true", "0", "Error"],
-          "answer": 0,
-          "clue": "! membalik nilai boolean.",
-          "explanation": "Kebalikan true adalah false."
+          "prompt": "Kata kunci untuk membuat percabangan (kondisi) adalah...",
+          "options": [
+            "loop",
+            "when",
+            "case",
+            "if"
+          ],
+          "answer": 3,
+          "clue": "Artinya \"jika\".",
+          "explanation": "`if` menjalankan blok kode hanya jika kondisinya true."
         },
         {
           "type": "mcq",
-          "prompt": "`$nilai >= 70 || $remedial` bernilai true jika...",
-          "options": ["Salah satu kondisi true", "Kedua kondisi true", "Kedua kondisi false", "Tidak pernah"],
-          "answer": 0,
-          "clue": "|| = atau.",
-          "explanation": "OR cukup satu sisi yang true."
+          "prompt": "Kata kunci untuk kondisi tambahan setelah `if` adalah...",
+          "options": [
+            "elsif",
+            "else if then",
+            "elseif",
+            "otherwise"
+          ],
+          "answer": 2,
+          "clue": "Ditulis menyambung tanpa spasi.",
+          "explanation": "PHP memakai `elseif` (boleh juga `else if`). `elsif` milik bahasa lain, dan PHP tidak mengenal `then`."
         },
         {
           "type": "mcq",
-          "prompt": "Jika `$nilai = 90;`, kode `if ($nilai >= 70) { echo 'B'; } elseif ($nilai >= 85) { echo 'A'; }` menampilkan...",
-          "options": ["B", "A", "BA", "Tidak ada"],
+          "prompt": "Perulangan yang jumlah putarannya sudah diketahui biasanya memakai...",
+          "options": [
+            "if",
+            "for",
+            "echo",
+            "switch"
+          ],
+          "answer": 1,
+          "clue": "Punya nilai awal, syarat, dan penambahan.",
+          "explanation": "`for` cocok ketika jumlah putaran sudah diketahui, misalnya 1 sampai 10."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `$a = 4; $b = 6; echo $a + $b;`?",
+          "options": [
+            "10",
+            "46",
+            "4 + 6",
+            "$a + $b"
+          ],
           "answer": 0,
-          "clue": "Kondisi dicek dari atas dan berhenti di yang pertama true.",
-          "explanation": "90 >= 70 sudah true, jadi 'B'. Urutan kondisi itu penting!"
+          "clue": "Operator `+` menjumlahkan angka.",
+          "explanation": "`$a + $b` = 4 + 6 = 10. PHP tidak menggabungkan angka dengan `+`; penggabungan teks memakai titik."
         },
         {
-          "type": "arrange",
-          "prompt": "Susun kode: jika $stok kosong (0), tampilkan Habis.",
-          "answer": ["if", "($stok == 0)", "{", "echo 'Habis';", "}"],
-          "distractors": ["($stok = 0)"],
-          "clue": "Membandingkan memakai ==, bukan =.",
-          "explanation": "`if ($stok == 0) { echo 'Habis'; }`."
+          "type": "mcq",
+          "prompt": "Apa output kode `$nilai = 75; if ($nilai >= 70) { echo \"Lulus\"; } else { echo \"Tidak Lulus\"; }`?",
+          "options": [
+            "Lulus",
+            "Tidak Lulus",
+            "LulusTidak Lulus",
+            "Tidak ada output"
+          ],
+          "answer": 0,
+          "clue": "Apakah 75 lebih besar atau sama dengan 70?",
+          "explanation": "Kondisi `75 >= 70` bernilai true, jadi hanya blok if yang dijalankan dan tampil Lulus."
+        }
+      ]
+    },
+    {
+      "level_no": 3,
+      "title": "Array, Fungsi & Form",
+      "cards": [
+        {
+          "title": "Array",
+          "body": [
+            "Array ditulis dengan kurung siku `['apel', 'jeruk']` atau fungsi `array('apel', 'jeruk')`. Indeks dimulai dari **0**. `count($buah)` memberi jumlah isi, dan `$buah[] = 'mangga';` menambah isi di akhir.",
+            "",
+            "Untuk melihat isi array, pakai `print_r($buah);`."
+          ],
+          "code": [
+            "<?php",
+            "$buah = ['apel', 'jeruk'];",
+            "echo $buah[0];        // apel",
+            "$buah[] = 'mangga';",
+            "echo count($buah);    // 3"
+          ]
         },
         {
-          "type": "arrange",
-          "prompt": "Susun kode: tampilkan Genap atau Ganjil untuk $n.",
-          "answer": ["if ($n % 2 == 0) {", "echo 'Genap';", "} else {", "echo 'Ganjil';", "}"],
-          "distractors": ["} elif {"],
-          "clue": "Pakai else, bukan elif.",
-          "explanation": "Pola if-else dengan sisa bagi 2."
+          "title": "foreach",
+          "body": "`foreach` adalah cara paling umum menelusuri array di PHP: `foreach ($array as $isi) { ... }`. Setiap putaran, `$isi` berisi satu elemen.",
+          "code": [
+            "<?php",
+            "$nilai = [80, 90, 70];",
+            "$total = 0;",
+            "foreach ($nilai as $n) {",
+            "    $total += $n;",
+            "}",
+            "echo $total;  // 240"
+          ]
         },
         {
-          "type": "arrange",
-          "prompt": "Susun kondisi: $umur minimal 17 DAN $punyaKtp bernilai true.",
-          "answer": ["$umur >= 17", "&&", "$punyaKtp"],
-          "distractors": ["||"],
-          "clue": "DAN memakai dua ampersand.",
-          "explanation": "`$umur >= 17 && $punyaKtp`."
+          "title": "Kutip ganda vs kutip tunggal",
+          "body": "Di dalam **kutip ganda**, variabel otomatis diganti nilainya (interpolasi) dan `\\n` menjadi baris baru. Di dalam **kutip tunggal**, semuanya ditampilkan apa adanya.",
+          "code": [
+            "<?php",
+            "$nama = 'Rina';",
+            "echo \"Halo $nama\\n\";  // Halo Rina",
+            "echo 'Halo $nama';     // Halo $nama"
+          ]
+        },
+        {
+          "title": "Fungsi",
+          "body": "**Fungsi** dibuat dengan `function nama() { ... }` dan dipanggil dengan `nama()`. `return` mengembalikan hasil. PHP juga punya banyak fungsi bawaan, misalnya `strlen()` (jumlah karakter) dan `count()` (jumlah isi array).",
+          "code": [
+            "<?php",
+            "function sapa($nama) {",
+            "    return \"Halo, $nama\";",
+            "}",
+            "echo sapa('Rina');   // Halo, Rina",
+            "echo strlen('PHP');  // 3"
+          ]
+        },
+        {
+          "title": "Form, include, dan localhost",
+          "body": [
+            "Data form yang dikirim dengan method POST ditangkap lewat superglobal `$_POST`, method GET lewat `$_GET`. `include` menyisipkan isi file PHP lain, misalnya header yang dipakai di banyak halaman.",
+            "",
+            "Untuk menjalankan PHP di komputer sendiri (localhost), pemula biasa memakai **XAMPP** yang berisi Apache, MySQL, dan PHP sekaligus."
+          ],
+          "code": [
+            "<?php",
+            "include 'header.php';",
+            "$nama = $_POST['nama'];",
+            "echo \"Terima kasih, $nama\";"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Pada array `$buah = array(\"apel\", \"jeruk\");`, \"apel\" berada di index...",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "answer": 0,
+          "clue": "Indeks dimulai dari nol.",
+          "explanation": "Elemen pertama selalu berindeks 0, jadi `$buah[0]` berisi apel."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fungsi untuk menghitung jumlah elemen array adalah...",
+          "options": [
+            "length()",
+            "size()",
+            "total()",
+            "count()"
+          ],
+          "answer": 3,
+          "clue": "Artinya \"hitung\".",
+          "explanation": "`count($buah)` memberi jumlah elemen array. `length` milik JavaScript."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Kata kunci untuk membuat fungsi sendiri adalah...",
+          "options": [
+            "def",
+            "func",
+            "function",
+            "method"
+          ],
+          "answer": 2,
+          "clue": "Sama seperti JavaScript.",
+          "explanation": "Fungsi PHP dibuat dengan `function namaFungsi() { ... }`. `def` dipakai di Python."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Hasil dari `echo strlen(\"PHP\");` adalah...",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "PHP"
+          ],
+          "answer": 1,
+          "clue": "strlen = string length.",
+          "explanation": "`strlen()` menghitung jumlah karakter. \"PHP\" punya 3 karakter."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Variabel superglobal untuk menangkap data form dengan method POST adalah...",
+          "options": [
+            "$_POST",
+            "$POST",
+            "$_FORM",
+            "$_SEND"
+          ],
+          "answer": 0,
+          "clue": "Superglobal diawali `$_` lalu huruf kapital.",
+          "explanation": "`$_POST` berisi data form yang dikirim dengan method POST, misalnya `$_POST['nama']`."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Jika `$nama = \"Budi\";`, maka `echo \"Halo $nama\";` menghasilkan...",
+          "options": [
+            "Halo $nama",
+            "Halo nama",
+            "Halo",
+            "Halo Budi"
+          ],
+          "answer": 3,
+          "clue": "Perhatikan jenis kutipnya: kutip ganda.",
+          "explanation": "Di dalam kutip ganda, variabel diganti dengan nilainya, jadi tampil Halo Budi. Dengan kutip tunggal hasilnya Halo $nama."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apakah `$Nama` dan `$nama` sama di PHP?",
+          "options": [
+            "Sama, karena PHP tidak membedakan huruf",
+            "Sama, jika dalam satu file",
+            "Berbeda, karena nama variabel bersifat case-sensitive",
+            "Error, tidak boleh dipakai bersamaan"
+          ],
+          "answer": 2,
+          "clue": "Huruf besar dan kecil dianggap berbeda.",
+          "explanation": "Nama variabel PHP case-sensitive, jadi `$Nama` dan `$nama` adalah dua variabel berbeda."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perintah untuk memasukkan isi file PHP lain ke dalam file kita adalah...",
+          "options": [
+            "import",
+            "include",
+            "load",
+            "attach"
+          ],
+          "answer": 1,
+          "clue": "Artinya \"sertakan\".",
+          "explanation": "`include \"header.php\";` menyisipkan isi file lain. Ada juga `require` yang menghentikan program jika file tidak ditemukan."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Aplikasi yang sering dipakai untuk menjalankan PHP di komputer sendiri (localhost) adalah...",
+          "options": [
+            "XAMPP",
+            "Photoshop",
+            "Microsoft Word",
+            "WhatsApp"
+          ],
+          "answer": 0,
+          "clue": "Paket berisi Apache, MySQL, dan PHP.",
+          "explanation": "XAMPP memasang web server Apache, MySQL/MariaDB, dan PHP sekaligus untuk localhost."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Perulangan `while` akan berhenti ketika...",
+          "options": [
+            "Sudah berjalan 10 kali",
+            "Ada perintah echo",
+            "Kondisinya bernilai false",
+            "Kondisinya bernilai true"
+          ],
+          "answer": 2,
+          "clue": "\"while\" artinya selama.",
+          "explanation": "`while` terus berulang selama kondisinya true, dan berhenti ketika kondisinya false."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `for ($i = 1; $i <= 3; $i++) { echo $i; }`?",
+          "options": [
+            "123",
+            "1 2 3",
+            "012",
+            "3"
+          ],
+          "answer": 0,
+          "clue": "`echo` tidak menambahkan spasi atau baris baru.",
+          "explanation": "Perulangan berjalan untuk i = 1, 2, 3, dan echo menuliskannya berdempetan: 123."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Apa output kode `$warna = [\"merah\", \"biru\", \"hijau\"]; echo $warna[2];`?",
+          "options": [
+            "hijau",
+            "biru",
+            "merah",
+            "Error"
+          ],
+          "answer": 0,
+          "clue": "Indeks array dimulai dari 0.",
+          "explanation": "Indeks 0 merah, indeks 1 biru, indeks 2 hijau."
         }
       ]
     },
     {
       "level_no": 4,
-      "title": "Perulangan & Array",
+      "title": "Susun Kode PHP",
       "cards": [
         {
-          "title": "Array",
-          "body": [
-            "Array ditulis dengan kurung siku: `$buah = ['apel', 'jeruk'];`. Indeks dimulai dari **0**. `count($buah)` memberi jumlah isi, dan `$buah[] = 'mangga';` menambah isi di akhir.",
-            "",
-            "Untuk melihat isi array, pakai `print_r($buah);`."
-          ],
-          "code": ["<?php", "$buah = ['apel', 'jeruk'];", "echo $buah[0];        // apel", "$buah[] = 'mangga';", "echo count($buah);    // 3"]
+          "title": "Pola baris kode PHP",
+          "body": "Variabel diawali `$` dan diisi dengan `=`. Setiap pernyataan diakhiri `;`. Fungsi bawaan dipanggil dengan kurung: `count($buah)`. Data form diambil dengan kurung siku: `$_POST[\"nama\"]`.",
+          "code": [
+            "<?php",
+            "echo \"Halo\";",
+            "$nama = \"Budi\";",
+            "$buah = array(\"apel\", \"jeruk\");",
+            "echo count($buah);",
+            "include \"header.php\";"
+          ]
         },
         {
-          "title": "for dan while",
-          "body": "`for` sama seperti JavaScript, hanya variabelnya memakai `$`. `while` mengulang selama syaratnya true.",
-          "code": ["<?php", "for ($i = 1; $i <= 3; $i++) {", "    echo $i . \"\\n\";", "}", "", "$n = 3;", "while ($n > 0) {", "    echo $n;", "    $n--;", "}"]
-        },
-        {
-          "title": "foreach",
-          "body": "`foreach` adalah cara paling umum menelusuri array di PHP: `foreach ($array as $isi) { ... }`. Setiap putaran, `$isi` berisi satu elemen.",
-          "code": ["<?php", "$nilai = [80, 90, 70];", "$total = 0;", "foreach ($nilai as $n) {", "    $total += $n;", "}", "echo $total;  // 240"]
+          "title": "Pola blok kode PHP",
+          "body": "`if`, `else`, `while`, dan `function` memakai blok kurung kurawal `{ }`. Kondisi ditulis di dalam kurung `( )`.",
+          "code": [
+            "<?php",
+            "if ($a > 5) { } else { }",
+            "while ($i < 3) { }",
+            "function halo() { }"
+          ]
         }
       ],
       "questions": [
         {
-          "type": "mcq",
-          "prompt": "Jika `$warna = ['merah', 'hijau', 'biru'];`, nilai `$warna[2]` adalah...",
-          "options": ["'biru'", "'hijau'", "'merah'", "null"],
-          "answer": 0,
-          "clue": "Indeks dimulai dari 0.",
-          "explanation": "0 = merah, 1 = hijau, 2 = biru."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Fungsi untuk menghitung jumlah isi array adalah...",
-          "options": ["count()", "length()", "size()", ".length"],
-          "answer": 0,
-          "clue": "count = hitung.",
-          "explanation": "`count($array)`. `.length` adalah milik JavaScript."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Cara menambah 'mangga' di akhir array `$buah` adalah...",
-          "options": ["$buah[] = 'mangga';", "$buah.push('mangga');", "$buah + 'mangga';", "add($buah, 'mangga');"],
-          "answer": 0,
-          "clue": "Kurung siku kosong.",
-          "explanation": "`$buah[] = 'mangga';` (bisa juga `array_push($buah, 'mangga');`)."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Perulangan yang paling umum untuk menelusuri setiap isi array di PHP adalah...",
-          "options": ["foreach", "for...of", "each()", "loop"],
-          "answer": 0,
-          "clue": "for + each.",
-          "explanation": "`foreach ($array as $isi) { ... }`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Penulisan foreach yang benar adalah...",
-          "options": ["foreach ($nilai as $n) { }", "foreach ($n in $nilai) { }", "foreach $nilai => $n { }", "for each ($nilai) { }"],
-          "answer": 0,
-          "clue": "Array dulu, lalu kata as.",
-          "explanation": "`foreach ($nilai as $n)`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Berapa kali `echo` dijalankan pada `for ($i = 0; $i < 5; $i++) { echo $i; }`?",
-          "options": ["5 kali", "4 kali", "6 kali", "Tidak terbatas"],
-          "answer": 0,
-          "clue": "$i bernilai 0 sampai 4.",
-          "explanation": "Output: 01234 (lima kali)."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Fungsi untuk menampilkan seluruh isi array agar mudah dibaca adalah...",
-          "options": ["print_r()", "echo", "show_array()", "console.log()"],
-          "answer": 0,
-          "clue": "Diawali print.",
-          "explanation": "`echo` tidak bisa menampilkan array secara langsung. Pakai `print_r()` atau `var_dump()`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "`$total += 5;` sama dengan...",
-          "options": ["$total = $total + 5;", "$total = 5;", "$total + 5;", "$total == 5;"],
-          "answer": 0,
-          "clue": "Tambah lalu simpan kembali.",
-          "explanation": "Operator gabungan `+=`."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Apa output dari kode berikut?\n`$n = 3; while ($n > 0) { echo $n; $n--; }`",
-          "options": ["321", "123", "3210", "333"],
-          "answer": 0,
-          "clue": "$n berkurang 1 setiap putaran dan berhenti saat 0.",
-          "explanation": "Tampil 3, 2, 1, lalu berhenti karena 0 > 0 false."
-        },
-        {
-          "type": "mcq",
-          "prompt": "Jika `$data = [4, 8, 6];`, nilai `count($data)` adalah...",
-          "options": ["3", "18", "2", "8"],
-          "answer": 0,
-          "clue": "Hitung banyaknya isi, bukan jumlah nilainya.",
-          "explanation": "Ada 3 elemen."
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan teks Halo.",
+          "answer": [
+            "echo",
+            "\"Halo\"",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "echo, teks yang ditampilkan, lalu titik koma.",
+          "explanation": "`echo \"Halo\";` menampilkan Halo ke layar."
         },
         {
           "type": "arrange",
-          "prompt": "Susun kode: tampilkan setiap nama di array $nama.",
-          "answer": ["foreach", "($nama as $n)", "{", "echo $n;", "}"],
-          "distractors": ["($n in $nama)"],
-          "clue": "Array dulu, lalu as, lalu variabel isi.",
-          "explanation": "`foreach ($nama as $n) { echo $n; }`."
+          "prompt": "Susun kode untuk membuat array `$buah` berisi \"apel\" lalu \"jeruk\" dengan fungsi `array()`.",
+          "answer": [
+            "$buah",
+            "=",
+            "array",
+            "(",
+            "\"apel\"",
+            ",",
+            "\"jeruk\"",
+            ")",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Isi array ditulis di dalam kurung array() dan dipisah koma.",
+          "explanation": "`$buah = array(\"apel\", \"jeruk\");` sama artinya dengan `$buah = [\"apel\", \"jeruk\"];`."
         },
         {
           "type": "arrange",
-          "prompt": "Susun perulangan for yang menampilkan angka 1 sampai 10.",
-          "answer": ["for ($i = 1;", "$i <= 10;", "$i++) {", "echo $i;", "}"],
-          "distractors": ["$i < 1;"],
-          "clue": "Nilai awal, syarat lanjut, perubahan.",
-          "explanation": "`for ($i = 1; $i <= 10; $i++) { echo $i; }`."
+          "prompt": "Susun kode untuk membuat fungsi bernama `halo` tanpa parameter.",
+          "answer": [
+            "function",
+            "halo",
+            "(",
+            ")",
+            "{",
+            "}"
+          ],
+          "distractors": [],
+          "clue": "Kata kunci function, nama fungsi, kurung, lalu kurung kurawal.",
+          "explanation": "`function halo() { }` membuat fungsi. Panggil dengan `halo();`."
         },
         {
           "type": "arrange",
-          "prompt": "Susun kode: buat array angka berisi 1, 2, 3.",
-          "answer": ["$angka", "=", "[1, 2, 3]", ";"],
-          "distractors": ["{1, 2, 3}"],
-          "clue": "Array memakai kurung siku.",
-          "explanation": "`$angka = [1, 2, 3];`."
+          "prompt": "Susun kode untuk mengambil isian form `nama` yang dikirim dengan method POST ke variabel `$nama`.",
+          "answer": [
+            "$nama",
+            "=",
+            "$_POST",
+            "[",
+            "\"nama\"",
+            "]",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Variabel tujuan = $_POST[nama field].",
+          "explanation": "`$nama = $_POST[\"nama\"];` mengambil isi field nama dari form ber-method POST."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode `if`/`else` yang mengecek apakah `$a` lebih dari 5.",
+          "answer": [
+            "if",
+            "(",
+            "$a",
+            ">",
+            "5",
+            ")",
+            "{",
+            "}",
+            "else",
+            "{",
+            "}"
+          ],
+          "distractors": [],
+          "clue": "if (kondisi) { } lalu else { }.",
+          "explanation": "`if ($a > 5) { } else { }`: blok else dijalankan jika kondisinya false."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun perulangan `while` yang berjalan selama `$i` kurang dari 3.",
+          "answer": [
+            "while",
+            "(",
+            "$i",
+            "<",
+            "3",
+            ")",
+            "{",
+            "}"
+          ],
+          "distractors": [],
+          "clue": "while, kondisi di dalam kurung, lalu blok kurung kurawal.",
+          "explanation": "`while ($i < 3) { }` terus berulang selama `$i` kurang dari 3."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menyimpan string \"Budi\" ke variabel `$nama`.",
+          "answer": [
+            "$nama",
+            "=",
+            "\"Budi\"",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Nama variabel, tanda =, nilai, lalu titik koma.",
+          "explanation": "`$nama = \"Budi\";` menyimpan teks Budi. Tipe datanya string."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menyertakan file `header.php`.",
+          "answer": [
+            "include",
+            "\"header.php\"",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "include, nama file dalam kutip, lalu titik koma.",
+          "explanation": "`include \"header.php\";` menyisipkan isi header.php ke file ini."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk membuat variabel `$umur` berisi 15.",
+          "answer": [
+            "$umur",
+            "=",
+            "15",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "Variabel PHP diawali $ dan tidak memakai kata kunci seperti let.",
+          "explanation": "`$umur = 15;` membuat variabel umur bertipe integer."
+        },
+        {
+          "type": "arrange",
+          "prompt": "Susun kode untuk menampilkan jumlah elemen array `$buah`.",
+          "answer": [
+            "echo",
+            "count",
+            "(",
+            "$buah",
+            ")",
+            ";"
+          ],
+          "distractors": [],
+          "clue": "echo diikuti fungsi count() yang berisi nama array.",
+          "explanation": "`echo count($buah);` menampilkan banyaknya isi array."
         }
       ]
     },
     {
       "level_no": 5,
-      "title": "Rapor Mini",
+      "title": "Misi Dasar PHP",
       "cards": [
         {
           "title": "Ringkasan: dasar PHP",
           "body": "Kode di antara `<?php` dan `?>`. Variabel diawali `$`. Tampilkan dengan `echo`, gabung teks dengan titik `.`, pindah baris dengan `\"\\n\"`. Kutip ganda mendukung interpolasi: `\"Total: $total\\n\"`.",
-          "code": ["<?php", "$total = 10;", "echo \"Total: $total\\n\";", "echo 'Total: ' . $total . \"\\n\";"]
+          "code": [
+            "<?php",
+            "$total = 10;",
+            "echo \"Total: $total\\n\";",
+            "echo 'Total: ' . $total . \"\\n\";"
+          ]
         },
         {
           "title": "Ringkasan: kondisi dan perulangan",
           "body": "`if / elseif / else`, perbandingan `== === != > < >= <=`, sisa bagi `%`. Array `[...]`, `count()`, `$arr[] = x`. Perulangan `for`, `while`, dan `foreach ($arr as $x)`.",
-          "code": ["<?php", "$lulus = 0;", "foreach ([80, 60, 90] as $n) {", "    if ($n >= 70) {", "        $lulus++;", "    }", "}", "echo $lulus;  // 2"]
+          "code": [
+            "<?php",
+            "$lulus = 0;",
+            "foreach ([80, 60, 90] as $n) {",
+            "    if ($n >= 70) {",
+            "        $lulus++;",
+            "    }",
+            "}",
+            "echo $lulus;  // 2"
+          ]
         }
       ],
       "challenges": [
         {
           "instruction": [
-            "Array `$nilai` berisi nilai ujian 5 siswa. Lengkapi kodenya supaya:",
+            "**Kalkulator Mini.** Buat variabel `$a = 4` dan `$b = 6`.",
             "",
-            "1. `$total` berisi jumlah semua nilai.",
-            "2. `$rata` berisi rata-rata nilai.",
-            "3. `$lulus` berisi banyaknya nilai yang **minimal 70**.",
-            "4. Output persis tiga baris berikut (tanpa teks lain):",
+            "Tampilkan hasil penjumlahan dan perkalian keduanya, persis dua baris berikut:",
             "",
-            "`Total: 362`",
-            "`Rata-rata: 72.4`",
-            "`Lulus: 3`",
+            "`Jumlah: 10`",
+            "`Kali: 24`",
             "",
-            "Gunakan `foreach`, jangan menulis angka hasilnya secara langsung."
+            "Hitung dengan operator, jangan menulis angka hasilnya langsung."
           ],
           "starter": [
             "<?php",
-            "$nilai = [80, 65, 90, 72, 55];",
+            "$a = 4;",
+            "$b = 6;",
             "",
-            "$total = 0;",
-            "$lulus = 0;",
-            "",
-            "// 1. jumlahkan nilai dan hitung yang lulus dengan foreach",
-            "",
-            "",
-            "// 2. hitung rata-rata",
-            "$rata = 0;",
-            "",
-            "// 3. tampilkan hasil",
-            "echo \"Total: $total\\n\";"
+            "// tampilkan Jumlah dan Kali",
+            "echo \"Jumlah: \" . ($a + $b) . \"\\n\";"
           ],
           "tests": [
-            { "desc": "$total bernilai 362", "type": "php", "check": "isset($total) && $total === 362" },
-            { "desc": "$rata bernilai 72.4", "type": "php", "check": "isset($rata) && abs($rata - 72.4) < 0.0001" },
-            { "desc": "$lulus bernilai 3", "type": "php", "check": "isset($lulus) && $lulus === 3" },
-            { "desc": "Output persis tiga baris: Total, Rata-rata, Lulus", "type": "output", "match": "exact", "expect": "Total: 362\nRata-rata: 72.4\nLulus: 3" }
+            {
+              "desc": "$a bernilai 4 dan $b bernilai 6",
+              "type": "php",
+              "check": "isset($a, $b) && $a === 4 && $b === 6"
+            },
+            {
+              "desc": "Output persis: Jumlah: 10 lalu Kali: 24",
+              "type": "output",
+              "match": "exact",
+              "expect": "Jumlah: 10\nKali: 24"
+            }
           ],
           "solution": [
             "<?php",
-            "$nilai = [80, 65, 90, 72, 55];",
-            "",
-            "$total = 0;",
-            "$lulus = 0;",
-            "",
-            "foreach ($nilai as $n) {",
-            "    $total += $n;",
-            "    if ($n >= 70) {",
-            "        $lulus++;",
-            "    }",
-            "}",
-            "",
-            "$rata = $total / count($nilai);",
-            "",
-            "echo \"Total: $total\\n\";",
-            "echo \"Rata-rata: $rata\\n\";",
-            "echo \"Lulus: $lulus\\n\";"
+            "$a = 4;",
+            "$b = 6;",
+            "echo \"Jumlah: \" . ($a + $b) . \"\\n\";",
+            "echo \"Kali: \" . ($a * $b) . \"\\n\";"
           ]
         },
         {
           "instruction": [
-            "Buat program **FizzBuzz** untuk angka **1 sampai 15**. Setiap angka ditampilkan di baris sendiri, dengan aturan:",
+            "**Cari Bug.** Kode di editor seharusnya menampilkan dua baris berikut, tetapi masih error:",
             "",
-            "1. Kelipatan 3 dan 5 → tampilkan `FizzBuzz`.",
-            "2. Kelipatan 3 saja → tampilkan `Fizz`.",
-            "3. Kelipatan 5 saja → tampilkan `Buzz`.",
-            "4. Selain itu → tampilkan angkanya.",
+            "`Halo, nama saya Ani`",
+            "`Saya tinggal di Bandung`",
             "",
-            "Contoh awal output: `1`, `2`, `Fizz`, `4`, `Buzz`, ... sampai `FizzBuzz` di baris ke-15.",
-            "",
-            "Simpan juga banyaknya baris berisi tepat `Fizz` di variabel `$jumlahFizz`."
+            "Ada **tiga** kesalahan. Temukan dan perbaiki semuanya."
           ],
           "starter": [
             "<?php",
-            "$jumlahFizz = 0;",
-            "",
-            "for ($i = 1; $i <= 15; $i++) {",
-            "    // cek kelipatan 3 dan 5 lebih dulu",
-            "    echo $i . \"\\n\";",
-            "}"
+            "$nama = \"Ani\"",
+            "$kota = \"Bandung\";",
+            "echo \"Halo, nama saya $nama\\n\"",
+            "echo \"Saya tinggal di \" + $kota;"
           ],
           "tests": [
-            { "desc": "Lima baris pertama: 1, 2, Fizz, 4, Buzz", "type": "output", "match": "contains", "expect": "1\n2\nFizz\n4\nBuzz" },
-            { "desc": "Angka 15 ditampilkan sebagai FizzBuzz", "type": "output", "match": "contains", "expect": "14\nFizzBuzz" },
-            { "desc": "Seluruh output 1 sampai 15 tepat", "type": "output", "match": "exact", "expect": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz" },
-            { "desc": "$jumlahFizz bernilai 4", "type": "php", "check": "isset($jumlahFizz) && $jumlahFizz === 4" }
+            {
+              "desc": "$nama dan $kota terisi dengan benar",
+              "type": "php",
+              "check": "isset($nama, $kota) && $nama === 'Ani' && $kota === 'Bandung'"
+            },
+            {
+              "desc": "Output persis dua baris yang diminta",
+              "type": "output",
+              "match": "exact",
+              "expect": "Halo, nama saya Ani\nSaya tinggal di Bandung"
+            }
           ],
           "solution": [
             "<?php",
-            "$jumlahFizz = 0;",
+            "$nama = \"Ani\";",
+            "$kota = \"Bandung\";",
+            "echo \"Halo, nama saya $nama\\n\";",
+            "echo \"Saya tinggal di \" . $kota;"
+          ]
+        },
+        {
+          "instruction": [
+            "**Hitung dengan Perulangan.** Gunakan `for` untuk menampilkan angka 1 sampai 5, satu angka per baris.",
             "",
-            "for ($i = 1; $i <= 15; $i++) {",
-            "    if ($i % 15 == 0) {",
-            "        echo \"FizzBuzz\\n\";",
-            "    } elseif ($i % 3 == 0) {",
-            "        echo \"Fizz\\n\";",
-            "        $jumlahFizz++;",
-            "    } elseif ($i % 5 == 0) {",
-            "        echo \"Buzz\\n\";",
+            "Sambil berulang, jumlahkan angkanya ke variabel `$total`. Di akhir, tampilkan `Total: 15`."
+          ],
+          "starter": [
+            "<?php",
+            "$total = 0;",
+            "",
+            "// tampilkan 1 sampai 5 dan jumlahkan ke $total",
+            "",
+            "echo \"Total: $total\";"
+          ],
+          "tests": [
+            {
+              "desc": "$total bernilai 15",
+              "type": "php",
+              "check": "isset($total) && $total === 15"
+            },
+            {
+              "desc": "Output persis: 1 sampai 5 lalu Total: 15",
+              "type": "output",
+              "match": "exact",
+              "expect": "1\n2\n3\n4\n5\nTotal: 15"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$total = 0;",
+            "for ($i = 1; $i <= 5; $i++) {",
+            "    echo $i . \"\\n\";",
+            "    $total += $i;",
+            "}",
+            "echo \"Total: $total\";"
+          ]
+        },
+        {
+          "instruction": [
+            "**Cek Kelulusan.** Array `$nilai` berisi tiga nilai. Nilai **70 ke atas** berarti lulus.",
+            "",
+            "1. Tampilkan setiap nilai dengan format `75: Lulus` atau `60: Tidak Lulus`, satu per baris.",
+            "2. Hitung banyaknya yang lulus ke variabel `$jumlahLulus`.",
+            "",
+            "Output yang diharapkan:",
+            "",
+            "`75: Lulus`",
+            "`60: Tidak Lulus`",
+            "`90: Lulus`"
+          ],
+          "starter": [
+            "<?php",
+            "$nilai = [75, 60, 90];",
+            "$jumlahLulus = 0;",
+            "",
+            "// cek setiap nilai dengan perulangan dan if/else"
+          ],
+          "tests": [
+            {
+              "desc": "$jumlahLulus bernilai 2",
+              "type": "php",
+              "check": "isset($jumlahLulus) && $jumlahLulus === 2"
+            },
+            {
+              "desc": "Output status setiap nilai benar",
+              "type": "output",
+              "match": "exact",
+              "expect": "75: Lulus\n60: Tidak Lulus\n90: Lulus"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$nilai = [75, 60, 90];",
+            "$jumlahLulus = 0;",
+            "foreach ($nilai as $n) {",
+            "    if ($n >= 70) {",
+            "        echo \"$n: Lulus\\n\";",
+            "        $jumlahLulus++;",
             "    } else {",
-            "        echo $i . \"\\n\";",
+            "        echo \"$n: Tidak Lulus\\n\";",
             "    }",
             "}"
+          ]
+        },
+        {
+          "instruction": [
+            "**Daftar Warna.** Array `$warna` berisi `\"merah\"`, `\"biru\"`, dan `\"hijau\"`.",
+            "",
+            "1. Tampilkan elemen dengan **indeks 2**.",
+            "2. Tambahkan `\"kuning\"` ke akhir array memakai `$warna[] = ...`.",
+            "3. Tampilkan jumlah warna memakai `count()` dengan format `Jumlah warna: 4`.",
+            "",
+            "Output yang diharapkan:",
+            "",
+            "`hijau`",
+            "`Jumlah warna: 4`"
+          ],
+          "starter": [
+            "<?php",
+            "$warna = [\"merah\", \"biru\", \"hijau\"];",
+            "",
+            "// 1. tampilkan indeks 2",
+            "",
+            "// 2. tambahkan kuning",
+            "",
+            "// 3. tampilkan jumlah warna"
+          ],
+          "tests": [
+            {
+              "desc": "Array $warna berisi 4 elemen dengan kuning di akhir",
+              "type": "php",
+              "check": "isset($warna) && count($warna) === 4 && $warna[3] === 'kuning'"
+            },
+            {
+              "desc": "Output persis: hijau lalu Jumlah warna: 4",
+              "type": "output",
+              "match": "exact",
+              "expect": "hijau\nJumlah warna: 4"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$warna = [\"merah\", \"biru\", \"hijau\"];",
+            "echo $warna[2] . \"\\n\";",
+            "$warna[] = \"kuning\";",
+            "echo \"Jumlah warna: \" . count($warna);"
           ]
         }
       ]
     },
-    { "level_no": 6, "title": "Fungsi" },
-    { "level_no": 7, "title": "Array Asosiatif" },
-    { "level_no": 8, "title": "String & Fungsi Bawaan" },
-    { "level_no": 9, "title": "Form & $_GET" },
-    { "level_no": 10, "title": "Kalkulator Nilai" }
+    {
+      "level_no": 6,
+      "title": "Fungsi"
+    },
+    {
+      "level_no": 7,
+      "title": "Array Asosiatif"
+    },
+    {
+      "level_no": 8,
+      "title": "String & Fungsi Bawaan"
+    },
+    {
+      "level_no": 9,
+      "title": "Form & $_GET"
+    },
+    {
+      "level_no": 10,
+      "title": "Gabungan Semua Jurus",
+      "cards": [
+        {
+          "title": "Ringkasan: fungsi",
+          "body": "Fungsi dibuat dengan `function nama($param) { return ...; }`. Nilai yang di-`return` bisa langsung ditampilkan dengan `echo`.",
+          "code": [
+            "<?php",
+            "function keliling($s) {",
+            "    return 4 * $s;",
+            "}",
+            "echo keliling(5);  // 20"
+          ]
+        },
+        {
+          "title": "Ringkasan: array dan rata-rata",
+          "body": "`foreach` menelusuri array. `array_sum($arr)` menjumlahkan semua isi array, dan `count($arr)` menghitung banyaknya, jadi rata-rata = `array_sum($arr) / count($arr)`. Pindah baris di output teks memakai `\"\\n\"`.",
+          "code": [
+            "<?php",
+            "$data = [70, 80, 90];",
+            "foreach ($data as $d) {",
+            "    echo $d . \"\\n\";",
+            "}",
+            "echo array_sum($data) / count($data);  // 80"
+          ]
+        }
+      ],
+      "challenges": [
+        {
+          "instruction": [
+            "**Tahap 1: Perkenalan.** Buat variabel `$nama` berisi namamu, lalu tampilkan:",
+            "",
+            "`Halo, nama saya [nama]`",
+            "",
+            "Ganti `[nama]` dengan isi variabel `$nama`."
+          ],
+          "starter": [
+            "<?php",
+            "// buat variabel $nama lalu tampilkan perkenalan"
+          ],
+          "tests": [
+            {
+              "desc": "$nama berisi teks yang tidak kosong",
+              "type": "php",
+              "check": "isset($nama) && is_string($nama) && trim($nama) !== ''"
+            },
+            {
+              "desc": "Output berisi kalimat perkenalan",
+              "type": "output",
+              "match": "contains",
+              "expect": "Halo, nama saya"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$nama = \"Budi\";",
+            "echo \"Halo, nama saya \" . $nama;"
+          ]
+        },
+        {
+          "instruction": [
+            "**Tahap 2: Fungsi.** Buat fungsi `luasPersegiPanjang($p, $l)` yang mengembalikan (`return`) hasil panjang × lebar.",
+            "",
+            "Panggil fungsi dengan panjang 5 dan lebar 3, lalu tampilkan hasilnya (`15`)."
+          ],
+          "starter": [
+            "<?php",
+            "function luasPersegiPanjang($p, $l) {",
+            "    // kembalikan panjang x lebar",
+            "}",
+            "",
+            "echo luasPersegiPanjang(5, 3);"
+          ],
+          "tests": [
+            {
+              "desc": "Fungsi luasPersegiPanjang ada",
+              "type": "php",
+              "check": "function_exists('luasPersegiPanjang')"
+            },
+            {
+              "desc": "luasPersegiPanjang(5, 3) mengembalikan 15",
+              "type": "php",
+              "check": "function_exists('luasPersegiPanjang') && luasPersegiPanjang(5, 3) === 15"
+            },
+            {
+              "desc": "luasPersegiPanjang(4, 7) mengembalikan 28",
+              "type": "php",
+              "check": "function_exists('luasPersegiPanjang') && luasPersegiPanjang(4, 7) === 28"
+            },
+            {
+              "desc": "Output persis 15",
+              "type": "output",
+              "match": "exact",
+              "expect": "15"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "function luasPersegiPanjang($p, $l) {",
+            "    return $p * $l;",
+            "}",
+            "echo luasPersegiPanjang(5, 3); // 15"
+          ]
+        },
+        {
+          "instruction": [
+            "**Tahap 3: Perulangan + Kondisi.** Tampilkan semua bilangan genap dari 1 sampai 10, dipisah spasi:",
+            "",
+            "`2 4 6 8 10`",
+            "",
+            "Gunakan perulangan dan `if` dengan operator `%`."
+          ],
+          "starter": [
+            "<?php",
+            "for ($i = 1; $i <= 10; $i++) {",
+            "    // tampilkan $i hanya jika genap",
+            "}"
+          ],
+          "tests": [
+            {
+              "desc": "Output persis: 2 4 6 8 10",
+              "type": "output",
+              "match": "exact",
+              "expect": "2 4 6 8 10"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "for ($i = 1; $i <= 10; $i++) {",
+            "    if ($i % 2 == 0) {",
+            "        echo $i . \" \";",
+            "    }",
+            "}"
+          ]
+        },
+        {
+          "instruction": [
+            "**Tahap 4: Array + foreach.** Buat array `$nilai = [80, 70, 90]`.",
+            "",
+            "1. Tampilkan setiap nilai dengan `foreach`, satu per baris.",
+            "2. Hitung jumlah totalnya ke variabel `$total`.",
+            "3. Di akhir, tampilkan `Total: 240`."
+          ],
+          "starter": [
+            "<?php",
+            "$nilai = [80, 70, 90];",
+            "$total = 0;",
+            "",
+            "// tampilkan setiap nilai dan jumlahkan",
+            "",
+            "echo \"Total: \" . $total;"
+          ],
+          "tests": [
+            {
+              "desc": "$total bernilai 240",
+              "type": "php",
+              "check": "isset($total) && $total === 240"
+            },
+            {
+              "desc": "Output persis: 80, 70, 90, lalu Total: 240",
+              "type": "output",
+              "match": "exact",
+              "expect": "80\n70\n90\nTotal: 240"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$nilai = [80, 70, 90];",
+            "$total = 0;",
+            "foreach ($nilai as $n) {",
+            "    echo $n . \"\\n\";",
+            "    $total += $n;",
+            "}",
+            "echo \"Total: \" . $total; // 240"
+          ]
+        },
+        {
+          "instruction": [
+            "**Final Boss: Gabungan Semua Jurus.** Diberikan array `$nilai = [80, 65, 90, 75]`.",
+            "",
+            "1. Hitung rata-ratanya ke variabel `$rata`.",
+            "2. Jika rata-rata ≥ 70, tampilkan `Lulus`. Jika tidak, tampilkan `Tidak Lulus`.",
+            "3. Di baris berikutnya, tampilkan rata-ratanya.",
+            "",
+            "Output yang diharapkan:",
+            "",
+            "`Lulus`",
+            "`Rata-rata: 77.5`"
+          ],
+          "starter": [
+            "<?php",
+            "$nilai = [80, 65, 90, 75];",
+            "",
+            "// 1. hitung rata-rata",
+            "$rata = 0;",
+            "",
+            "// 2. tampilkan Lulus / Tidak Lulus",
+            "",
+            "// 3. tampilkan rata-rata"
+          ],
+          "tests": [
+            {
+              "desc": "$rata bernilai 77.5",
+              "type": "php",
+              "check": "isset($rata) && abs($rata - 77.5) < 0.0001"
+            },
+            {
+              "desc": "Output persis: Lulus lalu Rata-rata: 77.5",
+              "type": "output",
+              "match": "exact",
+              "expect": "Lulus\nRata-rata: 77.5"
+            }
+          ],
+          "solution": [
+            "<?php",
+            "$nilai = [80, 65, 90, 75];",
+            "$rata = array_sum($nilai) / count($nilai); // 77.5",
+            "if ($rata >= 70) {",
+            "    echo \"Lulus\";",
+            "} else {",
+            "    echo \"Tidak Lulus\";",
+            "}",
+            "echo \"\\nRata-rata: \" . $rata;"
+          ]
+        }
+      ]
+    }
   ]
 }
