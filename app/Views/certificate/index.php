@@ -4,7 +4,16 @@
 
 <?= $this->section('content') ?>
 <div class="container container-narrow">
-    <h1><?= icon('award') ?> Sertifikat</h1>
+    <div class="page-head">
+        <div class="page-head-main">
+            <span class="icon-tile is-warn"><?= icon('award') ?></span>
+            <div>
+                <span class="eyebrow">Bukti Kelulusan</span>
+                <h1>Sertifikat</h1>
+                <p>Sertifikat resmi ber-kode unik untuk pelajar yang menamatkan 50 level dengan bintang penuh.</p>
+            </div>
+        </div>
+    </div>
 
     <?php if ($certificate !== null): ?>
         <div class="cert-preview">
@@ -22,7 +31,7 @@
         </div>
     <?php elseif ($isGuest): ?>
         <div class="card empty-state">
-            <img src="<?= base_url('assets/img/kodi.svg') ?>" alt="">
+            <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
             <h3>Akun tamu tidak bisa mendapat sertifikat</h3>
             <p>Daftarkan akunmu, progres tamu ikut pindah.</p>
             <a class="btn btn-primary" href="<?= url_to('register') ?>">Daftar sekarang</a>

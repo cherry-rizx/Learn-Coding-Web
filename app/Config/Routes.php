@@ -27,6 +27,7 @@ $routes->group('', ['filter' => 'session'], static function (RouteCollection $ro
     $routes->get('perpustakaan', 'Library::index');
     $routes->get('peringkat', 'Leaderboard::index');
     $routes->get('portofolio', 'Portfolio::index');
+    $routes->get('profil', 'Profile::index');
     $routes->get('sertifikat', 'Certificate::index');
     $routes->get('sertifikat/unduh', 'Certificate::download');
 

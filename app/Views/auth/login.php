@@ -1,28 +1,30 @@
-<?php $bodyClass = 'page-login' ?>
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('title') ?>Masuk<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 <div class="container auth-screen">
-    <div class="auth-wrap auth-login">
-        <div class="card">
+    <div class="auth-wrap">
+        <div class="card auth-card">
             <div class="auth-head">
                 <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
                 <h1>Selamat datang lagi!</h1>
-                <p class="muted">Masuk untuk melanjutkan misimu.</p>
+                <p>Masuk untuk melanjutkan misimu.</p>
             </div>
             <form action="<?= url_to('login') ?>" method="post">
                 <?= csrf_field() ?>
 
                 <div class="field">
                     <label for="email">Email</label>
-                    <input class="input" type="email" id="email" name="email" inputmode="email" autocomplete="email" value="<?= esc(old('email'), 'attr') ?>" required>
+                    <input class="input" type="email" id="email" name="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" value="<?= esc(old('email'), 'attr') ?>" required>
                 </div>
 
                 <div class="field">
                     <label for="password">Kata sandi</label>
-                    <input class="input" type="password" id="password" name="password" autocomplete="current-password" required>
+                    <div class="input-wrap">
+                        <input class="input" type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+                        <button class="input-eye" type="button" data-toggle-password="password" aria-label="Tampilkan kata sandi"><?= icon('eye') ?></button>
+                    </div>
                 </div>
 
                 <?php if (setting('Auth.sessionConfig')['allowRemembering']): ?>
@@ -41,7 +43,6 @@
                 <button class="btn btn-block" type="submit"><?= icon('user') ?> Lanjut sebagai Tamu</button>
             </form>
         </div>
-
     </div>
 </div>
 <?= $this->endSection() ?>

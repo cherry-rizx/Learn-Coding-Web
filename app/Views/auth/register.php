@@ -4,18 +4,8 @@
 <?= $this->section('title') ?>Daftar<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="container">
+<div class="container auth-screen">
     <div class="auth-wrap">
-        <div class="auth-head">
-            <img src="<?= base_url('assets/img/kodi.svg') ?>" alt="">
-            <h1><?= $upgrade ? 'Simpan progres tamu' : 'Buat akun' ?></h1>
-            <p class="muted">
-                <?= $upgrade
-                    ? 'Akun tamumu akan di-upgrade jadi akun biasa. Semua bintang dan progres ikut pindah.'
-                    : 'Gratis. Progres tersimpan, masuk leaderboard, dan bisa mendapat sertifikat.' ?>
-            </p>
-        </div>
-
         <?php if (session('email_taken')): ?>
             <div class="alert alert-warn">
                 <?= icon('alert') ?>
@@ -30,33 +20,49 @@
             </div>
         <?php endif ?>
 
-        <div class="card">
+        <div class="card auth-card">
+            <div class="auth-head">
+                <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
+                <h1><?= $upgrade ? 'Simpan Progres Tamu' : 'Mulai Petualangan Koding!' ?></h1>
+                <p>
+                    <?= $upgrade
+                        ? 'Akun tamumu di-upgrade jadi akun biasa. Semua bintang dan progres ikut pindah.'
+                        : 'Buat akun untuk simpan progres belajar dan raih sertifikat resmimu.' ?>
+                </p>
+            </div>
+
             <form action="<?= url_to('register') ?>" method="post">
                 <?= csrf_field() ?>
 
                 <div class="field">
                     <label for="username">Nama pengguna</label>
-                    <input class="input" type="text" id="username" name="username" autocomplete="username" value="<?= esc(old('username'), 'attr') ?>" required minlength="3" maxlength="30">
-                    <span class="small muted">Tampil di leaderboard dan sertifikat.</span>
+                    <input class="input" type="text" id="username" name="username" autocomplete="username" placeholder="misal: kodinger_hebat" value="<?= esc(old('username'), 'attr') ?>" required minlength="3" maxlength="30">
+                    <span class="field-hint">Tampil di leaderboard dan sertifikat.</span>
                 </div>
 
                 <div class="field">
                     <label for="email">Email</label>
-                    <input class="input" type="email" id="email" name="email" inputmode="email" autocomplete="email" value="<?= esc(old('email'), 'attr') ?>" required>
+                    <input class="input" type="email" id="email" name="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" value="<?= esc(old('email'), 'attr') ?>" required>
                 </div>
 
                 <div class="field">
                     <label for="password">Kata sandi</label>
-                    <input class="input" type="password" id="password" name="password" autocomplete="new-password" required minlength="8">
-                    <span class="small muted">Minimal 8 karakter, jangan memakai nama atau email.</span>
+                    <div class="input-wrap">
+                        <input class="input" type="password" id="password" name="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8">
+                        <button class="input-eye" type="button" data-toggle-password="password" aria-label="Tampilkan kata sandi"><?= icon('eye') ?></button>
+                    </div>
+                    <span class="field-hint">Minimal 8 karakter, jangan memakai nama atau email.</span>
                 </div>
 
                 <div class="field">
                     <label for="password_confirm">Ulangi kata sandi</label>
-                    <input class="input" type="password" id="password_confirm" name="password_confirm" autocomplete="new-password" required>
+                    <div class="input-wrap">
+                        <input class="input" type="password" id="password_confirm" name="password_confirm" autocomplete="new-password" placeholder="Masukkan ulang kata sandi" required>
+                        <button class="input-eye" type="button" data-toggle-password="password_confirm" aria-label="Tampilkan kata sandi"><?= icon('eye') ?></button>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block btn-lg"><?= $upgrade ? 'Upgrade akun' : 'Daftar' ?></button>
+                <button type="submit" class="btn btn-primary btn-block btn-lg"><?= $upgrade ? 'Upgrade Akun' : 'Daftar' ?></button>
             </form>
 
             <?php if (! $upgrade): ?>
@@ -67,10 +73,6 @@
                 </form>
             <?php endif ?>
         </div>
-
-        <?php if (! $upgrade): ?>
-            <p class="center" style="margin-top:16px">Sudah punya akun? <a href="<?= url_to('login') ?>">Masuk</a></p>
-        <?php endif ?>
     </div>
 </div>
 <?= $this->endSection() ?>

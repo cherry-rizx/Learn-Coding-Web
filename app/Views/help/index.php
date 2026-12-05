@@ -5,10 +5,18 @@
 
 <?= $this->section('content') ?>
 <div class="container container-narrow">
-    <h1><?= icon('help') ?> Bantuan</h1>
-    <p class="muted">Semua aturan main dalam satu halaman.</p>
+    <div class="page-head">
+        <div class="page-head-main">
+            <span class="icon-tile is-blue"><?= icon('help') ?></span>
+            <div>
+                <span class="eyebrow">Panduan Belajar</span>
+                <h1>Pusat Bantuan</h1>
+                <p>Semua aturan main dalam satu halaman.</p>
+            </div>
+        </div>
+    </div>
 
-    <div class="card faq">
+    <div class="card faq" id="faq">
         <details open>
             <summary>Bagaimana alur belajarnya?</summary>
             <p>Ada 5 bab (HTML, CSS, JavaScript, SQL, PHP) masing-masing 10 level, total 50 level berurutan. Level 1-4 dan 6-9 adalah kuis, level 5 adalah <strong>mini boss</strong>, dan level 10 adalah <strong>final boss</strong>.</p>

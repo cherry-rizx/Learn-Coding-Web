@@ -10,14 +10,14 @@ $canStart = $level['has_content'] && ! $blocked;
 
 <?= $this->section('content') ?>
 <div class="container container-narrow ch-<?= $meta['color'] ?>">
-    <a class="small" href="<?= site_url('peta#bab-' . $chapter['slug']) ?>"><?= icon('arrow-left') ?> Peta belajar</a>
+    <a class="back-link" href="<?= site_url('peta#bab-' . $chapter['slug']) ?>"><?= icon('arrow-left') ?> Peta Belajar</a>
 
-    <div class="level-hero <?= $isBoss ? 'is-boss' : '' ?>" style="margin-top:12px">
+    <div class="level-hero <?= $isBoss ? 'is-boss' : '' ?>">
         <div class="level-num"><?= $isBoss ? icon($level['type'] === 'final_boss' ? 'crown' : 'sword') : (int) $level['global_no'] ?></div>
         <div>
-            <div class="row" style="gap:8px">
-                <span class="badge <?= $isBoss ? 'badge-boss' : '' ?>"><?= esc(level_type_label($level['type'])) ?></span>
-                <span class="badge">Bab <?= (int) $chapter['order_no'] ?> &middot; <?= esc($chapter['name']) ?></span>
+            <div class="crumbs">
+                <span class="crumb crumb-ch">Modul <?= (int) $chapter['order_no'] ?> &middot; Bab <?= (int) $chapter['order_no'] ?>: <?= esc($chapter['name']) ?></span>
+                <span class="crumb <?= $isBoss ? 'crumb-boss' : '' ?>"><?= esc(level_type_label($level['type'])) ?></span>
                 <?php if ($level['best_stars'] > 0): ?><?= stars_html($level['best_stars']) ?><?php endif ?>
             </div>
             <h1>Level <?= (int) $level['global_no'] ?>: <?= esc($level['title']) ?></h1>
@@ -28,8 +28,8 @@ $canStart = $level['has_content'] && ! $blocked;
         <div class="card mcards" data-cards>
             <?php foreach ($cards as $i => $card): ?>
                 <article class="mcard <?= $i === 0 ? 'is-active' : '' ?>">
-                    <span class="badge"><?= $isBoss ? 'Ringkasan' : 'Materi' ?> <?= $i + 1 ?>/<?= count($cards) ?></span>
-                    <h2 style="margin-top:10px"><?= esc($card['title']) ?></h2>
+                    <span class="badge badge-ch"><?= $isBoss ? 'Ringkasan' : 'Kartu Materi' ?> <?= $i + 1 ?>/<?= count($cards) ?></span>
+                    <h2><?= esc($card['title']) ?></h2>
                     <div class="mcard-body"><?= format_text($card['body']) ?></div>
                     <?php if (! empty($card['code_example'])): ?>
                         <pre><code><?= esc($card['code_example']) ?></code></pre>
@@ -38,10 +38,10 @@ $canStart = $level['has_content'] && ! $blocked;
             <?php endforeach ?>
 
             <?php if (count($cards) > 1): ?>
-                <div class="mcard-dots" data-dots>
+                <div class="dots" data-dots>
                     <?php foreach ($cards as $i => $card): ?><span class="<?= $i === 0 ? 'is-active' : '' ?>"></span><?php endforeach ?>
                 </div>
-                <div class="row" style="justify-content:space-between">
+                <div class="mcards-nav">
                     <button class="btn" type="button" data-prev disabled><?= icon('arrow-left') ?> Sebelumnya</button>
                     <button class="btn" type="button" data-next>Berikutnya <?= icon('arrow-right') ?></button>
                 </div>
@@ -52,7 +52,7 @@ $canStart = $level['has_content'] && ! $blocked;
     <div class="card" style="margin-top:20px">
         <?php if (! $level['has_content']): ?>
             <div class="empty-state">
-                <img src="<?= base_url('assets/img/kodi.svg') ?>" alt="">
+                <img src="<?= base_url('assets/img/kodi.png') ?>" alt="">
                 <h3>Konten level ini segera hadir</h3>
                 <p>Soal dan tantangan untuk level ini sedang disiapkan.</p>
             </div>
@@ -68,8 +68,8 @@ $canStart = $level['has_content'] && ! $blocked;
         <?php else: ?>
             <div class="start-box">
                 <div>
-                    <?= $this->include('partials/hearts') ?>
-                    <p class="small muted" style="margin:6px 0 0">
+                    <span class="hearts-pill"><?= $this->include('partials/hearts') ?></span>
+                    <p class="small muted" style="margin:8px 0 0">
                         <?php if ($isReplay): ?>
                             Level ini sudah lulus. Mengulang tidak memotong hearts, dan hanya bintang terbaik yang dihitung.
                         <?php elseif ($isBoss): ?>
